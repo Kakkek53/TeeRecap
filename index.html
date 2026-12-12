@@ -104,9 +104,10 @@ body:not(.play) main{margin:auto;padding:100px 0 70px}
 #sound[aria-pressed=false]{color:#b4c6de;background:#112745}
 body:not(.play) header{width:88%}
 @media(max-width:800px){body.play header{gap:9px}}
+#sound[hidden]{display:grid;visibility:hidden;pointer-events:none}
 </style>
 <article><img id="backdrop" alt="" draggable="false"><canvas id="sky"></canvas>
-<header><button id="brand"><img src="logo.webp" alt="TeeRecap" draggable="false"></button><div hidden id="meter"><div id="steps"></div></div><button id="sound" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button></header>
+<header><button id="brand"><img src="logo.webp" alt="TeeRecap" draggable="false"></button><div hidden id="meter"><div id="steps"></div></div><button id="sound" hidden type="button" aria-label="Звук"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button></header>
 <main><section id="home"><h1 id="title"></h1>
 <form><input required aria-label="DDNet nickname" maxlength="32" autocomplete="off" placeholder="Ник в DDNet"><button class="primary" id="go"></button></form>
 <output role="status"></output></section>
@@ -354,6 +355,7 @@ try{muted=localStorage.getItem('teeMuted')==='1'}catch{}
 function playing(){return !muted && ctx?.state==='running' && !!source}
 function soundState(){
 const on=!!playing()
+if(on||muted)sound.hidden=false
 sound.setAttribute('aria-pressed',String(on))
 sound.title=on?tr('Выключить музыку','Mute music'):tr('Включить музыку','Play music')
 sound.setAttribute('aria-label',sound.title)
