@@ -10,7 +10,9 @@
 
 Qual mapa você mais repetiu? Com quem mais cruzou a linha de chegada? Digite seu nick exatamente como no DDNet, incluindo maiúsculas e minúsculas.
 
-### Seu 2026
+### Seu ano
+
+O ano atual vem selecionado. A partir de 2027, você poderá escolher qualquer ano desde 2026.
 
 Veja o tempo de jogo por mês, os novos mapas concluídos e os pontos que ganhou.
 

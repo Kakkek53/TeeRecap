@@ -10,7 +10,9 @@
 
 Sur quelle carte es-tu revenu le plus souvent ? Avec qui as-tu franchi le plus de fois la ligne d’arrivée ? Saisis ton pseudo DDNet en respectant les majuscules et les minuscules.
 
-### Ton année 2026
+### Ton année
+
+L’année en cours est sélectionnée par défaut. Dès 2027, tu pourras choisir une année à partir de 2026.
 
 Découvre ton temps de jeu par mois, les nouvelles cartes terminées et les points gagnés.
 

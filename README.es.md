@@ -10,7 +10,9 @@
 
 ¿A qué mapa volviste más veces? ¿Con quién llegaste más veces a la meta? Escribe tu apodo de DDNet respetando las mayúsculas y minúsculas.
 
-### Tu 2026
+### Tu año
+
+Se selecciona el año actual por defecto. A partir de 2027 podrás elegir cualquier año desde 2026.
 
 Consulta las horas de juego por mes, los mapas nuevos que completaste y los puntos que ganaste.
 

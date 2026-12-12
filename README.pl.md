@@ -10,7 +10,9 @@
 
 Do której mapy wracasz najczęściej? Z kim najczęściej docierasz do mety? Wpisz swój nick dokładnie tak jak w DDNet, zachowując wielkość liter.
 
-### Twój rok 2026
+### Twój rok
+
+Domyślnie wybrany jest bieżący rok. Od 2027 roku możesz wybrać dowolny rok od 2026.
 
 Sprawdź czas gry w poszczególnych miesiącach, nowo ukończone mapy i zdobyte punkty.
 

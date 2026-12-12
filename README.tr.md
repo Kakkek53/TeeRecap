@@ -10,7 +10,9 @@
 
 En çok hangi haritaya geri döndün? Bitiş çizgisini en sık kiminle geçtin? DDNet kullanıcı adını büyük ve küçük harflere dikkat ederek yaz.
 
-### 2026 özetin
+### Yıllık özetin
+
+Varsayılan olarak içinde bulunduğun yıl seçilir. 2027’den itibaren 2026 ve sonraki yılları seçebilirsin.
 
 Aylara göre oyun süreni, ilk kez bitirdiğin haritaları ve kazandığın puanları gör.
 

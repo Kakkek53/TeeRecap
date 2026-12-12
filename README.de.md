@@ -10,7 +10,9 @@
 
 Auf welche Map bist du immer wieder zurückgekehrt? Mit wem warst du am häufigsten im Ziel? Gib deinen DDNet-Namen mit der richtigen Groß- und Kleinschreibung ein.
 
-### Dein Jahr 2026
+### Dein Jahr
+
+Das aktuelle Jahr ist vorausgewählt. Ab 2027 kannst du jedes Jahr ab 2026 auswählen.
 
 Entdecke deine monatliche Spielzeit, neu geschaffte Maps und gesammelte Punkte.
 

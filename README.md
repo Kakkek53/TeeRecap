@@ -10,7 +10,9 @@
 
 Which map kept you coming back? Who crossed the finish line with you most often? Enter your exact DDNet nickname, including capital letters, to find out.
 
-### Your 2026
+### Your year
+
+The current year is selected by default. From 2027, you can choose any year since 2026.
 
 Explore your playtime by month, new maps and points earned.
 

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/webp" href="./logo.webp">
-<title>TeeRecap DDNet 2026</title>
+<title>TeeRecap DDNet</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;1000&amp;display=swap">
 <style>
@@ -184,10 +184,12 @@ body.play #steps{gap:6px}
 body.play .track{height:9px}
 #home h1{font-size:clamp(36px,13vw,96px)}}
 @media(max-width:480px){nav button#share{min-width:0}#next,#share{padding:0 10px;font-size:14px}#home input{font-size:16px}}
+#season{margin:0 auto 16px;padding:8px 14px;border:1px solid #426589;border-radius:20px;background:#173357;color:#abedff;color-scheme:dark;font:800 17px Nunito,Arial,sans-serif;cursor:pointer}
 </style>
 <article><img id="backdrop" alt="" draggable="false"><canvas id="sky"></canvas>
 <header><button id="brand"><img src="logo.webp" alt="TeeRecap" draggable="false"></button><div hidden id="meter"><div id="steps"></div></div><button id="sound" hidden type="button" aria-label="Звук"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button><div class="locale"><button id="lang" aria-expanded="false" aria-controls="languages"><span id="code"></span></button><div id="languages" inert></div></div></header>
 <main><section id="home"><h1 id="title"></h1>
+<select id="season" hidden></select>
 <form novalidate><input required aria-describedby="nickError" aria-label="DDNet nickname" maxlength="32" autocomplete="off" placeholder="Ник в DDNet"><button class="primary" id="go"></button></form>
 <output id="nickError" role="status"></output></section>
 <section id="loading" hidden role="status"><svg viewBox="-50 -50 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path transform="rotate(0)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(60)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(120)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(180)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(240)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(300)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/></svg><span id="loadingText"></span></section>
@@ -287,7 +289,7 @@ const translations={"Now":["Jetzt","Antes","Agora","现在","Maintenant","Teraz"
 "Most new maps in this mode: ":["Neue Maps in diesem Modus: ","Mapas nuevos en este modo: ","Mapas novos neste modo: ","该模式下新通关的地图：","Nouvelles cartes dans ce mode : ","Nowe mapy w tym trybie: ","Bu moddaki yeni haritalar: "],
 "Your highest scoring map this year":["Diese Map brachte dir dieses Jahr die meisten Punkte","El mapa que más puntos te dio este año","O mapa que mais rendeu pontos neste ano","今年你获得积分最多的地图","La carte qui t’a rapporté le plus de points cette année","Mapa, która dała ci najwięcej punktów w tym roku","Bu yıl en çok puan kazandığın harita"],
 "Peak activity":["Aktivster Monat","Mes más activo","Mês mais ativo","最活跃的月份","Mois le plus actif","Najaktywniejszy miesiąc","En aktif ay"],
-"Your style 2026":["Dein Stil 2026","Tu estilo en 2026","Seu estilo em 2026","2026 游戏风格","Ton style en 2026","Twój styl w 2026","2026 oyun tarzın"],
+"Your style {year}":["Dein Stil {year}","Tu estilo en {year}","Seu estilo em {year}","{year} 游戏风格","Ton style en {year}","Twój styl w {year}","{year} oyun tarzın"],
 "Specialist ":["Profi in ","Especialista en ","Especialista em ","专精模式：","Spécialiste en ","Specjalista od ","Uzmanlık alanın: "],
 "Explorer":["Entdecker","Explorador","Explorador","探索者","Explorateur","Odkrywca","Kaşif"],
 "Modes with new maps: ":["Modi mit neuen Maps: ","Modos con mapas nuevos: ","Modos com mapas novos: ","有新通关地图的模式数：","Modes avec de nouvelles cartes : ","Tryby z nowymi mapami: ","Yeni harita tamamladığın mod sayısı: "],
@@ -318,7 +320,7 @@ const translations={"Now":["Jetzt","Antes","Agora","现在","Maintenant","Teraz"
 "Loading":["Laden","Cargando","Carregando","加载中","Chargement","Ładowanie","Yükleniyor"],
 "Could not load profile. Check spelling and case or retry later.":["Profil nicht gefunden. Prüfe die Schreibweise oder versuche es später erneut.","No se pudo cargar el perfil. Revisa las mayúsculas o inténtalo más tarde.","Não foi possível carregar o perfil. Confira o nick ou tente mais tarde.","无法加载资料。请检查昵称和大小写，或稍后重试。","Profil indisponible. Vérifie les majuscules ou réessaie plus tard.","Nie udało się wczytać profilu. Sprawdź wielkość liter lub spróbuj później.","Profil yüklenemedi. Büyük ve küçük harfleri kontrol et veya daha sonra tekrar dene."],
 "Recap QR code":["QR-Code zum Rückblick","Código QR del resumen","QR code da retrospectiva","年度回顾二维码","Code QR du bilan","Kod QR podsumowania","Özetin QR kodu"],
-"2026 recap":["Jahresrückblick 2026","Resumen de 2026","Retrospectiva 2026","2026 年度回顾","Bilan 2026","Podsumowanie 2026","2026 özeti"],
+"{year} recap":["Jahresrückblick {year}","Resumen de {year}","Retrospectiva {year}","{year} 年度回顾","Bilan {year}","Podsumowanie {year}","{year} özeti"],
 "Scan to view the recap":["Scanne den Code für deinen Rückblick","Escanea para ver el resumen","Escaneie para ver a retrospectiva","扫码查看年度回顾","Scanne pour voir le bilan","Zeskanuj, aby zobaczyć podsumowanie","Özeti görmek için tara"],
 "Copy link":["Link kopieren","Copiar enlace","Copiar link","复制链接","Copier le lien","Kopiuj link","Bağlantıyı kopyala"],
 "Copied":["Kopiert","Copiado","Copiado","已复制","Copié","Skopiowano","Kopyalandı"],
@@ -369,6 +371,27 @@ opts[e.key==='Home'?0:e.key==='End'?opts.length-1:(i+(e.key==='ArrowDown'?1:-1)+
 }
 let lang,D,P,name='',slides=[],pos=0,run=0
 const tr=(a,b)=>lang==='ru'?a:translations[b]?.[codes.indexOf(lang)]??b, put=(id,v)=>$('#'+id).textContent=v
+const firstYear=2026,season=$('#season')
+let year,latestYear
+function refreshYears(){
+const current=Math.max(firstYear,new Date().getFullYear())
+if(latestYear===current)return
+const selected=season.value
+season.replaceChildren()
+for(let y=current;y>=firstYear;y--)season.add(new Option(String(y),String(y)))
+if(selected && +selected!==latestYear && +selected<=current)season.value=selected
+latestYear=current
+season.hidden=current===firstYear
+if(home.hidden===false)chooseYear()
+}
+function chooseYear(){
+year=Number(season.value)
+document.title='TeeRecap DDNet '+year
+}
+season.onchange=chooseYear
+refreshYears()
+window.addEventListener('focus',refreshYears)
+const yearly=(ru,en)=>tr(ru,en).replace('{year}',year)
 function emptyNick(){
 return {ru:'Введи свой ник в DDNet',en:'Enter your DDNet nickname',de:'Gib deinen DDNet-Namen ein',es:'Escribe tu nick de DDNet',pt:'Digite seu nick do DDNet',zh:'请输入你的 DDNet 昵称',fr:'Saisis ton pseudo DDNet',pl:'Wpisz swój nick w DDNet',tr:'DDNet takma adını gir'}[lang]
 }
@@ -376,6 +399,7 @@ function clearError(){input.removeAttribute('aria-invalid');put('nickError','')}
 input.addEventListener('input',clearError)
 function language(){
 lang=picker.value
+season.setAttribute('aria-label',({ru:'Год',en:'Year',de:'Jahr',es:'Año',pt:'Ano',zh:'年份',fr:'Année',pl:'Rok',tr:'Yıl'})[lang])
 put('code',lang.toUpperCase())
 picker.querySelector('svg')?.remove();picker.prepend(flag(lang))
 for(const el of menu.children)el.setAttribute('aria-pressed',String(el.value===lang))
@@ -399,15 +423,16 @@ return n+' '+({ru:forms[plural],de:n===1?'Punkt':'Punkte',es:n===1?'punto':'punt
 let groups=[],copyTimer
 function build(){
 slides=[];let add=(...args)=>slides.push(args)
+const from=Date.UTC(year,0,1)/1000,until=Date.UTC(year+1,0,1)/1000
 let maps=[],counts={},months=Array(12).fill(0)
 for(let [mode,type] of Object.entries(D?.types||{}))for(let [map,v] of Object.entries(type.maps)){
-if(v.first_finish>=1767225600&&v.first_finish<1798761600){maps.push({map,mode,...v});counts[mode]=(counts[mode]||0)+1}}
+if(v.first_finish>=from&&v.first_finish<until){maps.push({map,mode,...v});counts[mode]=(counts[mode]||0)+1}}
 maps.sort((a,b)=>b.points-a.points)
 let pts=maps.reduce((s,v)=>s+v.points,0),top=maps[0],mode=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0]
-for(let m of P?.playtime_per_month||[])if(m.year_month.startsWith('2026-'))months[+m.year_month.slice(5)-1]+=m.seconds_played
+for(let m of P?.playtime_per_month||[])if(m.year_month.startsWith(year+'-'))months[+m.year_month.slice(5)-1]+=m.seconds_played
 let hours=s=>Math.floor(s/3600)+tr(' ч ','h ')+Math.floor(s%3600/60)+tr(' мин','m'),time=hours(months.reduce((a,b)=>a+b)),peak=Math.max(...months)
 
-add('',name,tr('Твой год в DDNet','Your year in DDNet')+(!P||!D?tr('\nЧасть данных недоступна','\nPartial results'):''))
+add('',name,tr('Твой год в DDNet','Your year in DDNet')+' '+year+(!P||!D?tr('\nЧасть данных недоступна','\nPartial results'):''))
 if(P)add(tr('Время в игре','Playtime'),time,tr('Столько времени ты провёл в игре на всех серверах.','Your playtime across all servers.'))
 if(D){
 add(tr('Новые карты','New maps'),maps.length,tr('Столько карт ты впервые прошёл в этом году.','Maps you finished for the first time this year.'))
@@ -415,8 +440,8 @@ add(tr('Поинты за год','Points this year'),'+'+pts,tr('Поинты �
 if(top){
 add(tr('Любимый режим','Favourite mode'),mode,tr('Больше всего новых карт в этом режиме: ','Most new maps in this mode: ')+counts[mode])
 add(tr('За эту карту ты получил больше всего поинтов за год','Your highest scoring map this year'),top.map,'',null,{map:top.map})}}
-if(peak)add(tr('Пик активности','Peak activity'),new Date(2026,months.indexOf(peak),1).toLocaleString(tr('ru','en'),{month:'long'}),hours(peak),months)
-if(mode)add(tr('Твой стиль 2026','Your style 2026'),counts[mode]*2>maps.length?tr('Специалист ','Specialist ')+mode:tr('Исследователь','Explorer'),tr('Режимов с новыми картами: ','Modes with new maps: ')+Object.keys(counts).length)
+if(peak)add(tr('Пик активности','Peak activity'),new Date(year,months.indexOf(peak),1).toLocaleString(tr('ru','en'),{month:'long'}),hours(peak),months)
+if(mode)add(yearly('Твой стиль {year}','Your style {year}'),counts[mode]*2>maps.length?tr('Специалист ','Specialist ')+mode:tr('Исследователь','Explorer'),tr('Режимов с новыми картами: ','Modes with new maps: ')+Object.keys(counts).length)
 
 split=slides.length
 add('',tr('А помнишь…','Remember…'),tr('С какой карты всё началось?','Which map started it all?'))
@@ -450,7 +475,7 @@ D&&[tr('Новые карты','New maps'),maps.length],
 D&&[tr('Поинты','Points'),'+'+pts],
 mode&&[tr('Любимый режим','Favourite mode'),mode],
 top&&[tr('Больше всего поинтов','Highest scoring map'),top.map],
-peak&&[tr('Пик активности','Peak month'),new Date(2026,months.indexOf(peak),1).toLocaleString(tr('ru','en'),{month:'long'})]].filter(Boolean),
+peak&&[tr('Пик активности','Peak month'),new Date(year,months.indexOf(peak),1).toLocaleString(tr('ru','en'),{month:'long'})]].filter(Boolean),
 [D&&[tr('Пройдено карт','Maps finished'),totalMaps],
 D&&[tr('Всего поинтов','Total points'),D.points?.points||0],
 replayed&&[tr('Чаще всего проходил','Most replayed'),replayed],
@@ -522,6 +547,7 @@ layer.animate([{transform:'translateX('+offset+'px)'},{transform:'translateX('+(
 pos+=delta;show(dir,offset)}
 function reset(){$('#loading').hidden=true;mediaFor(null);images.clear();document.body.classList.remove('play','archive');$('#meter').hidden=true;run++;history.replaceState(null,'',location.pathname);story.hidden=true;home.hidden=false;$('#go').disabled=false;clearError();input.focus()}
 async function start(n){
+refreshYears();chooseYear()
 if(!n.trim()){
 input.setAttribute('aria-invalid','true')
 put('nickError',emptyNick())
@@ -545,9 +571,9 @@ $('#loading').hidden=true
 $('#go').disabled=false
 D=d?.player===n&&d.types?d:null;P=p?.profile?.name===n&&Array.isArray(p.playtime_per_month)?p:null
 if(!D&&!P){home.hidden=false;$('output').textContent=tr('Не удалось получить профиль. Проверь ник и регистр букв или попробуй позже.','Could not load profile. Check spelling and case or retry later.');return}
-name=n;pos=0;home.hidden=true;story.hidden=false;history.replaceState(null,'','#/2026/'+key);build()}
+name=n;pos=0;home.hidden=true;story.hidden=false;history.replaceState(null,'','#/'+year+'/'+key);build()}
 
-function recapURL(){return location.origin+location.pathname+'#/2026/'+encodeURIComponent(name)}
+function recapURL(){return location.origin+location.pathname+'#/'+year+'/'+encodeURIComponent(name)}
 function makeCode(){
 const qr=qrcode(0,'H')
 qr.addData(recapURL());qr.make()
@@ -569,7 +595,7 @@ function renderResults(){
 const box=$('#results');box.replaceChildren()
 groups.forEach((items,k)=>{
 if(!items.length)return
-const h=document.createElement('h2');h.textContent=k?tr('За всё время','All time'):tr('Итоги 2026','2026 recap');box.append(h)
+const h=document.createElement('h2');h.textContent=k?tr('За всё время','All time'):yearly('Итоги {year}','{year} recap');box.append(h)
 const grid=document.createElement('div');grid.className=k?'cards career':'cards'
 for(const [title,value] of items){
 const div=document.createElement('div'),label=document.createElement('span'),v=document.createElement('strong')
@@ -586,7 +612,7 @@ function line(v,x,y,size,color='white',width=950,weight=900){
 a.fillStyle=color;a.font=weight+' '+size+'px Nunito,Arial,sans-serif';a.fillText(v,x,y,width)
 }
 line(name,540,146,108)
-line(tr('Итоги 2026','2026 recap'),540,249,62,'#ffcf77')
+line(yearly('Итоги {year}','{year} recap'),540,249,62,'#ffcf77')
 const rows=groups.reduce((acc,g)=>acc+Math.ceil(g.length/2),0)
 const step=Math.min(210,1030/Math.max(1,rows))
 let y=300+(1030-rows*step)/2
@@ -605,7 +631,7 @@ y+=Math.ceil(items.length/2)*step
 const qr=$('#results canvas'),modules=qr.width/12,side=modules*Math.floor(368/modules)
 a.imageSmoothingEnabled=false;a.drawImage(qr,(1080-side)/2,1460,side,side)
 line(tr('Сканируй, чтобы посмотреть итоги','Scan to view the recap'),540,1872,32,'#c1dff9')
-let link=document.createElement('a');link.download='TeeRecap-2026.png';link.href=c.toDataURL();link.click()}
+let link=document.createElement('a');link.download='TeeRecap-'+year+'.png';link.href=c.toDataURL();link.click()}
 $('#brand').onclick=reset;
 $('form').onsubmit=e=>{e.preventDefault();if(input.value.trim())music();start(input.value)}
 
@@ -708,5 +734,11 @@ document.addEventListener(type,tryMusic,{capture:true,passive:true})
 }
 window.addEventListener('pageshow',()=>music())
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)music()})
-language();music();if(location.hash.startsWith('#/2026/'))try{start(decodeURIComponent(location.hash.slice(7)))}catch{}
+language();music()
+const shared=location.hash.match(/^#\/(\d{4})\/(.+)$/)
+if(shared && +shared[1]>=firstYear && +shared[1]<=latestYear)try{
+input.value=decodeURIComponent(shared[2])
+season.value=shared[1]
+start(input.value)
+}catch{}
 </script></html>
