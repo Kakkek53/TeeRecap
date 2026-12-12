@@ -99,9 +99,14 @@ body:not(.play) main{margin:auto;padding:100px 0 70px}
 #home form{animation-delay:.15s}
 #loading svg{animation:drift 3s linear infinite}
 }
+#sound{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;padding:0;background:#173357;color:#abedff;border:1px solid #426589}
+#sound[aria-pressed=true] .off,#sound[aria-pressed=false] .waves{display:none}
+#sound[aria-pressed=false]{color:#b4c6de;background:#112745}
+body:not(.play) header{width:88%}
+@media(max-width:800px){body.play header{gap:9px}}
 </style>
 <article><img id="backdrop" alt="" draggable="false"><canvas id="sky"></canvas>
-<header><button id="brand"><img src="logo.webp" alt="TeeRecap" draggable="false"></button><div hidden id="meter"><div id="steps"></div></div></header>
+<header><button id="brand"><img src="logo.webp" alt="TeeRecap" draggable="false"></button><div hidden id="meter"><div id="steps"></div></div><button id="sound" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button></header>
 <main><section id="home"><h1 id="title"></h1>
 <form><input required aria-label="DDNet nickname" maxlength="32" autocomplete="off" placeholder="Ник в DDNet"><button class="primary" id="go"></button></form>
 <output role="status"></output></section>
@@ -309,7 +314,7 @@ line(name,365,136)
 slides.at(-1)[2].split('\n').forEach((v,i)=>line(v,575+i*151,102))
 let link=document.createElement('a');link.download='TeeRecap-2026.png';link.href=c.toDataURL();link.click()}
 $('#brand').onclick=reset;
-$('form').onsubmit=e=>{e.preventDefault();start(input.value)}
+$('form').onsubmit=e=>{e.preventDefault();if(input.value.trim())music();start(input.value)}
 
 $('#next').onclick=()=>{if(pos===slides.length-1)save();else move(1)}
 $('#share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);put('share',tr('Скопировано','Copied'))}catch{prompt('URL',location.href)}}
@@ -335,6 +340,7 @@ $('#page').style.transform=''
 if(e.type==='pointerup'&&Math.abs(dx)>Math.max(Math.abs(dy),Math.min(75,innerWidth*.13))&&pos+dir>=0&&pos+dir<slides.length)move(dir,dx)
 }
 surface.addEventListener('wheel',e=>{
+if(!story.hidden&&!ctx)music()
 if(story.hidden||e.ctrlKey)return
 let horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY),delta=horizontal?e.deltaX:e.deltaY
 if(!horizontal&&surface.scrollHeight>surface.clientHeight+2)return
@@ -342,5 +348,42 @@ e.preventDefault()
 if(performance.now()<unlock||Math.abs(delta)<(e.deltaMode?1:6))return
 unlock=performance.now()+600;move(Math.sign(delta))
 },{passive:false})
+const sound=$('#sound')
+let muted=false,ctx,gain,source,loadingMusic=false
+try{muted=localStorage.getItem('teeMuted')==='1'}catch{}
+function soundState(){
+sound.setAttribute('aria-pressed',String(!muted))
+sound.title=muted?tr('Включить музыку','Play music'):tr('Выключить музыку','Mute music')
+sound.setAttribute('aria-label',sound.title)
+if(gain)gain.gain.setTargetAtTime(muted?0:.24,ctx.currentTime,muted?.012:.2)
+}
+async function music(){
+if(muted)return
+try{
+if(!ctx){
+ctx=new (window.AudioContext||window.webkitAudioContext)()
+gain=ctx.createGain();gain.gain.value=0;gain.connect(ctx.destination)
+}
+if(ctx.state!=='running')await ctx.resume()
+if(source||loadingMusic||muted)return
+loadingMusic=true
+const response=await fetch('snow.mp3')
+if(!response.ok)throw Error('audio')
+const buffer=await ctx.decodeAudioData(await response.arrayBuffer())
+source=ctx.createBufferSource();source.buffer=buffer;source.loop=true
+source.connect(gain);source.start();soundState()
+}catch{loadingMusic=false;muted=true;source=null;soundState()}
+finally{if(!source&&ctx?.state==='closed')ctx=null}
+}
+sound.onclick=()=>{
+muted=!muted
+try{localStorage.setItem('teeMuted',muted?'1':'0')}catch{}
+soundState()
+if(!muted)music()
+}
+soundState()
+document.addEventListener('click',e=>{if(!story.hidden&&!e.target.closest('button'))music()})
+document.addEventListener('touchend',e=>{if(!story.hidden&&!e.target.closest('button'))music()},{passive:true})
+document.addEventListener('keydown',e=>{if(!story.hidden&&['ArrowLeft','ArrowRight'].includes(e.key))music()})
 language();if(location.hash.startsWith('#/2026/'))try{start(decodeURIComponent(location.hash.slice(7)))}catch{}
 </script></html>
