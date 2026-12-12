@@ -155,7 +155,7 @@ body.play header{padding:5px 0}
 
 .locale{position:relative;flex:none}
 #lang{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 13px;border-radius:22px;border:1px solid #426589;background:#173357;color:#d9f4ff;font-size:14px;font-weight:800}
-.locale svg{width:24px;height:16px;border-radius:4px;box-shadow:0 0 0 1px #ffffff30;flex:none}
+.locale svg{width:22px;height:18px;border-radius:5px;box-shadow:0 0 0 1px #ffffff30;flex:none}
 .locale button:hover{transform:none;filter:none;background:#203d60}
 .locale button:focus-visible{outline:2px solid #88e6ff;outline-offset:-2px}
 #languages{position:absolute;z-index:5;right:0;top:calc(100% + 9px);background:#0d203d;border:1px solid #345070;border-radius:18px;padding:6px;box-shadow:0 16px 40px #01081777;width:224px;max-height:calc(100dvh - 120px);overflow-y:auto;overscroll-behavior:contain;color-scheme:dark;transform-origin:top right;opacity:0;visibility:hidden;transform:translateY(-7px) scale(.96);transition:opacity .16s,transform .2s,visibility 0s .2s}
@@ -326,10 +326,10 @@ ru:bands(['fff','1953ac','da3641']),de:bands(['171717','e33735','ffcc37']),pl:ba
 en:'<rect width="36" height="24" fill="#163677"/><path d="M0 0L36 24M36 0L0 24" stroke="white" stroke-width="5"/><path d="M0 0L36 24M36 0L0 24" stroke="#cf2843" stroke-width="2"/><path d="M18 0V24M0 12H36" stroke="white" stroke-width="9"/><path d="M18 0V24M0 12H36" stroke="#cf2843" stroke-width="5"/>',
 es:bands(['c31f33','ffc735','ffc735','c31f33'])+'<path d="M8 10h4v4l-2 1-2-1Z" fill="#b33333"/>',
 pt:bands(['139451'])+'<path fill="#ffdb27" d="M3 12 18 2 33 12 18 22Z"/><circle cx="18" cy="12" r="6" fill="#142e80"/><path d="M12 11Q18 10 23 15" stroke="white" fill="none"/>',
-zh:bands(['de302d'])+'<g fill="#ffdc40" transform="translate(7 7)">'+star+'</g><g fill="#ffdc40">'+[[13,2],[16,5],[16,9],[13,12]].map(([x,y])=>'<g transform="translate('+x+' '+y+') scale(.33)">'+star+'</g>').join('')+'</g>',
+zh:bands(['de302d'])+'<g fill="#ffdc40" transform="translate(10 7)">'+star+'</g><g fill="#ffdc40">'+[[16,2],[19,5],[19,9],[16,12]].map(([x,y])=>'<g transform="translate('+x+' '+y+') scale(.33)">'+star+'</g>').join('')+'</g>',
 tr:bands(['e52639'])+'<circle cx="14" cy="12" r="7" fill="white"/><circle cx="16" cy="12" r="5.6" fill="#e52639"/><g transform="translate(23 12) scale(.72)" fill="white">'+star+'</g>'}
 const el=document.createElementNS('http://www.w3.org/2000/svg','svg')
-el.setAttribute('viewBox','0 0 36 24');el.setAttribute('aria-hidden','true');el.innerHTML=art[code];return el
+el.setAttribute('viewBox','0 0 36 24');el.setAttribute('preserveAspectRatio','xMidYMid slice');el.setAttribute('aria-hidden','true');el.innerHTML=art[code];return el
 }
 let manual=false
 picker.value=deviceLanguage()
