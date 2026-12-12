@@ -120,22 +120,22 @@ body:not(.play) header{width:88%}
 #story:has(.final){padding:4px 0 14px}
 #page.final{padding:0 4%}
 #story .final h1{font-size:clamp(30px,5vh,58px);margin:7px auto 10px}
-#results{width:min(100%,850px)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#results{width:min(100%,940px)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .cards.career{grid-template-columns:repeat(4,minmax(0,1fr))}
 .cards div{background:#132f54;padding:10px 6px;border-radius:14px;display:grid;align-content:center;overflow-wrap:anywhere}
 .cards span{font-size:14px;color:#a9dbff}
 .cards strong{font-size:clamp(18px,2vw,26px);font-weight:900}
-#results h2{color:#ffcf77;font-size:16px;margin:12px 0 6px}
+#results h2{color:#ffcf77;font-size:16px;margin:22px 0 14px}
 #results canvas{position:static;width:clamp(130px,18vh,182px);height:auto;display:block;margin:16px auto 0;border-radius:10px}
 #story nav{margin-top:12px}
 @media(max-width:680px){
-.cards,.cards.career{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.cards,.cards.career{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .cards div{padding:6px;border-radius:12px}
 .cards span{font-size:12px}
 .cards strong{font-size:17px}
 #share{min-width:128px}
-#results canvas{margin-top:10px}
+#results h2{margin:16px 0 10px}#results canvas{margin-top:14px}
 }
 
 @media(max-height:700px) and (max-width:680px){
@@ -143,11 +143,11 @@ body.play header{padding:5px 0}
 #story:has(.final){padding:0 0 4px}
 #story .final h1{font-size:25px;margin:2px auto}
 #story .final small{font-size:10px}
-.cards,.cards.career{gap:4px}
+.cards,.cards.career{gap:9px}
 .cards div{padding:3px;line-height:1.15}
 .cards span{font-size:11px}
 .cards strong{font-size:15px}
-#results h2{margin:5px 0;font-size:14px}
+#results h2{margin:10px 0 8px;font-size:14px}
 #results canvas{width:128px;margin-top:8px}
 #story nav{margin-top:7px}
 }
