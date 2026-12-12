@@ -32,7 +32,7 @@ nav{justify-content:center;margin:20px auto 0}
 @media(max-width:800px){body.play header{width:94%;gap:9px}body.play #brand img{width:40px}#counter{font-size:12px}#steps{gap:2px}#story h1{font-size:clamp(42px,12vw,80px)}body.play footer{padding:10px 0}#chart{height:76px}nav button{padding:12px}}
 nav[hidden],#desc:empty{display:none}
 #brand{border:0;box-shadow:none;background:transparent}
-article,body.play article{background:#09152e;min-height:100svh}
+article,body.play article{background:#102e59;min-height:100svh}
 body:not(.play) header{position:absolute;top:3%;left:6%;padding:0;z-index:1}
 body:not(.play) main{padding:105px 0}
 #home{width:100%;text-align:center}
@@ -63,13 +63,9 @@ body.mapped #story h1{text-shadow:0 4px 16px #041125}
 const $=s=>document.querySelector(s),sky=$('canvas'),home=$('#home'),story=$('#story'),input=$('input')
 
 function art(c,w,h,t=0,poster=false){
-const a=c.getContext('2d'),size=poster?94:w<650?46:68
+const a=c.getContext('2d')
 a.clearRect(0,0,w,h)
-if(poster){a.fillStyle='#09152e';a.fillRect(0,0,w,h)}
-a.strokeStyle='rgba(139,192,255,.115)';a.beginPath()
-for(let x=(t*2)%size;x<w;x+=size){a.moveTo(x,0);a.lineTo(x,h)}
-for(let y=(t*3)%size;y<h;y+=size){a.moveTo(0,y);a.lineTo(w,y)}
-a.stroke()
+if(poster){a.fillStyle='#102e59';a.fillRect(0,0,w,h)}
 for(let i=1;i<=Math.min(260,w*h/5500);i++){
 const r=0.6+(i*.718%1)*1.9
 const x=w*(i*.618034%1)+12*Math.sin(i+t*.48),y=(h*(i*i*.1397%1)+t*(6+7*r))%(h+10)-5
