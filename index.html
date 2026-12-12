@@ -152,9 +152,20 @@ body.play header{padding:5px 0}
 #results canvas{width:128px;margin-top:8px}
 #story nav{margin-top:7px}
 }
+
+.locale{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #426589;border-radius:22px;background:#173357;color:#abedff;font-size:14px;font-weight:800;min-width:70px;height:44px}
+.locale:focus-within{outline:2px solid #88e6ff}
+#lang{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+#sound{margin-left:auto}
+header{gap:10px}
+body.play header{z-index:2}
+#title{overflow-wrap:anywhere}
+:lang(zh) small{letter-spacing:1px}
+@media(max-width:800px){body.play .locale{min-width:45px}body.play .locale svg{display:none}body.play header{gap:6px}#home h1{font-size:clamp(36px,13vw,96px)}}
+@media(max-width:480px){nav button#share{min-width:0}#next,#share{padding:0 10px;font-size:14px}#home input{font-size:16px}}
 </style>
 <article><img id="backdrop" alt="" draggable="false"><canvas id="sky"></canvas>
-<header><button id="brand"><img src="logo.webp" alt="TeeRecap" draggable="false"></button><div hidden id="meter"><div id="steps"></div></div><button id="sound" hidden type="button" aria-label="Звук"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button></header>
+<header><button id="brand"><img src="logo.webp" alt="TeeRecap" draggable="false"></button><div hidden id="meter"><div id="steps"></div></div><button id="sound" hidden type="button" aria-label="Звук"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button><label class="locale"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg><span id="code"></span><select id="lang" aria-label="Language"><option value="auto">Auto</option><option value="ru">Русский</option><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="pt">Português (Brasil)</option><option value="zh">简体中文</option><option value="fr">Français</option><option value="pl">Polski</option><option value="tr">Türkçe</option></select></label></header>
 <main><section id="home"><h1 id="title"></h1>
 <form><input required aria-label="DDNet nickname" maxlength="32" autocomplete="off" placeholder="Ник в DDNet"><button class="primary" id="go"></button></form>
 <output role="status"></output></section>
@@ -235,17 +246,90 @@ fig.append(icon,caption);box.append(fig)
 let still=matchMedia('(prefers-reduced-motion: reduce)').matches
 function paint(){let w=sky.clientWidth,h=sky.clientHeight,d=Math.min(devicePixelRatio,2);if(sky.width!==Math.floor(w*d)||sky.height!==Math.floor(h*d)){sky.width=w*d;sky.height=h*d;sky.getContext('2d').scale(d,d)};art(sky,w,h,performance.now()/560)}
 new ResizeObserver(paint).observe(sky);if(!still)setInterval(()=>{if(!document.hidden)paint()},65)
-let ru=navigator.language.startsWith('ru'),D,P,name='',slides=[],pos=0,run=0
-const tr=(a,b)=>ru?a:b, put=(id,v)=>$('#'+id).textContent=v
+const translations={"Now":["Jetzt","Antes","Agora","现在","Maintenant","Teraz","Şimdi"],
+"Before":["Früher","Antes","Antes","以前","Avant","Wcześniej","Önce"],
+"en":["de","es","pt-BR","zh-CN","fr","pl","tr"],
+"DDNet nickname":["DDNet-Name","Nick de DDNet","Nick do DDNet","DDNet 昵称","Pseudo DDNet","Nick w DDNet","DDNet takma adı"],
+"Your year<br>in <em>DDNet</em>":["Dein Jahr<br>in <em>DDNet</em>","Tu año<br>en <em>DDNet</em>","Seu ano<br>no <em>DDNet</em>","你的 <em>DDNet</em><br>年度回顾","Ton année<br>sur <em>DDNet</em>","Twój rok<br>w <em>DDNet</em>","<em>DDNet</em>’te<br>bir yılın"],
+"Start":["Los geht’s","Empezar","Começar","开始","Commencer","Zaczynamy","Başla"],
+"h ":[" Std. "," h "," h "," 小时 "," h "," godz. "," sa. "],
+"m":[" Min."," min"," min"," 分钟"," min"," min"," dk."],
+"Your year in DDNet":["Dein Jahr in DDNet","Tu año en DDNet","Seu ano no DDNet","你的 DDNet 年度回顾","Ton année sur DDNet","Twój rok w DDNet","DDNet’te bir yılın"],
+"\nPartial results":["\nErgebnisse unvollständig","\nResultados parciales","\nResultados parciais","\n部分数据缺失","\nRésultats partiels","\nNiepełne wyniki","\nKısmi sonuçlar"],
+"Playtime":["Spielzeit","Tiempo de juego","Tempo de jogo","游戏时长","Temps de jeu","Czas gry","Oyun süresi"],
+"Your playtime across all servers.":["Deine Spielzeit auf allen Servern.","Tu tiempo de juego en todos los servidores.","Seu tempo de jogo em todos os servidores.","你在所有服务器上的游戏总时长。","Ton temps de jeu sur tous les serveurs.","Twój czas gry na wszystkich serwerach.","Tüm sunucularda geçirdiğin süre."],
+"New maps":["Neue Maps","Mapas nuevos","Mapas novos","新通关地图","Nouvelles cartes","Nowe mapy","Yeni haritalar"],
+"Maps you finished for the first time this year.":["So viele Maps hast du dieses Jahr zum ersten Mal geschafft.","Mapas que completaste por primera vez este año.","Mapas que você completou pela primeira vez neste ano.","今年你首次通关的地图数量。","Cartes terminées pour la première fois cette année.","Tyle map udało ci się ukończyć po raz pierwszy w tym roku.","Bu yıl ilk kez tamamladığın harita sayısı."],
+"Points this year":["Punkte dieses Jahr","Puntos del año","Pontos do ano","年度积分","Points de l’année","Punkty w tym roku","Yıllık puan"],
+"Points from new maps at their current values.":["Punkte für neue Maps nach ihrem heutigen Wert.","Puntos de mapas nuevos según su valor actual.","Pontos dos mapas novos pelo valor atual.","按当前分值计算的新通关地图积分。","Points des nouvelles cartes selon leur valeur actuelle.","Punkty za nowe mapy według ich obecnej wartości.","Yeni haritalardan bugünkü değerleriyle kazandığın puanlar."],
+"Favourite mode":["Lieblingsmodus","Modo favorito","Modo favorito","最爱模式","Mode préféré","Ulubiony tryb","Favori mod"],
+"Most new maps in this mode: ":["Neue Maps in diesem Modus: ","Mapas nuevos en este modo: ","Mapas novos neste modo: ","该模式下新通关的地图：","Nouvelles cartes dans ce mode : ","Nowe mapy w tym trybie: ","Bu moddaki yeni haritalar: "],
+"Your highest scoring map this year":["Diese Map brachte dir dieses Jahr die meisten Punkte","El mapa que más puntos te dio este año","O mapa que mais rendeu pontos neste ano","今年你获得积分最多的地图","La carte qui t’a rapporté le plus de points cette année","Mapa, która dała ci najwięcej punktów w tym roku","Bu yıl en çok puan kazandığın harita"],
+"Peak activity":["Aktivster Monat","Mes más activo","Mês mais ativo","最活跃的月份","Mois le plus actif","Najaktywniejszy miesiąc","En aktif ay"],
+"Your style 2026":["Dein Stil 2026","Tu estilo en 2026","Seu estilo em 2026","2026 游戏风格","Ton style en 2026","Twój styl w 2026","2026 oyun tarzın"],
+"Specialist ":["Profi in ","Especialista en ","Especialista em ","专精模式：","Spécialiste en ","Specjalista od ","Uzmanlık alanın: "],
+"Explorer":["Entdecker","Explorador","Explorador","探索者","Explorateur","Odkrywca","Kaşif"],
+"Modes with new maps: ":["Modi mit neuen Maps: ","Modos con mapas nuevos: ","Modos com mapas novos: ","有新通关地图的模式数：","Modes avec de nouvelles cartes : ","Tryby z nowymi mapami: ","Yeni harita tamamladığın mod sayısı: "],
+"Remember…":["Weißt du noch…","¿Recuerdas…?","Lembra…?","还记得吗？","Tu te souviens…","Pamiętasz…","Hatırlıyor musun?"],
+"Which map started it all?":["Mit welcher Map fing alles an?","¿Con qué mapa empezó todo?","Em qual mapa tudo começou?","一切从哪张地图开始？","Sur quelle carte tout a commencé ?","Od której mapy wszystko się zaczęło?","Her şey hangi haritada başladı?"],
+"en-GB":["de-DE","es-ES","pt-BR","zh-CN","fr-FR","pl-PL","tr-TR"],
+"Your first finish":["Dein erster Zieleinlauf","Tu primera meta","Sua primeira chegada","首次通关","Ta première arrivée","Twoja pierwsza meta","İlk bitirişin"],
+"Your DDNet style":["Dein DDNet-Stil","Tu estilo en DDNet","Seu estilo no DDNet","你的 DDNet 风格","Ton style sur DDNet","Twój styl w DDNet","DDNet tarzın"],
+"Recent clans":["Letzte Clans","Clanes recientes","Clãs recentes","最近的战队","Clans récents","Ostatnie klany","Son klanlar"],
+"Total playtime":["Gesamte Spielzeit","Tiempo total de juego","Tempo total de jogo","累计游戏时长","Temps de jeu total","Łączny czas gry","Toplam oyun süresi"],
+"Your most replayed map":["Deine meistgespielte Map nach Abschlüssen","El mapa que más veces completaste","O mapa que você mais completou","通关次数最多的地图","Ta carte la plus souvent terminée","Najczęściej ukończona mapa","En çok tamamladığın harita"],
+"Finishes: ":["Abschlüsse: ","Veces completado: ","Conclusões: ","通关次数：","Arrivées : ","Ukończenia: ","Bitiriş sayısı: "],
+"All time":["Gesamt","Todo el tiempo","Todo o período","全部记录","Depuis le début","Od początku","Tüm zamanlar"],
+"Distinct maps finished":["Verschiedene Maps geschafft","Mapas distintos completados","Mapas diferentes concluídos","已通关的不同地图","Cartes différentes terminées","Różne ukończone mapy","Tamamlanan farklı haritalar"],
+"Teammate all time":["Häufigster Mitspieler","Tu compañero más habitual","Seu parceiro mais frequente","最佳搭档","Ton partenaire le plus fréquent","Najczęstszy partner","En sık oynadığın arkadaşın"],
+"Shared finishes: ":["Gemeinsame Zieleinläufe: ","Metas juntos: ","Chegadas juntos: ","共同通关次数：","Arrivées ensemble : ","Wspólne ukończenia: ","Birlikte bitirdiğiniz haritalar: "],
+"Your team all time":["Dein Team seit Beginn","Tu equipo de siempre","Sua equipe de sempre","历来队友","Ton équipe depuis le début","Twoja drużyna od początku","Tüm zamanlardaki takımın"],
+"Most shared finishes":["Die meisten gemeinsamen Zieleinläufe","Más metas juntos","Mais chegadas juntos","共同通关次数最多","Le plus d’arrivées ensemble","Najwięcej wspólnych ukończeń","En çok birlikte bitirdiklerin"],
+"Points":["Punkte","Puntos","Pontos","积分","Points","Punkty","Puan"],
+"Highest scoring map":["Meiste Punkte","Más puntos","Mais pontos","最高分地图","Meilleure carte","Najwięcej punktów","En çok puan"],
+"Peak month":["Aktivster Monat","Mes más activo","Mês mais ativo","最活跃月份","Mois le plus actif","Szczyt aktywności","En aktif ay"],
+"Maps finished":["Maps geschafft","Mapas completados","Mapas concluídos","已通关地图","Cartes terminées","Ukończone mapy","Biten haritalar"],
+"Total points":["Gesamtpunkte","Puntos totales","Total de pontos","总积分","Total des points","Suma punktów","Toplam puan"],
+"Most replayed":["Meiste Abschlüsse","Más completado","Mais concluído","最多通关","La plus terminée","Najczęściej kończona","En çok bitirilen"],
+"Teammate":["Mitspieler","Compañero","Parceiro","搭档","Partenaire","Partner","Takım arkadaşı"],
+"First map":["Erste Map","Primer mapa","Primeiro mapa","首张地图","Première carte","Pierwsza mapa","İlk harita"],
+"Save PNG":["PNG speichern","Guardar PNG","Baixar PNG","下载 PNG","Enregistrer le PNG","Pobierz PNG","PNG indir"],
+"Loading":["Laden","Cargando","Carregando","加载中","Chargement","Ładowanie","Yükleniyor"],
+"Could not load profile. Check spelling and case or retry later.":["Profil nicht gefunden. Prüfe die Schreibweise oder versuche es später erneut.","No se pudo cargar el perfil. Revisa las mayúsculas o inténtalo más tarde.","Não foi possível carregar o perfil. Confira o nick ou tente mais tarde.","无法加载资料。请检查昵称和大小写，或稍后重试。","Profil indisponible. Vérifie les majuscules ou réessaie plus tard.","Nie udało się wczytać profilu. Sprawdź wielkość liter lub spróbuj później.","Profil yüklenemedi. Büyük ve küçük harfleri kontrol et veya daha sonra tekrar dene."],
+"Recap QR code":["QR-Code zum Rückblick","Código QR del resumen","QR code da retrospectiva","年度回顾二维码","Code QR du bilan","Kod QR podsumowania","Özetin QR kodu"],
+"2026 recap":["Jahresrückblick 2026","Resumen de 2026","Retrospectiva 2026","2026 年度回顾","Bilan 2026","Podsumowanie 2026","2026 özeti"],
+"Scan to view the recap":["Scanne den Code für deinen Rückblick","Escanea para ver el resumen","Escaneie para ver a retrospectiva","扫码查看年度回顾","Scanne pour voir le bilan","Zeskanuj, aby zobaczyć podsumowanie","Özeti görmek için tara"],
+"Copy link":["Link kopieren","Copiar enlace","Copiar link","复制链接","Copier le lien","Kopiuj link","Bağlantıyı kopyala"],
+"Copied":["Kopiert","Copiado","Copiado","已复制","Copié","Skopiowano","Kopyalandı"],
+"Mute music":["Musik aus","Silenciar música","Silenciar música","关闭音乐","Couper la musique","Wycisz muzykę","Müziği kapat"],
+"Play music":["Musik an","Activar música","Ativar música","开启音乐","Activer la musique","Włącz muzykę","Müziği aç"]}
+const codes=['de','es','pt','zh','fr','pl','tr'],picker=$('#lang')
+const supported=['ru','en',...codes]
+function deviceLanguage(){
+return [...(navigator.languages||[]),navigator.language].map(v=>v?.toLowerCase().split('-')[0]).find(v=>supported.includes(v))||'en'
+}
+try{const saved=localStorage.getItem('recapLocale');if(supported.includes(saved))picker.value=saved}catch{}
+let lang,D,P,name='',slides=[],pos=0,run=0
+const tr=(a,b)=>lang==='ru'?a:translations[b]?.[codes.indexOf(lang)]??b, put=(id,v)=>$('#'+id).textContent=v
 function language(){
+lang=picker.value==='auto'?deviceLanguage():picker.value
+put('code',lang.toUpperCase())
+picker.options[0].textContent=({ru:'Авто',en:'Auto',de:'Automatisch',es:'Automático',pt:'Automático',zh:'自动',fr:'Automatique',pl:'Automatycznie',tr:'Otomatik'})[lang]+' ('+deviceLanguage().toUpperCase()+')'
+picker.setAttribute('aria-label',({ru:'Язык',en:'Language',de:'Sprache',es:'Idioma',pt:'Idioma',zh:'语言',fr:'Langue',pl:'Język',tr:'Dil'})[lang])
+put('loadingText',tr('Загрузка','Loading'))
+if($('output').textContent)$('output').textContent=tr('Не удалось получить профиль. Проверь ник и регистр букв или попробуй позже.','Could not load profile. Check spelling and case or retry later.')
+soundState()
 document.documentElement.lang=tr('ru','en');input.placeholder=tr('Ник в DDNet','DDNet nickname')
 $('#title').innerHTML=tr('Твой год<br>в <em>DDNet</em>','Your year<br>in <em>DDNet</em>')
 put('go',tr('Начнём','Start'))
-if(!story.hidden)build()}
+input.setAttribute('aria-label',input.placeholder);if(!story.hidden)build()}
+picker.onchange=()=>{try{localStorage.setItem('recapLocale',picker.value)}catch{}language()}
+window.addEventListener('languagechange',()=>{if(picker.value==='auto')language()})
 let split=0
 function pointsText(n){
 const forms={one:'поинт',few:'поинта',many:'поинтов',other:'поинта'}
-return n+' '+tr(forms[new Intl.PluralRules('ru').select(n)],n===1?'point':'points')
+const plural=new Intl.PluralRules(lang).select(n)
+return n+' '+({ru:forms[plural],de:n===1?'Punkt':'Punkte',es:n===1?'punto':'puntos',pt:n===1?'ponto':'pontos',zh:'积分',fr:n>1?'points':'point',pl:({one:'punkt',few:'punkty'})[plural]||'punktów',tr:'puan',en:n===1?'point':'points'})[lang]
 }
 let groups=[],copyTimer
 function build(){
@@ -309,6 +393,7 @@ team?.length&&[tr('Напарник','Teammate'),team[0].name]].filter(Boolean)]
 if(groups[1].length<4&&first?.map)groups[1].push([tr('Первая карта','First map'),first.map])
 if(groups[1].length<4&&P?.general_activity?.total_seconds_played)groups[1].push([tr('Время в игре','Playtime'),hours(P.general_activity.total_seconds_played)])
 add('',name,'')
+pos=Math.min(pos,slides.length-1)
 show()}
 function show(dir=0,offset=0){
 let old=pos>=split
@@ -329,7 +414,7 @@ meter.innerHTML=[0,split].map((start,j)=>'<div class="track">'+slides.slice(star
 meter.querySelectorAll('i').forEach((el,i)=>el.classList.toggle('on',i<=pos))
 meter.children[0].style.setProperty('--fill',Math.min(1,(pos+1)/split))
 meter.children[1].style.setProperty('--fill',Math.max(0,(pos+1-split)/(slides.length-split)))
-$('#chart').innerHTML=m?m.map((v,i)=>'<b style="height:'+Math.max(1,v/Math.max(...m)*100)+'%" title="'+Math.round(v/60)+' min"><span>'+(i+1)+'</span></b>').join(''):''
+$('#chart').innerHTML=m?m.map((v,i)=>'<b style="height:'+Math.max(1,v/Math.max(...m)*100)+'%" title="'+Math.round(v/60)+' '+tr('мин','m').trim()+'" ><span>'+(i+1)+'</span></b>').join(''):''
 $('nav').hidden=!last;put('next',tr('Скачать PNG','Save PNG'));resetCopy()
 $('#page').classList.toggle('final',last)
 $('#results').hidden=!last
@@ -452,12 +537,12 @@ put('share',tr('Скопировано','Copied'))
 copyTimer=setTimeout(resetCopy,1000)
 }catch{prompt('URL',url)}
 }
-onkeydown=e=>{if(story.hidden){if(e.key==='Escape'&&!$('#loading').hidden)reset();return};if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);if(e.key==='Escape')reset()}
+onkeydown=e=>{if(e.target===picker)return;if(story.hidden){if(e.key==='Escape'&&!$('#loading').hidden)reset();return};if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);if(e.key==='Escape')reset()}
 
 let drag,unlock=0
 const surface=$('article')
 surface.onpointerdown=e=>{
-if(story.hidden||!e.isPrimary||e.button!==0||e.target.closest('button,input'))return
+if(story.hidden||!e.isPrimary||e.button!==0||e.target.closest('button,input,select,.locale'))return
 surface.setPointerCapture(e.pointerId)
 drag={id:e.pointerId,x:e.clientX,y:e.clientY}
 }
@@ -474,7 +559,7 @@ $('#page').style.transform=''
 if(e.type==='pointerup'&&Math.abs(dx)>Math.max(Math.abs(dy),Math.min(75,innerWidth*.13))&&pos+dir>=0&&pos+dir<slides.length)move(dir,dx)
 }
 surface.addEventListener('wheel',e=>{
-if(!story.hidden&&!ctx)music()
+if(e.target===picker)return;if(!story.hidden&&!ctx)music()
 if(story.hidden||e.ctrlKey)return
 let horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY),delta=horizontal?e.deltaX:e.deltaY
 if(!horizontal&&surface.scrollHeight>surface.clientHeight+2&&(delta>0||surface.scrollTop>0))return
@@ -531,7 +616,5 @@ document.addEventListener(type,tryMusic,{capture:true,passive:true})
 }
 window.addEventListener('pageshow',()=>music())
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)music()})
-soundState()
-music()
-language();if(location.hash.startsWith('#/2026/'))try{start(decodeURIComponent(location.hash.slice(7)))}catch{}
+language();music();if(location.hash.startsWith('#/2026/'))try{start(decodeURIComponent(location.hash.slice(7)))}catch{}
 </script></html>
