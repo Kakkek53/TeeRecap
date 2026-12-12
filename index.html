@@ -153,38 +153,38 @@ let pts=maps.reduce((s,v)=>s+v.points,0),top=maps[0],mode=Object.keys(counts).so
 for(let m of P?.playtime_per_month||[])if(m.year_month.startsWith('2026-'))months[+m.year_month.slice(5)-1]+=m.seconds_played
 let hours=s=>Math.floor(s/3600)+tr(' ч ','h ')+Math.floor(s%3600/60)+tr(' мин','m'),time=hours(months.reduce((a,b)=>a+b)),peak=Math.max(...months)
 let summary=[P&&time,D&&tr('Новых карт: '+maps.length,'New maps: '+maps.length),D&&('+'+pts+tr(' очк.',' pts'))].filter(Boolean).join('\n')
-add('TeeRecap 2026',name,tr('Твой год в DDNet','Your year in DDNet')+(!P||!D?tr(' / Часть данных недоступна',' / Partial results'):''))
+add('TeeRecap 2026',name,tr('Твой год в DDNet','Your year in DDNet')+(!P||!D?tr('\nЧасть данных недоступна','\nPartial results'):''))
 if(P)add(tr('Время в игре','Playtime'),time,tr('Столько времени ты провёл в игре на всех серверах.','Your playtime across all servers.'))
 if(D){
 add(tr('Новые карты','New maps'),maps.length,tr('Столько карт ты впервые прошёл в этом году.','Maps you finished for the first time this year.'))
 add(tr('Очки за год','Points this year'),'+'+pts,tr('Очки за новые карты по их текущей стоимости.','Points from new maps at their current values.'))
 if(top){
 add(tr('Любимый режим','Favourite mode'),mode,tr('Больше всего новых карт в этом режиме: ','Most new maps in this mode: ')+counts[mode])
-add(tr('Самая дорогая карта','Highest scoring map'),top.map,top.mode+' / '+top.points+tr(' очк. за первое прохождение',' pts for your first finish'),null,{map:top.map})}}
-if(peak)add(tr('Пик активности','Peak activity'),new Date(2026,months.indexOf(peak),1).toLocaleString(tr('ru','en'),{month:'long'}),hours(peak)+' / 2026',months)
+add(tr('Самая дорогая карта','Highest scoring map'),top.map,top.mode+', '+top.points+tr(' очк. за первое прохождение',' pts for your first finish'),null,{map:top.map})}}
+if(peak)add(tr('Пик активности','Peak activity'),new Date(2026,months.indexOf(peak),1).toLocaleString(tr('ru','en'),{month:'long'}),hours(peak),months)
 if(mode)add(tr('Твой стиль 2026','Your style 2026'),counts[mode]*2>maps.length?tr('Специалист ','Specialist ')+mode:tr('Исследователь','Explorer'),tr('Режимов с новыми картами: ','Modes with new maps: ')+Object.keys(counts).length)
 
 split=slides.length
 add(tr('Вся история','All time'),tr('А помнишь…','Remember…'),tr('С какой карты всё началось?','Which map started it all?'))
 const date=x=>new Date(x).toLocaleDateString(tr('ru-RU','en-GB'),{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})
 const first=D?.first_finish
-if(first?.timestamp&&first.map)add(tr('Твой первый финиш','Your first finish'),first.map,date(first.timestamp*1000)+(first.time?' / '+Math.floor(first.time/60)+':'+String(Math.floor(first.time%60)).padStart(2,'0'):''),null,{map:first.map})
+if(first?.timestamp&&first.map)add(tr('Твой первый финиш','Your first finish'),first.map,date(first.timestamp*1000)+(first.time?'\n'+Math.floor(first.time/60)+':'+String(Math.floor(first.time%60)).padStart(2,'0'):''),null,{map:first.map})
 const records=(P?.recent_player_info||[]).filter(r=>r.last_seen).sort((a,b)=>a.last_seen.localeCompare(b.last_seen))
 for(const key of ['clan','skin_name']){
 const rows=records.filter(r=>r[key]?.trim())
 if(!rows.length)continue
 let firstRow=rows[0],latest=rows.at(-1)
-add(key==='clan'?tr('Недавние кланы','Recent clans'):tr('Недавние скины','Recent skins'),firstRow[key],date(firstRow.last_seen)+(latest[key]!==firstRow[key]?' → '+latest[key]+' / '+date(latest.last_seen):''),null,key==='skin_name'?{skins:[...new Set([firstRow[key],latest[key]])]}:null)
+add(key==='clan'?tr('Недавние кланы','Recent clans'):tr('Недавние скины','Recent skins'),firstRow[key],date(firstRow.last_seen)+(latest[key]!==firstRow[key]?' → '+latest[key]+', '+date(latest.last_seen):''),null,key==='skin_name'?{skins:[...new Set([firstRow[key],latest[key]])]}:null)
 }
 if(P?.general_activity?.total_seconds_played)add(tr('Всё время в игре','Total playtime'),hours(P.general_activity.total_seconds_played),'')
 if(D?.types){
 const all=Object.values(D.types).flatMap(t=>Object.entries(t.maps)).filter(([,v])=>v.finishes>0)
 const favorite=all.sort((a,b)=>b[1].finishes-a[1].finishes)[0]
 if(favorite)add(tr('Сюда ты возвращался чаще всего','Your most replayed map'),favorite[0],tr('Финишей: ','Finishes: ')+favorite[1].finishes,null,{map:favorite[0]})
-add(tr('За всё время','All time'),all.length,tr('Пройдено разных карт','Distinct maps finished')+' / '+(D.points?.points||0)+tr(' очк.',' pts'))}
+add(tr('За всё время','All time'),all.length,tr('Пройдено разных карт','Distinct maps finished')+'\n'+(D.points?.points||0)+tr(' очк.',' pts'))}
 let team=D?.favorite_partners||P?.favourite_teammates
 if(team?.length){add(tr('Напарник за всё время','Teammate all time'),team[0].name,tr('Совместных финишей: ','Shared finishes: ')+(team[0].finishes??team[0].ranks_together))
-if(team.length>1)add(tr('Твоя команда за всё время','Your team all time'),team.slice(0,3).map(v=>v.name).join(' / '),tr('Топ по совместным финишам','Most shared finishes'))}
+if(team.length>1)add(tr('Твоя команда за всё время','Your team all time'),team.slice(0,3).map(v=>v.name).join(', '),tr('Топ по совместным финишам','Most shared finishes'))}
 add('TeeRecap 2026',name,summary)
 show()}
 function show(dir=0,offset=0){
@@ -242,7 +242,7 @@ function save(){
 let c=document.createElement('canvas');c.width=1080;c.height=1920;art(c,1080,1920,0,true)
 let a=c.getContext('2d');a.textAlign='center'
 function line(v,y,size,col='white'){a.fillStyle=col;a.font='italic 900 '+size+'px Arial';a.fillText(v,540,y,960)}
-line('TeeRecap  /  2026',155,64,'#94ecff');line(name,365,136)
+line('TeeRecap 2026',155,64,'#94ecff');line(name,365,136)
 slides.at(-1)[2].split('\n').forEach((v,i)=>line(v,575+i*151,102))
 let link=document.createElement('a');link.download='TeeRecap-2026.png';link.href=c.toDataURL();link.click()}
 $('#brand').onclick=reset;
