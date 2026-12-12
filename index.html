@@ -1,8 +1,11 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TeeRecap DDNet 2026</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;1000&amp;display=swap">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#09163b;color:white;font:600 17px Arial,sans-serif}canvas{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}article{position:relative;min-height:max(640px,100svh);display:flex;flex-direction:column;overflow:hidden}header,footer,main{position:relative;margin:auto;width:min(85%,1220px)}header,footer{display:flex;align-items:center;justify-content:space-between;margin:0 auto;padding:32px 0}header strong{font:bold italic 29px Arial;letter-spacing:-2px}strong span{color:#80e6ff}button,input{font:inherit;border:none;border-radius:14px;padding:15px 20px}button{cursor:pointer;background:#fff2;color:white}button:hover{filter:brightness(1.13);transform:translateY(-2px)}header button{padding:10px 16px;font-size:14px;border:1px solid #ffffff40}main{padding:45px 0}section{width:53%}small{color:#88e6ff;font-size:14px;letter-spacing:3px;text-transform:uppercase}h1{font:1000 italic clamp(68px,8.7vw,138px)/.93 Arial,sans-serif;letter-spacing:-.075em;margin:24px 0;text-shadow:0 6px #193776}em{color:#85ebff}p{line-height:1.45;color:#d9ecff;margin:20px 0 28px}form{background:white;border-radius:19px;display:flex;padding:6px;max-width:475px;box-shadow:0 10px 32px #02093344}input{min-width:0;flex:1;color:#122554;background:none;padding:12px}button.primary{background:#ff435d;box-shadow:inset 0 -4px #cb294b}footer{font-size:13px;color:#def5ff;text-shadow:0 1px 5px #092454}#story h1{font-size:clamp(42px,5.7vw,96px);overflow-wrap:anywhere;letter-spacing:-.05em}nav{display:flex;gap:8px;flex-wrap:wrap}#steps{display:flex;gap:5px;margin-bottom:32px}i{height:4px;flex:1;border-radius:4px;background:#fff3}i.on{background:#93efff}#chart{display:flex;height:110px;gap:5px;align-items:end;margin:0 0 30px}#chart:empty{display:none}b{flex:1;background:#83dcff;text-align:center;border-radius:4px;position:relative}b span{position:absolute;top:100%;left:0;right:0;font-size:12px}#brand{background:none;padding:0}output{display:block;color:#ffdfdb;max-width:470px}button:disabled{opacity:.6}
+#label:empty{display:none}
+*{box-sizing:border-box}body{margin:0;background:#09163b;color:white;font:600 17px Nunito,Arial,sans-serif}canvas{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}article{position:relative;min-height:max(640px,100svh);display:flex;flex-direction:column;overflow:hidden}header,footer,main{position:relative;margin:auto;width:min(85%,1220px)}header,footer{display:flex;align-items:center;justify-content:space-between;margin:0 auto;padding:32px 0}header strong{font:bold italic 29px Arial;letter-spacing:-2px}strong span{color:#80e6ff}button,input{font:inherit;border:none;border-radius:14px;padding:15px 20px}button{cursor:pointer;background:#fff2;color:white}button:hover{filter:brightness(1.13);transform:translateY(-2px)}header button{padding:10px 16px;font-size:14px;border:1px solid #ffffff40}main{padding:45px 0}section{width:53%}small{color:#88e6ff;font-size:14px;letter-spacing:3px;text-transform:uppercase}h1{font:1000 clamp(68px,8.7vw,138px)/.93 Nunito,Arial,sans-serif;letter-spacing:-.035em;margin:24px 0;text-shadow:0 6px #193776}em{color:#85ebff}p{line-height:1.45;color:#d9ecff;margin:20px 0 28px}form{background:white;border-radius:19px;display:flex;padding:6px;max-width:475px;box-shadow:0 10px 32px #02093344}input{min-width:0;flex:1;color:#122554;background:none;padding:12px}button.primary{background:#ff435d;box-shadow:inset 0 -4px #cb294b}footer{font-size:13px;color:#def5ff;text-shadow:0 1px 5px #092454}#story h1{font-size:clamp(42px,5.7vw,96px);overflow-wrap:anywhere;letter-spacing:-.035em}nav{display:flex;gap:8px;flex-wrap:wrap}#steps{display:flex;gap:5px;margin-bottom:32px}i{height:4px;flex:1;border-radius:4px;background:#fff3}i.on{background:#93efff}#chart{display:flex;height:110px;gap:5px;align-items:end;margin:0 0 30px}#chart:empty{display:none}b{flex:1;background:#83dcff;text-align:center;border-radius:4px;position:relative}b span{position:absolute;top:100%;left:0;right:0;font-size:12px}#brand{background:none;padding:0}output{display:block;color:#ffdfdb;max-width:470px}button:disabled{opacity:.6}
 @media(max-width:800px){article{min-height:max(840px,100svh)}header,footer{padding:20px 0}main{margin:0 auto;padding:22px 0 350px}section{width:100%}h1{font-size:clamp(62px,15vw,98px);margin:16px 0}body{font-size:16px}button{padding:14px}small{font-size:12px}footer{margin-top:auto}#steps{margin-bottom:20px}p{margin:16px 0}#story h1{font-size:43px}}
 
 #brand img{width:88px;display:block}
@@ -21,7 +24,7 @@ body.play footer{padding:16px 0}
 #steps .past.on,#steps .past~.on{background:#ffcf77}
 #story{width:100%;text-align:center;overflow:hidden;padding:18px 0}
 #page{width:100%;padding:0 6%;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:48svh}
-#story h1{font-size:clamp(50px,min(10vw,15vh),160px);max-width:100%;line-height:1.04;padding:0 .12em .08em;letter-spacing:-.055em;margin:18px auto 8px}
+#story h1{font-size:clamp(50px,min(10vw,15vh),160px);max-width:100%;line-height:1.04;padding:0 .12em .08em;letter-spacing:-.035em;margin:18px auto 8px}
 #story h1.long{font-size:clamp(32px,5vw,82px)}
 #story p{font-size:clamp(17px,2vw,26px);max-width:760px;overflow-wrap:anywhere;margin:12px auto}
 #story small{color:#abedff}
@@ -149,7 +152,7 @@ let pts=maps.reduce((s,v)=>s+v.points,0),top=maps[0],mode=Object.keys(counts).so
 for(let m of P?.playtime_per_month||[])if(m.year_month.startsWith('2026-'))months[+m.year_month.slice(5)-1]+=m.seconds_played
 let hours=s=>Math.floor(s/3600)+tr(' ч ','h ')+Math.floor(s%3600/60)+tr(' мин','m'),time=hours(months.reduce((a,b)=>a+b)),peak=Math.max(...months)
 let summary=[P&&time,D&&tr('Новых карт: '+maps.length,'New maps: '+maps.length),D&&('+'+pts+tr(' очк.',' pts'))].filter(Boolean).join('\n')
-add('TeeRecap 2026',name,tr('Твой год в DDNet','Your year in DDNet')+(!P||!D?tr('\nЧасть данных недоступна','\nPartial results'):''))
+add('',name,tr('Твой год в DDNet','Your year in DDNet')+(!P||!D?tr('\nЧасть данных недоступна','\nPartial results'):''))
 if(P)add(tr('Время в игре','Playtime'),time,tr('Столько времени ты провёл в игре на всех серверах.','Your playtime across all servers.'))
 if(D){
 add(tr('Новые карты','New maps'),maps.length,tr('Столько карт ты впервые прошёл в этом году.','Maps you finished for the first time this year.'))
@@ -181,7 +184,7 @@ add(tr('За всё время','All time'),all.length,tr('Пройдено ра
 let team=D?.favorite_partners||P?.favourite_teammates
 if(team?.length){add(tr('Напарник за всё время','Teammate all time'),team[0].name,tr('Совместных финишей: ','Shared finishes: ')+(team[0].finishes??team[0].ranks_together))
 if(team.length>1)add(tr('Твоя команда за всё время','Your team all time'),team.slice(0,3).map(v=>v.name).join(', '),tr('Топ по совместным финишам','Most shared finishes'))}
-add('TeeRecap 2026',name,summary)
+add('',name,summary)
 show()}
 function show(dir=0,offset=0){
 let old=pos>=split
@@ -237,8 +240,8 @@ name=n;pos=0;home.hidden=true;story.hidden=false;history.replaceState(null,'','#
 function save(){
 let c=document.createElement('canvas');c.width=1080;c.height=1920;art(c,1080,1920,0,true)
 let a=c.getContext('2d');a.textAlign='center'
-function line(v,y,size,col='white'){a.fillStyle=col;a.font='italic 900 '+size+'px Arial';a.fillText(v,540,y,960)}
-line('TeeRecap 2026',155,64,'#94ecff');line(name,365,136)
+function line(v,y,size,col='white'){a.fillStyle=col;a.font='1000 '+size+'px Nunito,Arial,sans-serif';a.fillText(v,540,y,960)}
+line(name,365,136)
 slides.at(-1)[2].split('\n').forEach((v,i)=>line(v,575+i*151,102))
 let link=document.createElement('a');link.download='TeeRecap-2026.png';link.href=c.toDataURL();link.click()}
 $('#brand').onclick=reset;
