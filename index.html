@@ -71,6 +71,8 @@ nav{gap:12px}
 #next::before{content:'';width:20px;height:20px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%203v12m-5-5%205%205%205-5M4%2015v4q0%202%202%202h12q2%200%202-2v-4%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
 #share::before{content:'';width:20px;height:20px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M10%2014l4-4M8%2011l-3%203a4%204%200%200%200%206%206l3-3M16%2013l3-3a4%204%200%200%200-6-6l-3%203%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
 @media(max-width:520px){#go,#next,#share{font-size:15px;min-height:46px;padding:0 13px;gap:7px}#home input{padding:0 8px}nav{gap:8px}}
+#story h1.skin-title{font-size:clamp(34px,min(7.5vw,10svh),100px);text-wrap:balance;margin:0 auto 12px}
+@media(max-width:600px){#story h1.skin-title{font-size:clamp(32px,10vw,50px);max-width:9em}}
 </style>
 <article><img id="backdrop" alt="" draggable="false"><canvas id="sky"></canvas>
 <header><button id="brand"><img src="logo.webp" alt="TeeRecap" draggable="false"></button><div hidden id="meter"><div id="counter"><span id="part"></span></div><div id="steps"></div></div></header>
@@ -197,7 +199,7 @@ if(!rows.length)continue
 let firstRow=rows[0],latest=rows.at(-1)
 if(key==='skin_name'){
 const previous=rows.find(row=>row.skin_name!==latest.skin_name)||latest
-add('','','',null,{skins:[previous.skin_name,latest.skin_name]})
+add('',tr('Твой стиль в DDNet','Your DDNet style'),'',null,{skins:[previous.skin_name,latest.skin_name]})
 }else add(tr('Недавние кланы','Recent clans'),firstRow[key],date(firstRow.last_seen)+(latest[key]!==firstRow[key]?' → '+latest[key]+', '+date(latest.last_seen):''))
 }
 if(P?.general_activity?.total_seconds_played)add(tr('Всё время в игре','Total playtime'),hours(P.general_activity.total_seconds_played),'')
@@ -227,6 +229,7 @@ $('#chart').innerHTML=m?m.map((v,i)=>'<b style="height:'+Math.max(1,v/Math.max(.
 $('nav').hidden=!last;put('next',tr('Сохранить PNG','Save PNG'));put('share',tr('Ссылка','Copy link'))
 
 const page=$('#page'),v=$('#value')
+v.classList.toggle('skin-title',!!asset?.skins)
 v.classList.toggle('long',String(value).length>18)
 page.style.transform=''
 for(const anim of page.getAnimations({subtree:true}))anim.cancel()
