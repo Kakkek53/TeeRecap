@@ -17,8 +17,8 @@ body.play footer{padding:16px 0}
 
 
 #meter{flex:1;min-width:0}
-#counter{display:flex;justify-content:space-between;font-size:14px;font-variant-numeric:tabular-nums}
-#steps{margin:9px 0 0;gap:4px}
+
+#steps{margin:0;gap:4px}
 #steps i{height:6px;transition:background .3s}
 #steps .past{margin-left:10px}
 #steps .past.on,#steps .past~.on{background:#ffcf77}
@@ -32,7 +32,7 @@ body.archive #story small{color:#ffdc91}
 #chart{width:min(480px,94%);margin-top:20px}
 nav{justify-content:center;margin:20px auto 0}
 #gift{width:min(23vh,210px);pointer-events:none}
-@media(max-width:800px){body.play header{width:94%;gap:9px}body.play #brand img{width:40px}#counter{font-size:12px}#steps{gap:2px}#story h1{font-size:clamp(42px,12vw,80px)}body.play footer{padding:10px 0}#chart{height:76px}nav button{padding:12px}}
+@media(max-width:800px){body.play header{width:94%;gap:9px}body.play #brand img{width:40px}#steps{gap:2px}#story h1{font-size:clamp(42px,12vw,80px)}body.play footer{padding:10px 0}#chart{height:76px}nav button{padding:12px}}
 nav[hidden],#desc:empty{display:none}
 #brand{border:0;box-shadow:none;background:transparent}
 article,body.play article{background:#091a36;min-height:100svh}
@@ -75,14 +75,14 @@ nav{gap:12px}
 @media(max-width:600px){#story h1.skin-title{font-size:clamp(32px,10vw,50px);max-width:9em}}
 
 #title em{font-style:normal}
-#counter[hidden]{display:none}
+
 #steps{gap:12px}
 .track{display:flex;flex:1;gap:4px}
 .track:nth-child(2) i.on{background:#ffcf77}
 #label{max-width:48ch;line-height:1.55;text-wrap:balance}
 @media(max-width:800px){
 body.play header{gap:14px;padding:14px 0}
-#counter,#steps i{display:none}
+#steps i{display:none}
 #steps{margin:0;gap:9px}
 .track{background:#ffffff35;border-radius:8px;overflow:hidden;height:8px}
 .track::before{content:'';width:100%;background:#93efff;border-radius:inherit;transform-origin:left;transform:scaleX(var(--fill,0))}
@@ -101,7 +101,7 @@ body:not(.play) main{margin:auto;padding:100px 0 70px}
 }
 </style>
 <article><img id="backdrop" alt="" draggable="false"><canvas id="sky"></canvas>
-<header><button id="brand"><img src="logo.webp" alt="TeeRecap" draggable="false"></button><div hidden id="meter"><div id="counter"><span id="part"></span></div><div id="steps"></div></div></header>
+<header><button id="brand"><img src="logo.webp" alt="TeeRecap" draggable="false"></button><div hidden id="meter"><div id="steps"></div></div></header>
 <main><section id="home"><h1 id="title"></h1>
 <form><input required aria-label="DDNet nickname" maxlength="32" autocomplete="off" placeholder="Ник в DDNet"><button class="primary" id="go"></button></form>
 <output role="status"></output></section>
@@ -245,7 +245,7 @@ let old=pos>=split
 document.body.classList.add('play')
 document.body.classList.toggle('archive',old)
 $('#meter').hidden=false
-$('#counter').hidden=old;put('part',tr('Твой 2026','Your 2026'))
+
 $('#gift').hidden=pos!==0&&pos!==split&&pos!==slides.length-1
 
 
