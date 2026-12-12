@@ -4,13 +4,40 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#09163b;color:white;font:600 17px Arial,sans-serif}canvas{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}article{position:relative;min-height:max(640px,100svh);display:flex;flex-direction:column;overflow:hidden}header,footer,main{position:relative;margin:auto;width:min(85%,1220px)}header,footer{display:flex;align-items:center;justify-content:space-between;margin:0 auto;padding:32px 0}header strong{font:bold italic 29px Arial;letter-spacing:-2px}strong span{color:#80e6ff}button,input{font:inherit;border:none;border-radius:14px;padding:15px 20px}button{cursor:pointer;background:#fff2;color:white}button:hover{filter:brightness(1.13);transform:translateY(-2px)}header button{padding:10px 16px;font-size:14px;border:1px solid #ffffff40}main{padding:45px 0}section{width:53%}small{color:#88e6ff;font-size:14px;letter-spacing:3px;text-transform:uppercase}h1{font:1000 italic clamp(68px,8.7vw,138px)/.93 Arial,sans-serif;letter-spacing:-.075em;margin:24px 0;text-shadow:0 6px #193776}em{color:#85ebff}p{line-height:1.45;color:#d9ecff;margin:20px 0 28px}form{background:white;border-radius:19px;display:flex;padding:6px;max-width:475px;box-shadow:0 10px 32px #02093344}input{min-width:0;flex:1;color:#122554;background:none;padding:12px}button.primary{background:#ff435d;box-shadow:inset 0 -4px #cb294b}#demo{font-size:14px;background:none;padding:17px 0;color:#c3eaff}footer{font-size:13px;color:#def5ff;text-shadow:0 1px 5px #092454}#story h1{font-size:clamp(42px,5.7vw,96px);overflow-wrap:anywhere;letter-spacing:-.05em}nav{display:flex;gap:8px;flex-wrap:wrap}#steps{display:flex;gap:5px;margin-bottom:32px}i{height:4px;flex:1;border-radius:4px;background:#fff3}i.on{background:#93efff}#chart{display:flex;height:110px;gap:5px;align-items:end;margin:0 0 30px}#chart:empty{display:none}b{flex:1;background:#83dcff;text-align:center;border-radius:4px;position:relative}b span{position:absolute;top:100%;left:0;right:0;font-size:12px}#brand{background:none;padding:0}output{display:block;color:#ffdfdb;max-width:470px}button:disabled{opacity:.6}
 @media(max-width:800px){article{min-height:max(840px,100svh)}header,footer{padding:20px 0}main{margin:0 auto;padding:22px 0 350px}section{width:100%}h1{font-size:clamp(62px,15vw,98px);margin:16px 0}body{font-size:16px}button{padding:14px}small{font-size:12px}footer{margin-top:auto}#steps{margin-bottom:20px}p{margin:16px 0}#story h1{font-size:43px}}
+
+#brand img{width:88px;display:block}
+body.play article{min-height:100svh;height:100dvh;overflow:auto;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}
+body.play header{padding:10px 0;gap:18px}
+body.play #brand img{width:54px}
+body.play main{padding:0;width:100%;margin:auto}
+body.play footer{padding:16px 0}
+body.play canvas{opacity:.13}
+body.play article{background:radial-gradient(ellipse at 50% 70%,var(--tone),transparent 74%),#07122e}
+#meter{flex:1;min-width:0}
+#counter{display:flex;justify-content:space-between;font-size:14px;font-variant-numeric:tabular-nums}
+#steps{margin:9px 0 0;gap:4px}
+#steps i{height:6px;transition:background .3s}
+#steps .past{margin-left:10px}
+#steps .past.on,#steps .past~.on{background:#ffcf77}
+#story{width:100%;text-align:center;overflow:hidden;padding:18px 0}
+#page{width:100%;padding:0 6%;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:48svh}
+#story h1{font-size:clamp(50px,min(10vw,15vh),160px);max-width:100%;line-height:1.04;padding:0 .12em .08em;letter-spacing:-.055em;margin:18px auto 8px}
+#story h1.long{font-size:clamp(32px,5vw,82px)}
+#story p{font-size:clamp(17px,2vw,26px);max-width:760px;overflow-wrap:anywhere;margin:12px auto}
+#story small{color:#abedff}
+body.archive #story small{color:#ffdc91}
+#chart{width:min(480px,94%);margin-top:20px}
+nav{justify-content:center;margin:20px auto 0}
+#hint{margin-top:18px;font-size:13px;color:#bfdbff}
+#gift{width:min(23vh,210px);pointer-events:none}
+@media(max-width:800px){body.play header{width:94%;gap:9px}body.play #brand img{width:40px}#counter{font-size:12px}#steps{gap:2px}#story h1{font-size:clamp(42px,12vw,80px)}body.play footer{padding:10px 0}#chart{height:76px}#lang{padding:9px}nav button{padding:12px}}
 </style>
 <article><canvas id="sky"></canvas>
-<header><button id="brand"><strong>Tee<span>Recap</span></strong></button><button id="lang"></button></header>
+<header><button id="brand"><img src="logo.webp" alt="TeeRecap" draggable="false"></button><div hidden id="meter"><div id="counter"><span id="part"></span><span id="count"></span></div><div id="steps"></div></div><button id="lang"></button></header>
 <main><section id="home"><small>DDNet • 2026</small><h1 id="title"></h1><p id="intro"></p>
 <form><input required aria-label="DDNet nickname" maxlength="32" autocomplete="off" placeholder="Kakkek53"><button class="primary" id="go"></button></form>
 <button id="demo"></button><output role="status"></output></section>
-<section hidden id="story" aria-live="polite"><div id="steps"></div><small id="label"></small><h1 id="value"></h1><p id="desc"></p><div id="chart"></div><nav><button id="prev">←</button><button id="next" class="primary"></button><button id="share"></button></nav></section></main>
+<section hidden id="story" aria-live="polite"><div id="page"><img id="gift" src="logo.webp" alt="" hidden><small id="label"></small><h1 id="value"></h1><p id="desc"></p><div id="chart"></div></div><nav><button id="prev">←</button><button id="next" class="primary"></button><button id="share"></button></nav><div id="hint"></div></section></main>
 <footer><span>by Kakkek53</span><span>DDNet × DDStats</span></footer></article>
 <script>
 const $=s=>document.querySelector(s),sky=$('canvas'),home=$('#home'),story=$('#story'),input=$('input')
@@ -59,6 +86,7 @@ put('lang',tr('EN','RU'));$('#title').innerHTML=tr('Твой год<br>в <em>DD
 put('intro',tr('Введи ник и вспомни, каким был твой 2026-й.','Enter your nickname to relive 2026.'))
 put('go',tr('Поехали →','Let’s go →'));put('demo',tr('Посмотреть итоги Kakkek53 ↗','View Kakkek53’s recap ↗'))
 if(!story.hidden)build()}
+let split=0
 function build(){
 slides=[];let add=(...args)=>slides.push(args)
 let maps=[],counts={},months=Array(12).fill(0)
@@ -78,20 +106,73 @@ if(top){
 add(tr('Любимый режим','Favourite mode'),mode,tr('Больше всего новых карт в этом режиме — ','Most new maps in this mode — ')+counts[mode])
 add(tr('Самая дорогая карта','Highest scoring map'),top.map,top.mode+' · '+top.points+tr(' очк. за первое прохождение',' pts for your first finish'))}}
 if(peak)add(tr('Пик активности','Peak activity'),new Date(2026,months.indexOf(peak),1).toLocaleString(tr('ru','en'),{month:'long'}),hours(peak)+' · 2026',months)
+if(mode)add(tr('Твой стиль • 2026','Your style • 2026'),counts[mode]*2>maps.length?tr('Специалист • ','Specialist • ')+mode:tr('Исследователь','Explorer'),tr('Режимов с новыми картами — ','Modes with new maps — ')+Object.keys(counts).length)
+
+split=slides.length
+add(tr('Глава 02 • Вся история','Chapter 02 • All time'),tr('А помнишь…','Remember…'),tr('С какой карты всё началось?','Which map started it all?'))
+const date=x=>new Date(x).toLocaleDateString(tr('ru-RU','en-GB'),{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})
+const first=D?.first_finish
+if(first?.timestamp&&first.map)add(tr('Твой первый финиш','Your first finish'),first.map,date(first.timestamp*1000)+(first.time?' · '+Math.floor(first.time/60)+':'+String(Math.floor(first.time%60)).padStart(2,'0'):''))
+const records=(P?.recent_player_info||[]).filter(r=>r.last_seen).sort((a,b)=>a.last_seen.localeCompare(b.last_seen))
+for(const key of ['clan','skin_name']){
+const rows=records.filter(r=>r[key]?.trim())
+if(!rows.length)continue
+let firstRow=rows[0],latest=rows.at(-1)
+add(key==='clan'?tr('Клан • недавние записи','Clan • recent records'):tr('Скин • недавние записи','Skin • recent records'),firstRow[key],date(firstRow.last_seen)+(latest[key]!==firstRow[key]?' → '+latest[key]+' · '+date(latest.last_seen):'')+tr(' · Даты последнего появления в DDStats',' · Last seen dates from DDStats'))
+}
+if(P?.general_activity?.total_seconds_played)add(tr('Всё время в игре','Total playtime'),hours(P.general_activity.total_seconds_played),tr('DDStats ведёт отсчёт с ','Tracked by DDStats since ')+date(P.general_activity.start_of_playtime))
+if(D?.types){
+const all=Object.values(D.types).flatMap(t=>Object.entries(t.maps)).filter(([,v])=>v.finishes>0)
+const favorite=all.sort((a,b)=>b[1].finishes-a[1].finishes)[0]
+if(favorite)add(tr('Сюда ты возвращался чаще всего','Your most replayed map'),favorite[0],tr('Финишей — ','Finishes — ')+favorite[1].finishes)
+add(tr('За всё время • DDNet','All time • DDNet'),all.length,tr('Пройдено разных карт','Distinct maps finished')+' · '+(D.points?.points||0)+tr(' очк.',' pts'))}
 let team=D?.favorite_partners||P?.favourite_teammates
 if(team?.length){add(tr('Напарник • за всё время','Teammate • all time'),team[0].name,tr('Совместных финишей — ','Shared finishes — ')+(team[0].finishes??team[0].ranks_together))
 if(team.length>1)add(tr('Твоя команда • за всё время','Your team • all time'),team.slice(0,3).map(v=>v.name).join(' / '),tr('Топ по совместным финишам','Most shared finishes'))}
-if(mode)add(tr('Твой стиль • 2026','Your style • 2026'),counts[mode]*2>maps.length?tr('Специалист • ','Specialist • ')+mode:tr('Исследователь','Explorer'),tr('Режимов с новыми картами — ','Modes with new maps — ')+Object.keys(counts).length)
 add('TeeRecap • 2026',name,summary)
 show()}
-function show(){
+function show(dir=0,offset=0){
+let old=pos>=split
+document.body.classList.add('play')
+document.body.classList.toggle('archive',old)
+$('#meter').hidden=false
+put('part',old?tr('02 / Вся история','02 / All time'):tr('01 / Твой 2026','01 / Your 2026'))
+put('count',(pos+1)+' / '+slides.length+' · '+Math.round(100*(pos+1)/slides.length)+'%')
+put('hint',tr('Листай влево или вправо','Swipe left or right'))
+if(matchMedia('(pointer:fine)').matches)put('hint',tr('Тяни мышью, крути колесо или нажимай ← →','Drag, scroll or press ← →'))
+$('#gift').hidden=pos!==0&&pos!==split&&pos!==slides.length-1
+document.body.style.setProperty('--tone',old?['#853e57','#683e91','#8c492b'][pos%3]:['#164e97','#463399','#006480'][pos%3])
+
 let [label,value,desc,m]=slides[pos],last=pos===slides.length-1
 put('label',label);put('value',value);put('desc',desc)
-$('#steps').innerHTML=slides.map((_,i)=>i<=pos?'<i class="on"></i>':'<i></i>').join('')
+$('#steps').innerHTML=slides.map((_,i)=>'<i class="'+(i===split?'past ':'')+(i<=pos?'on':'')+'"></i>').join('')
 $('#chart').innerHTML=m?m.map((v,i)=>'<b style="height:'+Math.max(1,v/Math.max(...m)*100)+'%" title="'+Math.round(v/60)+' min"><span>'+(i+1)+'</span></b>').join(''):''
 put('next',last?tr('Сохранить PNG','Save PNG'):tr('Далее →','Next →'));put('share',tr('Ссылка','Copy link'))
-if(!still)story.animate([{opacity:.25,transform:'translateY(12px)'},{opacity:1,transform:'none'}],240)}
-function reset(){run++;history.replaceState(null,'',location.pathname);story.hidden=true;home.hidden=false;$('#go').disabled=false;$('output').textContent='';input.focus()}
+
+const page=$('#page'),v=$('#value')
+v.classList.toggle('long',String(value).length>18)
+page.style.transform=''
+for(const anim of page.getAnimations({subtree:true}))anim.cancel()
+if(!still){
+if(dir)page.animate([{transform:'translateX('+(dir*innerWidth+offset)+'px)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.18,.75,.22,1)'})
+v.animate([{opacity:0,transform:'scale(.64)',filter:'blur(14px)'},{opacity:1,transform:'scale(1.06)',filter:'blur(0)'},{transform:'scale(1)'}],{duration:500,delay:180,fill:'backwards'})
+$('#desc').animate([{opacity:0,transform:'translateY(15px)'},{opacity:1,transform:'none'}],{duration:300,delay:480,fill:'backwards'})
+for(const [i,bar] of [...$('#chart').children].entries())bar.animate([{transform:'scaleY(0)',transformOrigin:'bottom'},{transform:'scaleY(1)',transformOrigin:'bottom'}],{delay:250+i*40,duration:350,fill:'backwards'})
+}}
+function move(dir,offset=0){
+if(story.hidden||pos+dir<0||pos+dir>=slides.length)return
+if(!still){
+const page=$('#page')
+const layer=document.createElement('div')
+layer.inert=true
+layer.setAttribute('aria-hidden','true')
+layer.style.cssText='position:absolute;left:0;width:100%;top:'+page.offsetTop+'px;pointer-events:none'
+layer.append(page.cloneNode(true));story.append(layer)
+layer.firstChild.style.transform=''
+layer.animate([{transform:'translateX('+offset+'px)'},{transform:'translateX('+(-dir*innerWidth)+'px)'}],{duration:420,easing:'cubic-bezier(.18,.75,.22,1)'}).onfinish=()=>layer.remove()
+}
+pos+=dir;show(dir,offset)}
+function reset(){document.body.classList.remove('play','archive');$('#meter').hidden=true;run++;history.replaceState(null,'',location.pathname);story.hidden=true;home.hidden=false;$('#go').disabled=false;$('output').textContent='';input.focus()}
 async function start(n){
 if(!n.trim())return input.focus()
 let id=++run;$('#go').disabled=true;$('output').textContent=tr('Собираем итоги…','Loading your recap…')
@@ -114,10 +195,37 @@ let link=document.createElement('a');link.download='TeeRecap-2026.png';link.href
 $('#brand').onclick=reset;$('#lang').onclick=()=>{ru=!ru;localStorage.lang=tr('ru','en');language()}
 $('form').onsubmit=e=>{e.preventDefault();start(input.value)}
 $('#demo').onclick=()=>start('Kakkek53')
-$('#prev').onclick=()=>{if(pos){pos--;show()}else reset()}
-$('#next').onclick=()=>{if(pos===slides.length-1)save();else{pos++;show()}}
+$('#prev').onclick=()=>{if(pos)move(-1);else reset()}
+$('#next').onclick=()=>{if(pos===slides.length-1)save();else move(1)}
 $('#share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);put('share','✓')}catch{prompt('URL',location.href)}}
 onkeydown=e=>{if(story.hidden)return;if(e.key==='ArrowRight'&&pos<slides.length-1)$('#next').click();if(e.key==='ArrowLeft')$('#prev').click();if(e.key==='Escape')reset()}
-let touch;ontouchstart=e=>touch=e.touches[0].clientX;ontouchend=e=>{let dx=e.changedTouches[0].clientX-touch;if(story.hidden)return;if(dx>65)$('#prev').click();if(dx< -65&&pos<slides.length-1)$('#next').click()}
+
+let drag,unlock=0
+const surface=$('article')
+surface.onpointerdown=e=>{
+if(story.hidden||!e.isPrimary||e.button!==0||e.target.closest('button,input'))return
+surface.setPointerCapture(e.pointerId)
+drag={id:e.pointerId,x:e.clientX,y:e.clientY}
+}
+surface.onpointermove=e=>{
+if(drag?.id!==e.pointerId)return
+let dx=e.clientX-drag.x
+if(Math.abs(dx)>Math.abs(e.clientY-drag.y)&&!still)$('#page').style.transform='translateX('+dx+'px)'
+}
+surface.onpointerup=surface.onpointercancel=e=>{
+if(drag?.id!==e.pointerId)return
+let dx=e.clientX-drag.x,dy=e.clientY-drag.y,dir=-Math.sign(dx)
+drag=null
+$('#page').style.transform=''
+if(e.type==='pointerup'&&Math.abs(dx)>Math.max(Math.abs(dy),Math.min(75,innerWidth*.13))&&pos+dir>=0&&pos+dir<slides.length)move(dir,dx)
+}
+surface.addEventListener('wheel',e=>{
+if(story.hidden||e.ctrlKey)return
+let horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY),delta=horizontal?e.deltaX:e.deltaY
+if(!horizontal&&surface.scrollHeight>surface.clientHeight+2)return
+e.preventDefault()
+if(performance.now()<unlock||Math.abs(delta)<(e.deltaMode?1:6))return
+unlock=performance.now()+600;move(Math.sign(delta))
+},{passive:false})
 language();if(location.hash.startsWith('#/2026/'))try{start(decodeURIComponent(location.hash.slice(7)))}catch{}
 </script></html>
