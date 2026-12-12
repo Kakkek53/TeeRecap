@@ -32,7 +32,7 @@ nav{justify-content:center;margin:20px auto 0}
 @media(max-width:800px){body.play header{width:94%;gap:9px}body.play #brand img{width:40px}#counter{font-size:12px}#steps{gap:2px}#story h1{font-size:clamp(42px,12vw,80px)}body.play footer{padding:10px 0}#chart{height:76px}nav button{padding:12px}}
 nav[hidden],#desc:empty{display:none}
 #brand{border:0;box-shadow:none;background:transparent}
-article,body.play article{background:#102e59;min-height:100svh}
+article,body.play article{background:#091a36;min-height:100svh}
 body:not(.play) header{position:absolute;top:3%;left:6%;padding:0;z-index:1}
 body:not(.play) main{padding:105px 0}
 #home{width:100%;text-align:center}
@@ -65,7 +65,7 @@ const $=s=>document.querySelector(s),sky=$('canvas'),home=$('#home'),story=$('#s
 function art(c,w,h,t=0,poster=false){
 const a=c.getContext('2d')
 a.clearRect(0,0,w,h)
-if(poster){a.fillStyle='#102e59';a.fillRect(0,0,w,h)}
+if(poster){a.fillStyle='#091a36';a.fillRect(0,0,w,h)}
 for(let i=1;i<=Math.min(260,w*h/5500);i++){
 const r=0.6+(i*.718%1)*1.9
 const x=w*(i*.618034%1)+12*Math.sin(i+t*.48),y=(h*(i*i*.1397%1)+t*(6+7*r))%(h+10)-5
