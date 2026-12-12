@@ -67,18 +67,42 @@ body.mapped #story h1{text-shadow:0 4px 16px #041125}
 #share:hover{background:#25466d}
 #go:active,#next:active,#share:active{transform:scale(.97)}
 nav{gap:12px}
-#go::after{content:'';width:20px;height:20px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%2012h16m-7-7%207%207-7%207%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+
 #next::before{content:'';width:20px;height:20px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%203v12m-5-5%205%205%205-5M4%2015v4q0%202%202%202h12q2%200%202-2v-4%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
 #share::before{content:'';width:20px;height:20px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M10%2014l4-4M8%2011l-3%203a4%204%200%200%200%206%206l3-3M16%2013l3-3a4%204%200%200%200-6-6l-3%203%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
 @media(max-width:520px){#go,#next,#share{font-size:15px;min-height:46px;padding:0 13px;gap:7px}#home input{padding:0 8px}nav{gap:8px}}
 #story h1.skin-title{font-size:clamp(34px,min(7.5vw,10svh),100px);text-wrap:balance;margin:0 auto 12px}
 @media(max-width:600px){#story h1.skin-title{font-size:clamp(32px,10vw,50px);max-width:9em}}
+
+#title em{font-style:normal}
+#counter[hidden]{display:none}
+#steps{gap:12px}
+.track{display:flex;flex:1;gap:4px}
+.track:nth-child(2) i.on{background:#ffcf77}
+#label{max-width:48ch;line-height:1.55;text-wrap:balance}
+@media(max-width:800px){
+body.play header{gap:14px;padding:14px 0}
+#steps{flex-direction:column;gap:6px;margin:0}
+#steps i{height:9px;border-radius:6px}
+#counter{margin-bottom:5px}
+body:not(.play) main{margin:auto;padding:100px 0 70px}
+}
+#loading{text-align:center;width:100%;font-size:clamp(28px,5vw,52px);font-weight:900}
+#loading svg{width:clamp(84px,14vw,132px);display:block;margin:0 auto 24px;color:#95eaff}
+@keyframes arrive{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes drift{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:no-preference){
+#home h1,#home form,#loading,#brand img{animation:arrive .65s cubic-bezier(.15,.8,.2,1) backwards}
+#home form{animation-delay:.15s}
+#loading svg{animation:drift 3s linear infinite}
+}
 </style>
 <article><img id="backdrop" alt="" draggable="false"><canvas id="sky"></canvas>
 <header><button id="brand"><img src="logo.webp" alt="TeeRecap" draggable="false"></button><div hidden id="meter"><div id="counter"><span id="part"></span></div><div id="steps"></div></div></header>
 <main><section id="home"><h1 id="title"></h1>
 <form><input required aria-label="DDNet nickname" maxlength="32" autocomplete="off" placeholder="Ник в DDNet"><button class="primary" id="go"></button></form>
 <output role="status"></output></section>
+<section id="loading" hidden role="status"><svg viewBox="-50 -50 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path transform="rotate(0)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(60)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(120)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(180)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(240)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(300)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/></svg><span id="loadingText"></span></section>
 <section hidden id="story" aria-live="polite"><div id="page"><img id="gift" src="logo.webp" alt="" hidden><small id="label"></small><h1 id="value"></h1><p id="desc"></p><div id="media"></div><div id="chart"></div></div><nav hidden><button id="next" class="primary"></button><button id="share"></button></nav></section></main>
 </article>
 <script>
@@ -159,7 +183,7 @@ const tr=(a,b)=>ru?a:b, put=(id,v)=>$('#'+id).textContent=v
 function language(){
 document.documentElement.lang=tr('ru','en');input.placeholder=tr('Ник в DDNet','DDNet nickname')
 $('#title').innerHTML=tr('Твой год<br>в <em>DDNet</em>','Your year<br>in <em>DDNet</em>')
-put('go',tr('Поехали','Let’s go'))
+put('go',tr('Начнём','Start'))
 if(!story.hidden)build()}
 let split=0
 function pointsText(n){
@@ -183,12 +207,12 @@ add(tr('Новые карты','New maps'),maps.length,tr('Столько кар
 add(tr('Поинты за год','Points this year'),'+'+pts,tr('Поинты за новые карты по их текущей стоимости.','Points from new maps at their current values.'))
 if(top){
 add(tr('Любимый режим','Favourite mode'),mode,tr('Больше всего новых карт в этом режиме: ','Most new maps in this mode: ')+counts[mode])
-add(tr('Самая дорогая карта','Highest scoring map'),top.map,top.mode+', '+pointsText(top.points)+tr(' за первое прохождение',' for your first finish'),null,{map:top.map})}}
+add(tr('За эту карту ты получил больше всего поинтов за год','Your highest scoring map this year'),top.map,'',null,{map:top.map})}}
 if(peak)add(tr('Пик активности','Peak activity'),new Date(2026,months.indexOf(peak),1).toLocaleString(tr('ru','en'),{month:'long'}),hours(peak),months)
 if(mode)add(tr('Твой стиль 2026','Your style 2026'),counts[mode]*2>maps.length?tr('Специалист ','Specialist ')+mode:tr('Исследователь','Explorer'),tr('Режимов с новыми картами: ','Modes with new maps: ')+Object.keys(counts).length)
 
 split=slides.length
-add(tr('Вся история','All time'),tr('А помнишь…','Remember…'),tr('С какой карты всё началось?','Which map started it all?'))
+add('',tr('А помнишь…','Remember…'),tr('С какой карты всё началось?','Which map started it all?'))
 const date=x=>new Date(x).toLocaleDateString(tr('ru-RU','en-GB'),{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})
 const first=D?.first_finish
 if(first?.timestamp&&first.map)add(tr('Твой первый финиш','Your first finish'),first.map,date(first.timestamp*1000)+(first.time?'\n'+Math.floor(first.time/60)+':'+String(Math.floor(first.time%60)).padStart(2,'0'):''),null,{map:first.map})
@@ -218,13 +242,13 @@ let old=pos>=split
 document.body.classList.add('play')
 document.body.classList.toggle('archive',old)
 $('#meter').hidden=false
-put('part',old?tr('Вся история','All time'):tr('Твой 2026','Your 2026'))
+$('#counter').hidden=old;put('part',tr('Твой 2026','Your 2026'))
 $('#gift').hidden=pos!==0&&pos!==split&&pos!==slides.length-1
 
 
 let [label,value,desc,m,asset]=slides[pos],last=pos===slides.length-1
 mediaFor(asset);put('label',label);put('value',value);put('desc',desc)
-$('#steps').innerHTML=slides.map((_,i)=>'<i class="'+(i===split?'past ':'')+(i<=pos?'on':'')+'"></i>').join('')
+$('#steps').innerHTML=[0,split].map((start,j)=>'<div class="track">'+slides.slice(start,j?slides.length:split).map((_,i)=>'<i class="'+(start+i<=pos?'on':'')+'"></i>').join('')+'</div>').join('')
 $('#chart').innerHTML=m?m.map((v,i)=>'<b style="height:'+Math.max(1,v/Math.max(...m)*100)+'%" title="'+Math.round(v/60)+' min"><span>'+(i+1)+'</span></b>').join(''):''
 $('nav').hidden=!last;put('next',tr('Сохранить PNG','Save PNG'));put('share',tr('Ссылка','Copy link'))
 
@@ -253,17 +277,19 @@ layer.firstChild.style.transform=''
 layer.animate([{transform:'translateX('+offset+'px)'},{transform:'translateX('+(-dir*innerWidth)+'px)'}],{duration:420,easing:'cubic-bezier(.18,.75,.22,1)'}).onfinish=()=>layer.remove()
 }
 pos+=dir;show(dir,offset)}
-function reset(){mediaFor(null);images.clear();document.body.classList.remove('play','archive');$('#meter').hidden=true;run++;history.replaceState(null,'',location.pathname);story.hidden=true;home.hidden=false;$('#go').disabled=false;$('output').textContent='';input.focus()}
+function reset(){$('#loading').hidden=true;mediaFor(null);images.clear();document.body.classList.remove('play','archive');$('#meter').hidden=true;run++;history.replaceState(null,'',location.pathname);story.hidden=true;home.hidden=false;$('#go').disabled=false;$('output').textContent='';input.focus()}
 async function start(n){
 if(!n.trim())return input.focus()
-let id=++run;$('#go').disabled=true;$('output').textContent=tr('Собираем итоги…','Loading your recap…')
+let id=++run;$('#go').disabled=true;$('output').textContent=''
+input.blur();home.hidden=true;put('loadingText',tr('Загрузка','Loading'));$('#loading').hidden=false
 let key=encodeURIComponent(n)
 async function get(url){try{let r=await fetch(url+key,{signal:AbortSignal.timeout(25000)});if(r.ok)return await r.json()}catch{}}
-let [d,p]=await Promise.all([get('https://ddnet.org/players/?json2='),get('https://ddstats.tw/player/json?player=')])
+let [d,p]=await Promise.all([get('https://ddnet.org/players/?json2='),get('https://ddstats.tw/player/json?player='),new Promise(resolve=>setTimeout(resolve,still?0:700))])
 if(id!==run)return
+$('#loading').hidden=true
 $('#go').disabled=false
 D=d?.player===n&&d.types?d:null;P=p?.profile?.name===n&&Array.isArray(p.playtime_per_month)?p:null
-if(!D&&!P){$('output').textContent=tr('Не удалось получить профиль. Проверь ник и регистр букв или попробуй позже.','Could not load profile. Check spelling and case or retry later.');return}
+if(!D&&!P){home.hidden=false;$('output').textContent=tr('Не удалось получить профиль. Проверь ник и регистр букв или попробуй позже.','Could not load profile. Check spelling and case or retry later.');return}
 name=n;pos=0;home.hidden=true;story.hidden=false;history.replaceState(null,'','#/2026/'+key);build()}
 function save(){
 let c=document.createElement('canvas');c.width=1080;c.height=1920;art(c,1080,1920,0,true)
@@ -277,7 +303,7 @@ $('form').onsubmit=e=>{e.preventDefault();start(input.value)}
 
 $('#next').onclick=()=>{if(pos===slides.length-1)save();else move(1)}
 $('#share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);put('share',tr('Скопировано','Copied'))}catch{prompt('URL',location.href)}}
-onkeydown=e=>{if(story.hidden)return;if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);if(e.key==='Escape')reset()}
+onkeydown=e=>{if(story.hidden){if(e.key==='Escape'&&!$('#loading').hidden)reset();return};if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);if(e.key==='Escape')reset()}
 
 let drag,unlock=0
 const surface=$('article')
