@@ -126,7 +126,8 @@ body:not(.play) header{width:88%}
 .cards div{background:#132f54;padding:10px 6px;border-radius:14px;display:grid;align-content:center;overflow-wrap:anywhere}
 .cards span{font-size:14px;color:#a9dbff}
 .cards strong{font-size:clamp(18px,2vw,26px);font-weight:900}
-#results h2{color:#ffcf77;font-size:16px;margin:22px 0 14px}
+#results h2{color:#ffcf77;font-size:clamp(23px,3.4vh,32px);font-weight:900;line-height:1.15;margin:22px 0 14px}
+#results h2:first-child{margin-top:0}
 #results canvas{position:static;width:clamp(130px,18vh,182px);height:auto;display:block;margin:16px auto 0;border-radius:10px}
 #story nav{margin-top:12px}
 @media(max-width:680px){
@@ -147,7 +148,7 @@ body.play header{padding:5px 0}
 .cards div{padding:3px;line-height:1.15}
 .cards span{font-size:11px}
 .cards strong{font-size:15px}
-#results h2{margin:10px 0 8px;font-size:14px}
+#results h2{margin:8px 0 6px;font-size:20px}
 #results canvas{width:128px;margin-top:8px}
 #story nav{margin-top:7px}
 }
@@ -307,7 +308,7 @@ replayed&&[tr('Чаще всего проходил','Most replayed'),replayed],
 team?.length&&[tr('Напарник','Teammate'),team[0].name]].filter(Boolean)]
 if(groups[1].length<4&&first?.map)groups[1].push([tr('Первая карта','First map'),first.map])
 if(groups[1].length<4&&P?.general_activity?.total_seconds_played)groups[1].push([tr('Время в игре','Playtime'),hours(P.general_activity.total_seconds_played)])
-add(tr('Итоги 2026','2026 recap'),name,'')
+add('',name,'')
 show()}
 function show(dir=0,offset=0){
 let old=pos>=split
@@ -397,7 +398,7 @@ function renderResults(){
 const box=$('#results');box.replaceChildren()
 groups.forEach((items,k)=>{
 if(!items.length)return
-if(k){const h=document.createElement('h2');h.textContent=tr('За всё время','All time');box.append(h)}
+const h=document.createElement('h2');h.textContent=k?tr('За всё время','All time'):tr('Итоги 2026','2026 recap');box.append(h)
 const grid=document.createElement('div');grid.className=k?'cards career':'cards'
 for(const [title,value] of items){
 const div=document.createElement('div'),label=document.createElement('span'),v=document.createElement('strong')
@@ -413,14 +414,14 @@ const a=c.getContext('2d');a.textAlign='center'
 function line(v,x,y,size,color='white',width=950,weight=900){
 a.fillStyle=color;a.font=weight+' '+size+'px Nunito,Arial,sans-serif';a.fillText(v,x,y,width)
 }
-line(tr('ИТОГИ 2026','2026 RECAP'),540,112,44,'#88e6ff')
-line(name,540,236,108)
+line(name,540,146,108)
+line(tr('Итоги 2026','2026 recap'),540,249,62,'#ffcf77')
 const rows=groups.reduce((acc,g)=>acc+Math.ceil(g.length/2),0)
 const step=Math.min(210,1030/Math.max(1,rows))
 let y=300+(1030-rows*step)/2
 groups.forEach((items,k)=>{
 if(!items.length)return
-if(k){line(tr('За всё время','All time'),540,y+58,46,'#ffcf77');y+=94}
+if(k){line(tr('За всё время','All time'),540,y+58,62,'#ffcf77');y+=104}
 items.forEach(([title,value],i)=>{
 const wide=i===items.length-1&&i%2===0
 const x=60+(i%2)*492,top=y+Math.floor(i/2)*step,w=wide?960:468
@@ -448,7 +449,7 @@ await navigator.clipboard.writeText(url)
 if(url!==recapURL()||$('nav').hidden)return
 clearTimeout(copyTimer);$('#share').classList.add('copied')
 put('share',tr('Скопировано','Copied'))
-copyTimer=setTimeout(resetCopy,2200)
+copyTimer=setTimeout(resetCopy,1000)
 }catch{prompt('URL',url)}
 }
 onkeydown=e=>{if(story.hidden){if(e.key==='Escape'&&!$('#loading').hidden)reset();return};if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);if(e.key==='Escape')reset()}
