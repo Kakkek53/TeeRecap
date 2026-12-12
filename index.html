@@ -174,7 +174,17 @@ header{gap:10px}
 body.play header{z-index:2}
 #title{overflow-wrap:anywhere}
 :lang(zh) small{letter-spacing:1px}
-@media(max-width:800px){body.play #lang{width:44px;padding:0}body.play #code{display:none}body.play header{gap:6px}#home h1{font-size:clamp(36px,13vw,96px)}}
+@media(max-width:800px){
+#sound,#lang{position:relative;width:32px;height:32px;padding:0}
+#sound::before,#lang::before{content:"";position:absolute;inset:-6px}
+#sound svg{width:17px;height:17px}
+#lang svg{width:17px;height:14px;border-radius:3px}
+#code{display:none}
+header,body.play header{gap:12px}
+body.play #brand img{width:46px}
+body.play #steps{gap:6px}
+body.play .track{height:9px}
+#home h1{font-size:clamp(36px,13vw,96px)}}
 @media(max-width:480px){nav button#share{min-width:0}#next,#share{padding:0 10px;font-size:14px}#home input{font-size:16px}}
 </style>
 <article><img id="backdrop" alt="" draggable="false"><canvas id="sky"></canvas>
