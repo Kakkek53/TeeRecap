@@ -12,7 +12,7 @@ Do której mapy wracasz najczęściej? Z kim najczęściej docierasz do mety? Wp
 
 ### Twój rok
 
-Rozwiń statystyki pod przyciskami udostępniania. Przejdź do kolejnego slajdu, by wybrać inny dostępny rok.
+Przejdź do kolejnego slajdu, by wybrać inny dostępny rok.
 
 Sprawdź czas gry w poszczególnych miesiącach, nowo ukończone mapy i zdobyte punkty.
 

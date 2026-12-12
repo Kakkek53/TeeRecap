@@ -12,7 +12,7 @@
 
 ### Tu año
 
-Despliega las estadísticas bajo los botones para compartir. Desliza una vez más para elegir otro año disponible.
+Desliza una vez más para elegir otro año disponible.
 
 Consulta las horas de juego por mes, los mapas nuevos que completaste y los puntos que ganaste.
 

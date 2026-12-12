@@ -12,7 +12,7 @@ Which map kept you coming back? Who crossed the finish line with you most often?
 
 ### Your year
 
-Open the full profile stats below the share buttons. Swipe once more to choose another available year.
+Swipe once more to choose another available year.
 
 Explore your playtime by month, new maps and points earned.
 

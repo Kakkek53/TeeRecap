@@ -12,7 +12,7 @@ Auf welche Map bist du immer wieder zurückgekehrt? Mit wem warst du am häufigs
 
 ### Dein Jahr
 
-Unter den Teilen-Buttons findest du alle Profilstatistiken. Wische weiter, um ein anderes verfügbares Jahr zu wählen.
+Wische weiter, um ein anderes verfügbares Jahr zu wählen.
 
 Entdecke deine monatliche Spielzeit, neu geschaffte Maps und gesammelte Punkte.
 

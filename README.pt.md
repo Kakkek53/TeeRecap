@@ -12,7 +12,7 @@ Qual mapa você mais repetiu? Com quem mais cruzou a linha de chegada? Digite se
 
 ### Seu ano
 
-Abra as estatísticas abaixo dos botões de compartilhamento. Deslize mais uma vez para escolher outro ano disponível.
+Deslize mais uma vez para escolher outro ano disponível.
 
 Veja o tempo de jogo por mês, os novos mapas concluídos e os pontos que ganhou.
 

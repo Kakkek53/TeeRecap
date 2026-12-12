@@ -12,7 +12,7 @@ En çok hangi haritaya geri döndün? Bitiş çizgisini en sık kiminle geçtin?
 
 ### Yıllık özetin
 
-Paylaşım düğmelerinin altından profil istatistiklerini aç. Başka bir yıl seçmek için bir kez daha kaydır.
+Başka bir yıl seçmek için bir kez daha kaydır.
 
 Aylara göre oyun süreni, ilk kez bitirdiğin haritaları ve kazandığın puanları gör.
 

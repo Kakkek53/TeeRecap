@@ -187,12 +187,20 @@ body.play .track{height:9px}
 #archive:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:560px;margin:24px auto}
 #archive button{background:#173357;color:#abedff;border:1px solid #426589;font:900 22px Nunito,Arial,sans-serif}
 #archive button:disabled{color:#ffcf77;border-color:#ffcf77;cursor:default}
-#full{width:min(92%,860px);margin:18px auto;text-align:left;overflow-wrap:anywhere;user-select:text;cursor:auto}
-#full summary{padding:12px;cursor:pointer;color:#abedff}
-#full>summary{text-align:center}
-#full details{margin:5px 0 5px 9px;border-left:2px solid #244c74}
-#full p{font-size:15px;margin:4px 12px;padding:6px;border-bottom:1px solid #ffffff15}
-#full button{margin:10px}
+#board{width:min(100%,660px);margin:16px auto}
+#story .ranked h1{font-size:clamp(28px,5vw,54px);line-height:1.13;text-wrap:balance}
+#board table{border-spacing:0;width:100%;border-radius:20px;overflow:hidden;background:#102849;font-size:clamp(16px,2.4vw,24px);line-height:1.3}
+#board tr{background:linear-gradient(90deg,#2c69965c var(--amount,0%),transparent 0)}
+#board :is(th,td){padding:clamp(15px,3vw,23px) clamp(10px,2vw,22px)}
+#board tr+tr>*{border-top:1px solid #ffffff18}
+#board th{text-align:left;overflow-wrap:anywhere;font-weight:800}
+#board td{text-align:right;white-space:pre;font-variant-numeric:tabular-nums;font-weight:900;color:#b1ebff}
+#board tr:first-child td,.compare svg{color:#ffcf77}
+.compare{display:grid;grid-template-columns:1fr clamp(30px,7vw,54px) 1fr;gap:10px;align-items:center}
+.compare strong{font-size:clamp(26px,6vw,72px);line-height:1.1;overflow-wrap:anywhere}
+.compare span{color:#b1dbf7;font-size:clamp(14px,2vw,21px)}
+.compare span:last-child{grid-column:3}
+@media(max-width:480px){#page.ranked{padding:0 3%}#board th{padding-right:2px}#board td{font-size:15px}}
 </style>
 <article><img id="backdrop" alt="" draggable="false"><canvas id="sky"></canvas>
 <header><button id="brand"><img src="logo.webp" alt="TeeRecap" draggable="false"></button><div hidden id="meter"><div id="steps"></div></div><button id="sound" hidden type="button" aria-label="Звук"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button><div class="locale"><button id="lang" aria-expanded="false" aria-controls="languages"><span id="code"></span></button><div id="languages" inert></div></div></header>
@@ -200,7 +208,7 @@ body.play .track{height:9px}
 <form novalidate><input required aria-describedby="nickError" aria-label="DDNet nickname" maxlength="32" autocomplete="off" placeholder="Ник в DDNet"><button class="primary" id="go"></button></form>
 <output id="nickError" role="status"></output></section>
 <section id="loading" hidden role="status"><svg viewBox="-50 -50 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path transform="rotate(0)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(60)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(120)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(180)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(240)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(300)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/></svg><span id="loadingText"></span></section>
-<section hidden id="story" aria-live="polite"><div id="page"><img id="gift" src="logo.webp" alt="" hidden><small id="label"></small><h1 id="value"></h1><p id="desc"></p><div id="media"></div><div id="chart"></div><div id="archive" hidden></div><div id="results" hidden></div></div><nav hidden><button id="next" class="primary"></button><button id="share"></button></nav><details id="full" hidden><summary></summary><div></div></details></section></main>
+<section hidden id="story" aria-live="polite"><div id="page"><img id="gift" src="logo.webp" alt="" hidden><small id="label"></small><h1 id="value"></h1><p id="desc"></p><div id="board" hidden></div><div id="media"></div><div id="chart"></div><div id="archive" hidden></div><div id="results" hidden></div></div><nav hidden><button id="next" class="primary"></button><button id="share"></button></nav></section></main>
 </article>
 <script src="qrcode.js"></script>
 <script>
@@ -379,7 +387,7 @@ opts[e.key==='Home'?0:e.key==='End'?opts.length-1:(i+(e.key==='ArrowDown'?1:-1)+
 let lang,D,P,name='',slides=[],pos=0,run=0
 const tr=(a,b)=>lang==='ru'?a:translations[b]?.[codes.indexOf(lang)]??b, put=(id,v)=>$('#'+id).textContent=v
 const firstYear=2013,season=$('#archive')
-const words={"years":["Выбери год","Choose a year","Jahr wählen","Elige un año","Escolha o ano","选择年份","Choisis une année","Wybierz rok","Yıl seç"],"stats":["Вся статистика профиля","Full profile stats","Alle Profilstatistiken","Estadísticas del perfil","Estatísticas do perfil","完整个人数据","Toutes les statistiques","Statystyki profilu","Profil istatistikleri"],"more":["Показать ещё","Show more","Mehr anzeigen","Mostrar más","Mostrar mais","显示更多","Voir plus","Pokaż więcej","Daha fazla"],"days":["Дни в игре","Days played","Spieltage","Días de juego","Dias de jogo","游戏天数","Jours de jeu","Dni gry","Oynanan günler"],"streak":["Дней подряд","Days in a row","Tage in Folge","Días seguidos","Dias seguidos","连续天数","Jours de suite","Dni z rzędu","Üst üste gün"],"peak":["Самый активный день","Busiest day","Aktivster Tag","Día más activo","Dia mais ativo","最活跃的一天","Jour le plus actif","Najaktywniejszy dzień","En aktif gün"],"debut":["Первая новая карта года","First new map of the year","Erste neue Map des Jahres","Primer mapa nuevo del año","Primeiro mapa novo do ano","年度首张新地图","Première nouvelle carte de l’année","Pierwsza nowa mapa roku","Yılın ilk yeni haritası"],"best":["Больше всего новых карт за день","Most new maps in a day","Meiste neue Maps an einem Tag","Más mapas nuevos en un día","Mais mapas novos em um dia","单日最多新地图","Record de nouvelles cartes en un jour","Najwięcej nowych map w dzień","Bir günde en çok yeni harita"],"author":["Чьи карты ты открывал чаще всего","Top mapper on new maps","Häufigster Mapper neuer Maps","Autor más frecuente","Autor mais frequente","新地图最多的作者","Auteur le plus fréquent","Najczęstszy autor map","En sık görülen haritacı"],"graph":["История поинтов","Points history","Punkteverlauf","Historial de puntos","Histórico de pontos","积分历史","Historique des points","Historia punktów","Puan geçmişi"],"fin":["Всего финишей","Total finishes","Zieleinläufe","Llegadas a meta","Chegadas","通关次数","Arrivées","Ukończenia","Toplam bitiriş"],"repeat":["Повторные прохождения","Repeat finishes","Wiederholungen","Repeticiones","Repetições","重复通关","Arrivées supplémentaires","Powtórne ukończenia","Tekrar bitirişler"],"fast":["Самый быстрый финиш","Fastest finish","Schnellster Abschluss","Final más rápido","Conclusão mais rápida","最快通关","Meilleur temps","Najszybsze ukończenie","En hızlı bitiriş"],"rank":["Место по поинтам","Points rank","Punkteplatzierung","Puesto por puntos","Posição por pontos","积分排名","Classement par points","Miejsce w rankingu","Puan sırası"],"record":["Лучшее место на карте","Best map rank","Beste Platzierung","Mejor puesto en un mapa","Melhor posição em mapa","最佳地图排名","Meilleur classement sur une carte","Najlepsza pozycja na mapie","En iyi harita sırası"],"team":["Лучшее командное место","Best team rank","Beste Teamplatzierung","Mejor puesto en equipo","Melhor posição em equipe","最佳团队排名","Meilleur rang en équipe","Najlepsza pozycja drużyny","En iyi takım sırası"],"progress":["Прогресс по категориям","Category progress","Fortschritt nach Kategorie","Progreso por categoría","Progresso por categoria","分类进度","Progression par catégorie","Postęp kategorii","Kategori ilerlemesi"],"left":["Осталось карт","Maps remaining","Offene Maps","Mapas pendientes","Mapas restantes","未完成地图","Cartes restantes","Pozostałe mapy","Kalan harita"],"next":["А что пройдёшь дальше?","What will you finish next?","Welche Map kommt als Nächstes?","¿Qué mapa sigue?","Qual é o próximo mapa?","下一张挑战哪张地图？","Quelle carte ensuite ?","Która mapa następna?","Sıradaki harita hangisi?"],"server":["Любимый сервер","Favourite server","Lieblingsserver","Servidor favorito","Servidor favorito","常用服务器","Serveur préféré","Ulubiony serwer","Favori sunucu"],"recent":["Последний финиш","Latest finish","Letzter Zieleinlauf","Última llegada","Última chegada","最近通关","Dernière arrivée","Ostatnie ukończenie","Son bitiriş"],"map":["Время на картах","Time by map","Spielzeit je Map","Tiempo por mapa","Tempo por mapa","地图时长","Temps par carte","Czas na mapach","Harita süreleri"],"cat":["Время по категориям","Time by category","Zeit je Kategorie","Tiempo por categoría","Tempo por categoria","分类时长","Temps par catégorie","Czas według kategorii","Kategori süreleri"],"game":["Время по режимам","Time by game type","Zeit je Spielmodus","Tiempo por modo","Tempo por modo","模式时长","Temps par mode","Czas według trybu","Oyun türü süreleri"],"region":["Время по регионам","Time by region","Zeit je Region","Tiempo por región","Tempo por região","地区时长","Temps par région","Czas według regionu","Bölge süreleri"],"top":["Попадания в топ-10","Top 10 finishes","Top-10-Plätze","Puestos en el top 10","Top 10","前十名","Classements dans le top 10","Miejsca w top 10","İlk 10"],"live":["Сейчас","Now","Jetzt","Ahora","Agora","现在","Maintenant","Teraz","Şimdi"],"recentDays":["Последние 365 дней","Last 365 days","Letzte 365 Tage","Últimos 365 días","Últimos 365 dias","过去365天","365 derniers jours","Ostatnie 365 dni","Son 365 gün"]}
+const words={"years":["Выбери год","Choose a year","Jahr wählen","Elige un año","Escolha o ano","选择年份","Choisis une année","Wybierz rok","Yıl seç"],"days":["Дни в игре","Days played","Spieltage","Días de juego","Dias de jogo","游戏天数","Jours de jeu","Dni gry","Oynanan günler"],"streak":["Дней подряд","Days in a row","Tage in Folge","Días seguidos","Dias seguidos","连续天数","Jours de suite","Dni z rzędu","Üst üste gün"],"peak":["Самый активный день","Busiest day","Aktivster Tag","Día más activo","Dia mais ativo","最活跃的一天","Jour le plus actif","Najaktywniejszy dzień","En aktif gün"],"debut":["Первая новая карта года","First new map of the year","Erste neue Map des Jahres","Primer mapa nuevo del año","Primeiro mapa novo do ano","年度首张新地图","Première nouvelle carte de l’année","Pierwsza nowa mapa roku","Yılın ilk yeni haritası"],"best":["Больше всего новых карт за день","Most new maps in a day","Meiste neue Maps an einem Tag","Más mapas nuevos en un día","Mais mapas novos em um dia","单日最多新地图","Record de nouvelles cartes en un jour","Najwięcej nowych map w dzień","Bir günde en çok yeni harita"],"author":["Чьи карты ты открывал чаще всего","Top mapper on new maps","Häufigster Mapper neuer Maps","Autor más frecuente","Autor mais frequente","新地图最多的作者","Auteur le plus fréquent","Najczęstszy autor map","En sık görülen haritacı"],"graph":["История поинтов","Points history","Punkteverlauf","Historial de puntos","Histórico de pontos","积分历史","Historique des points","Historia punktów","Puan geçmişi"],"fin":["Всего финишей","Total finishes","Zieleinläufe","Llegadas a meta","Chegadas","通关次数","Arrivées","Ukończenia","Toplam bitiriş"],"repeat":["Повторные прохождения","Repeat finishes","Wiederholungen","Repeticiones","Repetições","重复通关","Arrivées supplémentaires","Powtórne ukończenia","Tekrar bitirişler"],"fast":["Самый быстрый финиш","Fastest finish","Schnellster Abschluss","Final más rápido","Conclusão mais rápida","最快通关","Meilleur temps","Najszybsze ukończenie","En hızlı bitiriş"],"rank":["Место по поинтам","Points rank","Punkteplatzierung","Puesto por puntos","Posição por pontos","积分排名","Classement par points","Miejsce w rankingu","Puan sırası"],"record":["Лучшее место на карте","Best map rank","Beste Platzierung","Mejor puesto en un mapa","Melhor posição em mapa","最佳地图排名","Meilleur classement sur une carte","Najlepsza pozycja na mapie","En iyi harita sırası"],"team":["Лучшее командное место","Best team rank","Beste Teamplatzierung","Mejor puesto en equipo","Melhor posição em equipe","最佳团队排名","Meilleur rang en équipe","Najlepsza pozycja drużyny","En iyi takım sırası"],"progress":["Прогресс по категориям","Category progress","Fortschritt nach Kategorie","Progreso por categoría","Progresso por categoria","分类进度","Progression par catégorie","Postęp kategorii","Kategori ilerlemesi"],"left":["Осталось карт","Maps remaining","Offene Maps","Mapas pendientes","Mapas restantes","未完成地图","Cartes restantes","Pozostałe mapy","Kalan harita"],"next":["А что пройдёшь дальше?","What will you finish next?","Welche Map kommt als Nächstes?","¿Qué mapa sigue?","Qual é o próximo mapa?","下一张挑战哪张地图？","Quelle carte ensuite ?","Która mapa następna?","Sıradaki harita hangisi?"],"server":["Любимый сервер","Favourite server","Lieblingsserver","Servidor favorito","Servidor favorito","常用服务器","Serveur préféré","Ulubiony serwer","Favori sunucu"],"recent":["Последний финиш","Latest finish","Letzter Zieleinlauf","Última llegada","Última chegada","最近通关","Dernière arrivée","Ostatnie ukończenie","Son bitiriş"],"map":["Время на картах","Time by map","Spielzeit je Map","Tiempo por mapa","Tempo por mapa","地图时长","Temps par carte","Czas na mapach","Harita süreleri"],"cat":["Время по категориям","Time by category","Zeit je Kategorie","Tiempo por categoría","Tempo por categoria","分类时长","Temps par catégorie","Czas według kategorii","Kategori süreleri"],"game":["Время по режимам","Time by game type","Zeit je Spielmodus","Tiempo por modo","Tempo por modo","模式时长","Temps par mode","Czas według trybu","Oyun türü süreleri"],"region":["Время по регионам","Time by region","Zeit je Region","Tiempo por región","Tempo por região","地区时长","Temps par région","Czas według regionu","Bölge süreleri"],"top":["Попадания в топ-10","Top 10 finishes","Top-10-Plätze","Puestos en el top 10","Top 10","前十名","Classements dans le top 10","Miejsca w top 10","İlk 10"],"live":["Сейчас","Now","Jetzt","Ahora","Agora","现在","Maintenant","Teraz","Şimdi"],"recentDays":["Последние 365 дней","Last 365 days","Letzte 365 Tage","Últimos 365 días","Últimos 365 dias","过去365天","365 derniers jours","Ostatnie 365 dni","Son 365 gün"]}
 const L=k=>words[k][['ru','en',...codes].indexOf(lang)]??words[k][1]
 
 const currentYear=()=>new Date().getFullYear()
@@ -483,11 +491,15 @@ if(streak>longest){longest=streak;end=t}
 previous=t
 }
 if(days.length)add(L('days'),days.length,year)
-if(longest>1)add(L('streak'),longest,date(end-(longest-1)*86400000)+' → '+date(end))
+if(longest>1){
+const short=d=>new Date(d).toLocaleDateString(lang,{day:'numeric',month:'long',timeZone:'UTC'})
+const to={ru:'до',en:'to',fr:'au',de:'bis',pt:'até',pl:'do',zh:'至',es:'hasta',tr:'ile'}[lang]
+add(L('streak'),longest,(lang==='ru'?'с ':'')+short(end-(longest-1)*86400000)+' '+to+' '+short(end))
+}
 const busiest=days.slice().sort((a,b)=>b.hours_played-a.hours_played)[0]
-if(busiest?.hours_played)add(L('peak'),date(busiest.date),'≈ '+hours(busiest.hours_played*3600))
+if(busiest?.hours_played)add(L('peak'),date(busiest.date),hours(busiest.hours_played*3600))
 const graph=(P?.points_graph||[]).filter(r=>r.date.startsWith(year+'-')).sort((a,b)=>a.date.localeCompare(b.date))
-if(graph.length>1)add(L('graph'),graph[0].points+' → '+graph.at(-1).points,date(graph[0].date)+' → '+date(graph.at(-1).date))
+if(graph.length>1)add(L('graph'),'','',null,{pair:[graph[0],graph.at(-1)].map(r=>[r.points,date(r.date)])})
 
 split=slides.length
 add('',tr('А помнишь…','Remember…'),tr('С какой карты всё началось?','Which map started it all?'))
@@ -502,7 +514,8 @@ let firstRow=rows[0],latest=rows.at(-1)
 if(key==='skin_name'){
 const previous=rows.find(row=>row.skin_name!==latest.skin_name)||latest
 add('',tr('Твой стиль в DDNet','Your DDNet style'),'',null,{skins:[previous.skin_name,latest.skin_name]})
-}else add(tr('Недавние кланы','Recent clans'),firstRow[key],date(firstRow.last_seen)+(latest[key]!==firstRow[key]?' → '+latest[key]+', '+date(latest.last_seen):''))
+}else if(latest[key]!==firstRow[key])add(tr('Недавние кланы','Recent clans'),'','',null,{pair:[firstRow,latest].map(r=>[r[key],date(r.last_seen)])})
+else add(tr('Недавние кланы','Recent clans'),firstRow[key],date(firstRow.last_seen))
 }
 if(P?.general_activity?.total_seconds_played)add(tr('Всё время в игре','Total playtime'),hours(P.general_activity.total_seconds_played),'')
 if(D?.types){
@@ -535,14 +548,14 @@ add(L('recent'),map,[date(latest?latest.timestamp*1000:recent.timestamp.slice(0,
 }
 if(D?.favorite_server?.server)add(L('server'),D.favorite_server.server,'')
 const rolling=[D?.points_last_week||P?.points?.weekly_points,D?.points_last_month||P?.points?.monthly_points,D?.points_last_year||P?.points?.yearly_points]
-if(rolling.some(r=>r?.points>0))add(tr('Поинты','Points'),L('live'),rolling.map((r,i)=>r?.points?new Intl.NumberFormat(lang,{style:'unit',unit:['week','month','year'][i],unitDisplay:'long'}).format(1)+'   +'+r.points+(r.rank?'   #'+r.rank:''):'').filter(Boolean).join('\n'))
+if(rolling.some(r=>r?.points>0))add('',tr('Поинты','Points'),'',null,{table:rolling.flatMap((r,i)=>r?.points?[[new Intl.NumberFormat(lang,{style:'unit',unit:['week','month','year'][i],unitDisplay:'long'}).format(1),'+'+r.points+(r.rank?'   #'+r.rank:'')]]:[])})
 if(D?.hours_played_past_365_days)add(L('recentDays'),hours(D.hours_played_past_365_days*3600),tr('Время в игре','Playtime'))
 for(const [field,key] of [['maps','map'],['gametypes','game'],['categories','cat'],['locations','region']]){
 const rows=(P?.['most_played_'+field]||[]).filter(r=>r.seconds_played>0).sort((a,b)=>b.seconds_played-a.seconds_played).slice(0,4)
-if(rows.length)add(L(key),rows[0].map_name||rows[0].key,hours(rows[0].seconds_played)+'\n'+rows.slice(1).map(r=>(r.map_name||r.key)+'   '+hours(r.seconds_played)).join('\n'))
+if(rows.length)add('',L(key),'',null,{table:rows.map(r=>[r.map_name||r.key,hours(r.seconds_played),r.seconds_played/rows[0].seconds_played])})
 }
 const progress=(P?.completion_progress||[]).filter(r=>r.maps_total&&r.maps_finished).sort((a,b)=>b.maps_finished/b.maps_total-a.maps_finished/a.maps_total)
-if(progress.length)add(L('progress'),progress[0].category,progress.slice(0,4).map(r=>r.category+'   '+r.maps_finished+' / '+r.maps_total).join('\n'))
+if(progress.length)add('',L('progress'),'',null,{table:progress.slice(0,4).map(r=>[r.category,r.maps_finished+' / '+r.maps_total,r.maps_finished/r.maps_total])})
 if(P?.all_top_10s?.length)add(L('top'),P.all_top_10s.length,'')
 if(P?.unfinished_maps?.length){
 const next=P.unfinished_maps.filter(r=>r.map?.server===progress[0]?.category).sort((a,b)=>b.finishes-a.finishes)[0]||P.unfinished_maps[0]
@@ -573,6 +586,30 @@ add('',name,'')
 if(season.children.length>1)add('',L('years'),'')
 pos=Math.min(pos,slides.length-1)
 show()}
+function drawBoard(asset){
+const box=$('#board')
+box.replaceChildren()
+box.hidden=!(asset?.table||asset?.pair)
+$('#page').classList.toggle('ranked',!!asset?.table)
+if(box.hidden)return
+if(asset.pair){
+box.innerHTML='<div class="compare"><strong></strong><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M4 16h39M30 3l13 13-13 13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><strong></strong><span></span><span></span></div>'
+asset.pair.forEach(([value,date],i)=>{
+box.querySelectorAll('strong')[i].textContent=value
+box.querySelectorAll('span')[i].textContent=date
+})
+return
+}
+const table=document.createElement('table')
+table.setAttribute('aria-labelledby','value')
+for(const [title,score,ratio] of asset.table){
+const row=table.insertRow(),key=document.createElement('th')
+key.scope='row';key.textContent=title;row.append(key)
+row.insertCell().textContent=score
+if(ratio!=null)row.style.setProperty('--amount',100*ratio+'%')
+}
+box.append(table)
+}
 function show(dir=0,offset=0){
 let old=pos>=split
 document.body.classList.add('play')
@@ -583,7 +620,7 @@ $('#gift').hidden=pos!==0&&pos!==split
 
 
 let [label,value,desc,m,asset]=slides[pos],last=pos===summaryIndex
-mediaFor(asset);put('label',label);put('value',value);put('desc',desc)
+drawBoard(asset);mediaFor(asset);put('label',label);put('value',value);put('desc',desc)
 const meter=$('#steps'),layout=split+':'+slides.length
 if(meter.dataset.layout!==layout){
 meter.dataset.layout=layout
@@ -598,9 +635,6 @@ meter.children[0].style.setProperty('--fill',Math.min(1,(pos+1)/split))
 meter.children[1].style.setProperty('--fill',Math.max(0,(pos+1-split)/(slides.length-split)))
 $('#chart').innerHTML=m?m.map((v,i)=>'<b style="height:'+Math.max(1,v/Math.max(...m)*100)+'%" title="'+Math.round(v/60)+' '+tr('мин','m').trim()+'" ><span>'+(i+1)+'</span></b>').join(''):''
 season.hidden=pos!==summaryIndex+1
-const full=$('#full')
-full.hidden=!last;full.open=false;full.querySelector('div').replaceChildren()
-full.querySelector('summary').textContent=L('stats')
 if(dir)surface.scrollTop=0
 $('nav').hidden=!last;put('next',tr('Скачать PNG','Save PNG'));resetCopy()
 $('#page').classList.toggle('final',last)
@@ -683,35 +717,6 @@ const logo=$('#brand img')
 if(logo.naturalWidth)stamp();else logo.addEventListener('load',stamp,{once:true})
 return c
 }
-function statTree(parent,source){
-const entries=Object.entries(source)
-let index=0
-function batch(){
-more.remove()
-const stop=Math.min(index+30,entries.length)
-for(;index<stop;index++){
-const [key,v]=entries[index]
-const sections={points_graph:'graph',most_played_maps:'map',most_played_locations:'region',most_played_gametypes:'game',most_played_categories:'cat',completion_progress:'progress',unfinished_maps:'left',all_top_10s:'top',hours_played_past_365_days:'recentDays'}
-const title=Array.isArray(source)?(v?.map?.map||v?.map_name||v?.name||v?.category||v?.date||v?.year_month||v?.key||(typeof v?.map==='string'&&v.map)||index+1):Object.hasOwn(sections,key)?L(sections[key]):key.replaceAll('_',' ')
-if(v&&typeof v==='object'){
-const node=document.createElement('details'),head=document.createElement('summary')
-head.textContent=title+(Array.isArray(v)?' ('+v.length+')':'')
-node.append(head);parent.append(node)
-node.ontoggle=()=>{if(node.open&&node.children.length===1)statTree(node,v)}
-}else{
-const row=document.createElement('p')
-row.textContent=title+'  '+(v??'∅');parent.append(row)
-}
-}
-if(index<entries.length)parent.append(more)
-}
-const more=document.createElement('button');more.textContent=L('more');more.onclick=batch
-batch()
-}
-$('#full').ontoggle=()=>{
-const target=$('#full div')
-if($('#full').open&&!target.childElementCount)statTree(target,{...(D?{DDNet:D}:{}),...(P?{DDStats:P}:{})})
-}
 function renderResults(){
 const box=$('#results');box.replaceChildren()
 groups.forEach((items,k)=>{
@@ -775,7 +780,7 @@ onkeydown=e=>{if(!menu.inert||e.target===picker||e.target===season)return;if(sto
 let drag,unlock=0
 const surface=$('article')
 surface.onpointerdown=e=>{
-if(story.hidden||!e.isPrimary||e.button!==0||e.target.closest('button,input,select,.locale,#full'))return
+if(story.hidden||!e.isPrimary||e.button!==0||e.target.closest('button,input,select,.locale'))return
 surface.setPointerCapture(e.pointerId)
 drag={id:e.pointerId,x:e.clientX,y:e.clientY}
 }
@@ -801,7 +806,6 @@ surface.addEventListener('wheel',e=>{
 if(e.target.closest(".locale,select")||!menu.inert)return;if(!story.hidden&&!ctx)music()
 if(story.hidden||e.ctrlKey)return
 let horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY),delta=horizontal?e.deltaX:e.deltaY
-if(e.target.closest('#full')&&$('#full').open&&!horizontal)return
 if(!horizontal&&surface.scrollHeight>surface.clientHeight+2&&(delta>0?surface.scrollTop+surface.clientHeight<surface.scrollHeight-2:surface.scrollTop>1))return
 e.preventDefault()
 if(performance.now()<unlock||Math.abs(delta)<(e.deltaMode?1:6))return

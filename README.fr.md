@@ -12,7 +12,7 @@ Sur quelle carte es-tu revenu le plus souvent ? Avec qui as-tu franchi le plus d
 
 ### Ton année
 
-Déplie les statistiques sous les boutons de partage. Passe à la page suivante pour choisir une autre année disponible.
+Passe à la page suivante pour choisir une autre année disponible.
 
 Découvre ton temps de jeu par mois, les nouvelles cartes terminées et les points gagnés.
 
