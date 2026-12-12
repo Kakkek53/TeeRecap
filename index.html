@@ -528,7 +528,13 @@ let id=++run;$('#go').disabled=true;$('output').textContent=''
 input.blur();home.hidden=true;put('loadingText',tr('Загрузка','Loading'));$('#loading').hidden=false
 let key=encodeURIComponent(n)
 async function get(url){try{let r=await fetch(url+key,{signal:AbortSignal.timeout(25000)});if(r.ok)return await r.json()}catch{}}
-let [d,p]=await Promise.all([get('https://ddnet.org/players/?json2='),get('https://ddstats.tw/player/json?player='),new Promise(resolve=>setTimeout(resolve,still?0:700))])
+async function getDDNet(){
+const profile=await get('https://ddnet.org/players/?json2=')
+if(profile?.player===n && profile.types)return profile
+if(id!==run)return
+return get('https://ru.ddnet.org/players/?json2=')
+}
+let [d,p]=await Promise.all([getDDNet(),get('https://ddstats.tw/player/json?player='),new Promise(resolve=>setTimeout(resolve,still?0:700))])
 if(id!==run)return
 $('#loading').hidden=true
 $('#go').disabled=false
