@@ -69,8 +69,8 @@ body.mapped #story h1{text-shadow:0 4px 16px #041125}
 #go:active,#next:active,#share:active{transform:scale(.97)}
 nav{gap:12px}
 
-#next::before{content:'';width:20px;height:20px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%203v12m-5-5%205%205%205-5M4%2015v4q0%202%202%202h12q2%200%202-2v-4%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
-#share::before{content:'';width:20px;height:20px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M10%2014l4-4M8%2011l-3%203a4%204%200%200%200%206%206l3-3M16%2013l3-3a4%204%200%200%200-6-6l-3%203%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+
+
 @media(max-width:520px){#go,#next,#share{font-size:15px;min-height:46px;padding:0 13px;gap:7px}#home input{padding:0 8px}nav{gap:8px}}
 #story h1.skin-title{font-size:clamp(34px,min(7.5vw,10svh),100px);text-wrap:balance;margin:0 auto 12px}
 @media(max-width:600px){#story h1.skin-title{font-size:clamp(32px,10vw,50px);max-width:9em}}
@@ -114,6 +114,43 @@ body:not(.play) header{width:88%}
 @media(prefers-reduced-motion:no-preference){
   #sound:not([hidden]){animation:sound-in .38s ease-out backwards}
 }
+
+#share{min-width:155px;transition:background .24s,color .24s,border-color .24s,transform .15s}
+#share.copied{background:#154c44;border-color:#51c397;color:#aeffdc}
+#story:has(.final){padding:4px 0 14px}
+#page.final{padding:0 4%}
+#story .final h1{font-size:clamp(30px,5vh,58px);margin:7px auto 10px}
+#results{width:min(100%,850px)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cards.career{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cards div{background:#132f54;padding:10px 6px;border-radius:14px;display:grid;align-content:center;overflow-wrap:anywhere}
+.cards span{font-size:14px;color:#a9dbff}
+.cards strong{font-size:clamp(18px,2vw,26px);font-weight:900}
+#results h2{color:#ffcf77;font-size:16px;margin:12px 0 6px}
+#results canvas{position:static;width:clamp(130px,18vh,182px);height:auto;display:block;margin:16px auto 0;border-radius:10px}
+#story nav{margin-top:12px}
+@media(max-width:680px){
+.cards,.cards.career{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.cards div{padding:6px;border-radius:12px}
+.cards span{font-size:12px}
+.cards strong{font-size:17px}
+#share{min-width:128px}
+#results canvas{margin-top:10px}
+}
+
+@media(max-height:700px) and (max-width:680px){
+body.play header{padding:5px 0}
+#story:has(.final){padding:0 0 4px}
+#story .final h1{font-size:25px;margin:2px auto}
+#story .final small{font-size:10px}
+.cards,.cards.career{gap:4px}
+.cards div{padding:3px;line-height:1.15}
+.cards span{font-size:11px}
+.cards strong{font-size:15px}
+#results h2{margin:5px 0;font-size:14px}
+#results canvas{width:128px;margin-top:8px}
+#story nav{margin-top:7px}
+}
 </style>
 <article><img id="backdrop" alt="" draggable="false"><canvas id="sky"></canvas>
 <header><button id="brand"><img src="logo.webp" alt="TeeRecap" draggable="false"></button><div hidden id="meter"><div id="steps"></div></div><button id="sound" hidden type="button" aria-label="Звук"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button></header>
@@ -121,8 +158,9 @@ body:not(.play) header{width:88%}
 <form><input required aria-label="DDNet nickname" maxlength="32" autocomplete="off" placeholder="Ник в DDNet"><button class="primary" id="go"></button></form>
 <output role="status"></output></section>
 <section id="loading" hidden role="status"><svg viewBox="-50 -50 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path transform="rotate(0)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(60)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(120)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(180)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(240)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(300)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/></svg><span id="loadingText"></span></section>
-<section hidden id="story" aria-live="polite"><div id="page"><img id="gift" src="logo.webp" alt="" hidden><small id="label"></small><h1 id="value"></h1><p id="desc"></p><div id="media"></div><div id="chart"></div></div><nav hidden><button id="next" class="primary"></button><button id="share"></button></nav></section></main>
+<section hidden id="story" aria-live="polite"><div id="page"><img id="gift" src="logo.webp" alt="" hidden><small id="label"></small><h1 id="value"></h1><p id="desc"></p><div id="media"></div><div id="chart"></div><div id="results" hidden></div></div><nav hidden><button id="next" class="primary"></button><button id="share"></button></nav></section></main>
 </article>
+<script src="qrcode.js"></script>
 <script>
 const $=s=>document.querySelector(s),sky=$('canvas'),home=$('#home'),story=$('#story'),input=$('input')
 
@@ -136,7 +174,7 @@ const x=w*(i*.618034%1)+12*Math.sin(i+t*.48),y=(h*(i*i*.1397%1)+t*(6+7*r))%(h+10
 a.fillStyle='rgba(234,248,255,'+(.2+r*.24)+')'
 a.beginPath();a.arc(x,y,r*(poster?2:1),0,7);a.fill()
 }
-if(poster){const logo=$('#brand img');if(logo.naturalWidth)a.drawImage(logo,200,1050,680,680*logo.naturalHeight/logo.naturalWidth)}
+
 }
 // DDNet 0.6: datasrc/content.py idle pose and render.cpp RenderTee6.
 function tee(sheet,skin){
@@ -208,6 +246,7 @@ function pointsText(n){
 const forms={one:'поинт',few:'поинта',many:'поинтов',other:'поинта'}
 return n+' '+tr(forms[new Intl.PluralRules('ru').select(n)],n===1?'point':'points')
 }
+let groups=[],copyTimer
 function build(){
 slides=[];let add=(...args)=>slides.push(args)
 let maps=[],counts={},months=Array(12).fill(0)
@@ -217,7 +256,7 @@ maps.sort((a,b)=>b.points-a.points)
 let pts=maps.reduce((s,v)=>s+v.points,0),top=maps[0],mode=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0]
 for(let m of P?.playtime_per_month||[])if(m.year_month.startsWith('2026-'))months[+m.year_month.slice(5)-1]+=m.seconds_played
 let hours=s=>Math.floor(s/3600)+tr(' ч ','h ')+Math.floor(s%3600/60)+tr(' мин','m'),time=hours(months.reduce((a,b)=>a+b)),peak=Math.max(...months)
-let summary=[P&&time,D&&tr('Новых карт: '+maps.length,'New maps: '+maps.length),D&&('+'+pointsText(pts))].filter(Boolean).join('\n')
+
 add('',name,tr('Твой год в DDNet','Your year in DDNet')+(!P||!D?tr('\nЧасть данных недоступна','\nPartial results'):''))
 if(P)add(tr('Время в игре','Playtime'),time,tr('Столько времени ты провёл в игре на всех серверах.','Your playtime across all servers.'))
 if(D){
@@ -233,6 +272,7 @@ split=slides.length
 add('',tr('А помнишь…','Remember…'),tr('С какой карты всё началось?','Which map started it all?'))
 const date=x=>new Date(x).toLocaleDateString(tr('ru-RU','en-GB'),{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})
 const first=D?.first_finish
+let totalMaps,replayed
 if(first?.timestamp&&first.map)add(tr('Твой первый финиш','Your first finish'),first.map,date(first.timestamp*1000)+(first.time?'\n'+Math.floor(first.time/60)+':'+String(Math.floor(first.time%60)).padStart(2,'0'):''),null,{map:first.map})
 const records=(P?.recent_player_info||[]).filter(r=>r.last_seen).sort((a,b)=>a.last_seen.localeCompare(b.last_seen))
 for(const key of ['clan','skin_name']){
@@ -248,12 +288,26 @@ if(P?.general_activity?.total_seconds_played)add(tr('Всё время в игр
 if(D?.types){
 const all=Object.values(D.types).flatMap(t=>Object.entries(t.maps)).filter(([,v])=>v.finishes>0)
 const favorite=all.sort((a,b)=>b[1].finishes-a[1].finishes)[0]
+totalMaps=all.length;replayed=favorite?.[0]
 if(favorite)add(tr('Сюда ты возвращался чаще всего','Your most replayed map'),favorite[0],tr('Финишей: ','Finishes: ')+favorite[1].finishes,null,{map:favorite[0]})
 add(tr('За всё время','All time'),all.length,tr('Пройдено разных карт','Distinct maps finished')+'\n'+pointsText(D.points?.points||0))}
 let team=D?.favorite_partners||P?.favourite_teammates
 if(team?.length){add(tr('Напарник за всё время','Teammate all time'),team[0].name,tr('Совместных финишей: ','Shared finishes: ')+(team[0].finishes??team[0].ranks_together))
 if(team.length>1)add(tr('Твоя команда за всё время','Your team all time'),team.slice(0,3).map(v=>v.name).join(', '),tr('Топ по совместным финишам','Most shared finishes'))}
-add('',name,summary)
+groups=[
+[P&&[tr('Время в игре','Playtime'),time],
+D&&[tr('Новые карты','New maps'),maps.length],
+D&&[tr('Поинты','Points'),'+'+pts],
+mode&&[tr('Любимый режим','Favourite mode'),mode],
+top&&[tr('Больше всего поинтов','Highest scoring map'),top.map],
+peak&&[tr('Пик активности','Peak month'),new Date(2026,months.indexOf(peak),1).toLocaleString(tr('ru','en'),{month:'long'})]].filter(Boolean),
+[D&&[tr('Пройдено карт','Maps finished'),totalMaps],
+D&&[tr('Всего поинтов','Total points'),D.points?.points||0],
+replayed&&[tr('Чаще всего проходил','Most replayed'),replayed],
+team?.length&&[tr('Напарник','Teammate'),team[0].name]].filter(Boolean)]
+if(groups[1].length<4&&first?.map)groups[1].push([tr('Первая карта','First map'),first.map])
+if(groups[1].length<4&&P?.general_activity?.total_seconds_played)groups[1].push([tr('Время в игре','Playtime'),hours(P.general_activity.total_seconds_played)])
+add(tr('Итоги 2026','2026 recap'),name,'')
 show()}
 function show(dir=0,offset=0){
 let old=pos>=split
@@ -261,7 +315,7 @@ document.body.classList.add('play')
 document.body.classList.toggle('archive',old)
 $('#meter').hidden=false
 
-$('#gift').hidden=pos!==0&&pos!==split&&pos!==slides.length-1
+$('#gift').hidden=pos!==0&&pos!==split
 
 
 let [label,value,desc,m,asset]=slides[pos],last=pos===slides.length-1
@@ -275,7 +329,11 @@ meter.querySelectorAll('i').forEach((el,i)=>el.classList.toggle('on',i<=pos))
 meter.children[0].style.setProperty('--fill',Math.min(1,(pos+1)/split))
 meter.children[1].style.setProperty('--fill',Math.max(0,(pos+1-split)/(slides.length-split)))
 $('#chart').innerHTML=m?m.map((v,i)=>'<b style="height:'+Math.max(1,v/Math.max(...m)*100)+'%" title="'+Math.round(v/60)+' min"><span>'+(i+1)+'</span></b>').join(''):''
-$('nav').hidden=!last;put('next',tr('Сохранить PNG','Save PNG'));put('share',tr('Ссылка','Copy link'))
+$('nav').hidden=!last;put('next',tr('Скачать PNG','Save PNG'));resetCopy()
+$('#page').classList.toggle('final',last)
+$('#results').hidden=!last
+if(last)renderResults()
+else $('#results').replaceChildren()
 
 const page=$('#page'),v=$('#value')
 v.classList.toggle('skin-title',!!asset?.skins)
@@ -316,18 +374,83 @@ $('#go').disabled=false
 D=d?.player===n&&d.types?d:null;P=p?.profile?.name===n&&Array.isArray(p.playtime_per_month)?p:null
 if(!D&&!P){home.hidden=false;$('output').textContent=tr('Не удалось получить профиль. Проверь ник и регистр букв или попробуй позже.','Could not load profile. Check spelling and case or retry later.');return}
 name=n;pos=0;home.hidden=true;story.hidden=false;history.replaceState(null,'','#/2026/'+key);build()}
+
+function recapURL(){return location.origin+location.pathname+'#/2026/'+encodeURIComponent(name)}
+function makeCode(){
+const qr=qrcode(0,'H')
+qr.addData(recapURL());qr.make()
+const n=qr.getModuleCount(),unit=12,w=(n+8)*unit
+const c=document.createElement('canvas');c.width=c.height=w
+c.setAttribute('role','img');c.setAttribute('aria-label',tr('QR-код итогов','Recap QR code'))
+const a=c.getContext('2d');a.fillStyle='white';a.fillRect(0,0,w,w);a.fillStyle='#04142a'
+for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))a.fillRect((x+4)*unit,(y+4)*unit,unit,unit)
+function stamp(){
+const size=Math.floor(n*.20)*unit,edge=(w-size)/2
+a.fillStyle='white';a.fillRect(edge,edge,size,size)
+a.drawImage(logo,edge+3,edge+3,size-6,size-6)
+}
+const logo=$('#brand img')
+if(logo.naturalWidth)stamp();else logo.addEventListener('load',stamp,{once:true})
+return c
+}
+function renderResults(){
+const box=$('#results');box.replaceChildren()
+groups.forEach((items,k)=>{
+if(!items.length)return
+if(k){const h=document.createElement('h2');h.textContent=tr('За всё время','All time');box.append(h)}
+const grid=document.createElement('div');grid.className=k?'cards career':'cards'
+for(const [title,value] of items){
+const div=document.createElement('div'),label=document.createElement('span'),v=document.createElement('strong')
+label.textContent=title;v.textContent=value;div.append(label,v);grid.append(div)
+}
+box.append(grid)
+})
+box.append(makeCode())
+}
 function save(){
-let c=document.createElement('canvas');c.width=1080;c.height=1920;art(c,1080,1920,0,true)
-let a=c.getContext('2d');a.textAlign='center'
-function line(v,y,size,col='white'){a.fillStyle=col;a.font='1000 '+size+'px Nunito,Arial,sans-serif';a.fillText(v,540,y,960)}
-line(name,365,136)
-slides.at(-1)[2].split('\n').forEach((v,i)=>line(v,575+i*151,102))
+const c=document.createElement('canvas');c.width=1080;c.height=1920;art(c,1080,1920,0,true)
+const a=c.getContext('2d');a.textAlign='center'
+function line(v,x,y,size,color='white',width=950,weight=900){
+a.fillStyle=color;a.font=weight+' '+size+'px Nunito,Arial,sans-serif';a.fillText(v,x,y,width)
+}
+line(tr('ИТОГИ 2026','2026 RECAP'),540,112,44,'#88e6ff')
+line(name,540,236,108)
+const rows=groups.reduce((acc,g)=>acc+Math.ceil(g.length/2),0)
+const step=Math.min(210,1030/Math.max(1,rows))
+let y=300+(1030-rows*step)/2
+groups.forEach((items,k)=>{
+if(!items.length)return
+if(k){line(tr('За всё время','All time'),540,y+58,46,'#ffcf77');y+=94}
+items.forEach(([title,value],i)=>{
+const wide=i===items.length-1&&i%2===0
+const x=60+(i%2)*492,top=y+Math.floor(i/2)*step,w=wide?960:468
+a.fillStyle=k?'#1b3353':'#12345c';a.beginPath();a.roundRect(x,top,w,step-24,32);a.fill()
+line(title,x+w/2,top+57,31,k?'#ffdc97':'#a0e8ff',w-44,700)
+line(value,x+w/2,top+134,60,'white',w-52)
+})
+y+=Math.ceil(items.length/2)*step
+})
+const qr=$('#results canvas'),modules=qr.width/12,side=modules*Math.floor(368/modules)
+a.imageSmoothingEnabled=false;a.drawImage(qr,(1080-side)/2,1460,side,side)
+line(tr('Сканируй, чтобы посмотреть итоги','Scan to view the recap'),540,1872,32,'#c1dff9')
 let link=document.createElement('a');link.download='TeeRecap-2026.png';link.href=c.toDataURL();link.click()}
 $('#brand').onclick=reset;
 $('form').onsubmit=e=>{e.preventDefault();if(input.value.trim())music();start(input.value)}
 
 $('#next').onclick=()=>{if(pos===slides.length-1)save();else move(1)}
-$('#share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);put('share',tr('Скопировано','Copied'))}catch{prompt('URL',location.href)}}
+function resetCopy(){
+clearTimeout(copyTimer);$('#share').classList.remove('copied');put('share',tr('Ссылка','Copy link'))
+}
+$('#share').onclick=async()=>{
+const url=recapURL()
+try{
+await navigator.clipboard.writeText(url)
+if(url!==recapURL()||$('nav').hidden)return
+clearTimeout(copyTimer);$('#share').classList.add('copied')
+put('share',tr('Скопировано','Copied'))
+copyTimer=setTimeout(resetCopy,2200)
+}catch{prompt('URL',url)}
+}
 onkeydown=e=>{if(story.hidden){if(e.key==='Escape'&&!$('#loading').hidden)reset();return};if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);if(e.key==='Escape')reset()}
 
 let drag,unlock=0
@@ -353,7 +476,7 @@ surface.addEventListener('wheel',e=>{
 if(!story.hidden&&!ctx)music()
 if(story.hidden||e.ctrlKey)return
 let horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY),delta=horizontal?e.deltaX:e.deltaY
-if(!horizontal&&surface.scrollHeight>surface.clientHeight+2)return
+if(!horizontal&&surface.scrollHeight>surface.clientHeight+2&&(delta>0||surface.scrollTop>0))return
 e.preventDefault()
 if(performance.now()<unlock||Math.abs(delta)<(e.deltaMode?1:6))return
 unlock=performance.now()+600;move(Math.sign(delta))
