@@ -10,6 +10,11 @@
 @media(max-width:800px){article{min-height:max(840px,100svh)}header,footer{padding:20px 0}main{margin:0 auto;padding:22px 0 350px}section{width:100%}h1{font-size:clamp(62px,15vw,98px);margin:16px 0}body{font-size:16px}button{padding:14px}small{font-size:12px}footer{margin-top:auto}#steps{margin-bottom:20px}p{margin:16px 0}#story h1{font-size:43px}}
 
 #brand img{width:88px;display:block}
+#next,#share{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+@media (pointer:coarse){
+html:has(body.play),body.play,body.play article{overscroll-behavior-y:none}
+body.play article{overflow-anchor:none}
+}
 body.play article{min-height:100svh;height:100dvh;overflow-x:hidden;overflow-y:auto;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}
 body.play header{padding:10px 0;gap:18px}
 body.play #brand img{width:54px}
@@ -630,6 +635,12 @@ drag={id:e.pointerId,x:e.clientX,y:e.clientY}
 surface.onpointermove=e=>{
 if(drag?.id!==e.pointerId)return
 let dx=e.clientX-drag.x
+if(e.pointerType==='touch'&&!drag.horizontal){
+const dy=Math.abs(e.clientY-drag.y)
+if(Math.max(Math.abs(dx),dy)<10)return
+if(Math.abs(dx)<=dy){drag=null;return}
+drag.horizontal=true
+}
 if(Math.abs(dx)>Math.abs(e.clientY-drag.y)&&!still)$('#page').style.transform='translateX('+dx+'px)'
 }
 surface.onpointerup=surface.onpointercancel=e=>{
