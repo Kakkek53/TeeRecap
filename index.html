@@ -398,7 +398,7 @@ let year=currentYear()
 function refreshYears(){
 const current=currentYear(),years=new Set([year,current])
 for(const type of Object.values(D?.types||{}))for(const m of Object.values(type.maps)){
-if(m.first_finish)years.add(new Date(m.first_finish*1000).getUTCFullYear())
+if(m.first_finish)years.add(new Date(m.first_finish*1000).getFullYear())
 }
 for(const m of P?.playtime_per_month||[])if(m.seconds_played>0)years.add(Number(m.year_month.slice(0,4)))
 for(const d of D?.activity||[])years.add(Number(d.date.slice(0,4)))
@@ -448,7 +448,7 @@ return n+' '+({ru:forms[plural],de:n===1?'Punkt':'Punkte',es:n===1?'punto':'punt
 let groups=[],copyTimer,summaryIndex
 function build(){
 slides=[];let add=(...args)=>slides.push(args)
-const from=Date.UTC(year,0,1)/1000,until=Date.UTC(year+1,0,1)/1000
+const from=new Date(year,0,1).getTime()/1000,until=new Date(year+1,0,1).getTime()/1000
 let maps=[],counts={},months=Array(12).fill(0)
 for(let [mode,type] of Object.entries(D?.types||{}))for(let [map,v] of Object.entries(type.maps)){
 if(v.first_finish>=from&&v.first_finish<until){maps.push({map,mode,...v});counts[mode]=(counts[mode]||0)+1}}
@@ -470,17 +470,25 @@ add(tr('За эту карту ты получил больше всего по�
 if(peak)add(tr('Пик активности','Peak activity'),new Date(year,months.indexOf(peak),1).toLocaleString(tr('ru','en'),{month:'long'}),hours(peak),months)
 if(mode)add(yearly('Твой стиль {year}','Your style {year}'),counts[mode]*2>maps.length?tr('Специалист ','Specialist ')+mode:tr('Исследователь','Explorer'),tr('Режимов с новыми картами: ','Modes with new maps: ')+Object.keys(counts).length)
 
+// Calendar buckets from the APIs already represent dates, not instants.
+const use12h=new Intl.DateTimeFormat(undefined,{hour:'numeric'}).resolvedOptions().hour12
+const clock=new Intl.DateTimeFormat(undefined,{hour:use12h?'numeric':'2-digit',minute:'2-digit'})
+const finishAt=ms=>{
+const instant=new Date(ms)
+return instant.toLocaleDateString(lang,{day:'numeric',month:'long',year:'numeric'})+', '+clock.format(instant)
+}
 const date=x=>new Date(x).toLocaleDateString(lang,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})
 const byDay=new Map(),authors=new Map()
 const metadata=new Map((P?.finishes||[]).map(r=>[r.map?.map,r.map]))
 for(const m of maps){
-const day=new Date(m.first_finish*1000).toISOString().slice(0,10)
+const local=new Date(m.first_finish*1000)
+const day=Date.UTC(local.getFullYear(),local.getMonth(),local.getDate())
 byDay.set(day,(byDay.get(day)||0)+1)
 const author=metadata.get(m.map)?.mapper
 if(author)authors.set(author,(authors.get(author)||0)+1)
 }
 const earliest=maps.slice().sort((a,b)=>a.first_finish-b.first_finish)[0]
-if(earliest)add(L('debut'),earliest.map,date(earliest.first_finish*1000),null,{map:earliest.map})
+if(earliest)add(L('debut'),earliest.map,finishAt(earliest.first_finish*1000),null,{map:earliest.map})
 const bestDay=[...byDay].sort((a,b)=>b[1]-a[1])[0]
 if(bestDay?.[1]>1)add(L('best'),bestDay[1],date(bestDay[0]))
 const author=[...authors].sort((a,b)=>b[1]-a[1])[0]
@@ -508,7 +516,7 @@ split=slides.length
 add('',tr('А помнишь…','Remember…'),tr('С какой карты всё началось?','Which map started it all?'))
 const first=D?.first_finish
 let totalMaps,replayed
-if(first?.timestamp&&first.map)add(tr('Твой первый финиш','Your first finish'),first.map,date(first.timestamp*1000)+(first.time?'\n'+Math.floor(first.time/60)+':'+String(Math.floor(first.time%60)).padStart(2,'0'):''),null,{map:first.map})
+if(first?.timestamp&&first.map)add(tr('Твой первый финиш','Your first finish'),first.map,finishAt(first.timestamp*1000)+(first.time?'\n'+({ru:'Время прохождения',en:'Run time',de:'Laufzeit',es:'Duración',pt:'Duração',fr:'Durée',pl:'Czas przejścia',zh:'通关用时',tr:'Bitirme süresi'})[lang]+' '+Math.floor(first.time/60)+':'+String(Math.floor(first.time%60)).padStart(2,'0'):''),null,{map:first.map})
 const records=(P?.recent_player_info||[]).filter(r=>r.last_seen).sort((a,b)=>a.last_seen.localeCompare(b.last_seen))
 for(const key of ['clan','skin_name']){
 const rows=records.filter(r=>r[key]?.trim())
@@ -547,7 +555,10 @@ if(D?.points?.rank)add(L('rank'),'#'+D.points.rank,pointsText(D.points.points))
 const latest=D?.last_finishes?.[0],recent=P?.recent_finishes?.[0]
 if(latest||recent){
 const map=latest?.map||recent.map.map
-add(L('recent'),map,[date(latest?latest.timestamp*1000:recent.timestamp.slice(0,10)),latest?.country||recent.server].filter(Boolean).join('  '),null,{map})
+const stamp=recent?.timestamp
+const when=latest?.timestamp?finishAt(latest.timestamp*1000):
+!stamp?null:stamp.length===10?date(stamp):finishAt(/[zZ]|[+-]\d\d:?\d\d$/.test(stamp)?stamp:stamp+'Z')
+add(L('recent'),map,[when,latest?.country||recent.server].filter(Boolean).join('  '),null,{map})
 }
 if(D?.favorite_server?.server)add(L('server'),D.favorite_server.server,'')
 const rolling=[D?.points_last_week||P?.points?.weekly_points,D?.points_last_month||P?.points?.monthly_points,D?.points_last_year||P?.points?.yearly_points]
