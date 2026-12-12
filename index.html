@@ -135,26 +135,19 @@ body:not(.play) header{width:88%}
 #results canvas{position:static;width:clamp(130px,18vh,182px);height:auto;display:block;margin:16px auto 0;border-radius:10px}
 #story nav{margin-top:12px}
 @media(max-width:680px){
+#page.final{padding:0 3%}
 .cards,.cards.career{--cols:2;--space:12px}
-.cards div{padding:6px;border-radius:12px}
-.cards span{font-size:12px}
-.cards strong{font-size:17px}
+.cards div{padding:12px 9px;min-height:84px;gap:5px;line-height:1.22}
+.cards span{font-size:14px;text-wrap:balance}
+.cards strong{font-size:clamp(18px,5vw,22px);text-wrap:balance}
 #share{min-width:128px}
-#results h2{margin:16px 0 10px}#results canvas{margin-top:14px}
+#results h2{margin:24px 0 14px}
+#results canvas{margin-top:20px}
+#story nav{margin:18px auto 12px}
 }
-
-@media(max-height:700px) and (max-width:680px){
-body.play header{padding:5px 0}
-#story:has(.final){padding:0 0 4px}
-#story .final h1{font-size:25px;margin:2px auto}
-#story .final small{font-size:10px}
-.cards,.cards.career{--space:9px}
-.cards div{padding:3px;line-height:1.15}
-.cards span{font-size:11px}
-.cards strong{font-size:15px}
-#results h2{margin:8px 0 6px;font-size:20px}
-#results canvas{width:128px;margin-top:8px}
-#story nav{margin-top:7px}
+@media(max-width:359px){
+.cards,.cards.career{--cols:1}
+.cards div{min-height:74px}
 }
 
 .locale{position:relative;flex:none}
