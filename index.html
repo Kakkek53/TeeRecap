@@ -628,7 +628,7 @@ if(drag?.id!==e.pointerId)return
 let dx=e.clientX-drag.x,dy=e.clientY-drag.y,dir=-Math.sign(dx)
 drag=null
 $('#page').style.transform=''
-if(e.type==='pointerup'&&Math.abs(dx)>Math.max(Math.abs(dy),Math.min(75,innerWidth*.13))&&pos+delta>=0&&pos+delta<slides.length)move(dir,dx)
+if(e.type==='pointerup'&&Math.abs(dx)>Math.max(Math.abs(dy),Math.min(75,innerWidth*.13)))move(dir,dx)
 }
 surface.addEventListener('wheel',e=>{
 if(e.target.closest(".locale")||!menu.inert)return;if(!story.hidden&&!ctx)music()
