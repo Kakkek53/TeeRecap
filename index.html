@@ -54,13 +54,30 @@ body.mapped #story h1{text-shadow:0 4px 16px #041125}
 #media figure{margin:0;width:min(43%,27vh,240px);overflow-wrap:anywhere}#media figcaption{font-size:15px;color:#c5eaff}body.play #media canvas{position:static;width:100%;height:auto;opacity:1;filter:drop-shadow(0 10px 10px #0005)}
 #desc{white-space:pre-line}
 @media(max-width:800px){#brand img{width:62px}#home h1{font-size:clamp(52px,16vw,100px)}}
+
+#story h1:empty{display:none}
+#media figcaption{font-size:clamp(22px,3vw,34px);font-weight:800;color:white}
+#home form{background:#102848;border:1px solid #416080;border-radius:20px;padding:6px;max-width:460px;box-shadow:0 8px 26px #020d2033}
+#home form:focus-within{border-color:#85ebff}
+#home input{color:white;outline:none;padding:0 14px}
+#home input::placeholder{color:#b6cbe2;opacity:1}
+#go,#next,#share{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:800;line-height:1.2;font-size:17px;border-radius:14px;padding:0 21px;min-height:50px;background:#88e6ff;color:#082043;box-shadow:none;border:0;transition:background .15s,transform .15s;filter:none}
+#share{background:#173357;color:#e3f5ff;border:1px solid #426589}
+#go:hover,#next:hover{background:#acf0ff}
+#share:hover{background:#25466d}
+#go:active,#next:active,#share:active{transform:scale(.97)}
+nav{gap:12px}
+#go::after{content:'';width:20px;height:20px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%2012h16m-7-7%207%207-7%207%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+#next::before{content:'';width:20px;height:20px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%203v12m-5-5%205%205%205-5M4%2015v4q0%202%202%202h12q2%200%202-2v-4%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+#share::before{content:'';width:20px;height:20px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M10%2014l4-4M8%2011l-3%203a4%204%200%200%200%206%206l3-3M16%2013l3-3a4%204%200%200%200-6-6l-3%203%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+@media(max-width:520px){#go,#next,#share{font-size:15px;min-height:46px;padding:0 13px;gap:7px}#home input{padding:0 8px}nav{gap:8px}}
 </style>
 <article><img id="backdrop" alt="" draggable="false"><canvas id="sky"></canvas>
 <header><button id="brand"><img src="logo.webp" alt="TeeRecap" draggable="false"></button><div hidden id="meter"><div id="counter"><span id="part"></span></div><div id="steps"></div></div></header>
 <main><section id="home"><h1 id="title"></h1>
 <form><input required aria-label="DDNet nickname" maxlength="32" autocomplete="off" placeholder="Ник в DDNet"><button class="primary" id="go"></button></form>
 <output role="status"></output></section>
-<section hidden id="story" aria-live="polite"><div id="page"><img id="gift" src="logo.webp" alt="" hidden><small id="label"></small><h1 id="value"></h1><p id="desc"></p><div id="media"></div><div id="chart"></div></div><nav hidden><button id="prev">←</button><button id="next" class="primary"></button><button id="share"></button></nav></section></main>
+<section hidden id="story" aria-live="polite"><div id="page"><img id="gift" src="logo.webp" alt="" hidden><small id="label"></small><h1 id="value"></h1><p id="desc"></p><div id="media"></div><div id="chart"></div></div><nav hidden><button id="next" class="primary"></button><button id="share"></button></nav></section></main>
 </article>
 <script>
 const $=s=>document.querySelector(s),sky=$('canvas'),home=$('#home'),story=$('#story'),input=$('input')
@@ -123,10 +140,11 @@ const sheet=await loadImage('https://skins.ddstats.tw/'+encodeURIComponent(skin)
 return sheet&&sheet.naturalWidth===2*sheet.naturalHeight?tee(sheet,skin):null
 }))
 if(token!==generation)return
+if(!icons.some(Boolean)){slides.splice(pos,1);pos=Math.min(pos,slides.length-1);show();return}
 icons.forEach((icon,i)=>{
 if(!icon)return
 const fig=document.createElement('figure'),caption=document.createElement('figcaption')
-caption.textContent=asset.skins[i]
+caption.textContent=i?tr('Сейчас','Now'):tr('Было','Before')
 fig.append(icon,caption);box.append(fig)
 })
 }
@@ -139,7 +157,7 @@ const tr=(a,b)=>ru?a:b, put=(id,v)=>$('#'+id).textContent=v
 function language(){
 document.documentElement.lang=tr('ru','en');input.placeholder=tr('Ник в DDNet','DDNet nickname')
 $('#title').innerHTML=tr('Твой год<br>в <em>DDNet</em>','Your year<br>in <em>DDNet</em>')
-put('go',tr('Поехали →','Let’s go →'))
+put('go',tr('Поехали','Let’s go'))
 if(!story.hidden)build()}
 let split=0
 function build(){
@@ -173,7 +191,10 @@ for(const key of ['clan','skin_name']){
 const rows=records.filter(r=>r[key]?.trim())
 if(!rows.length)continue
 let firstRow=rows[0],latest=rows.at(-1)
-add(key==='clan'?tr('Недавние кланы','Recent clans'):tr('Недавние скины','Recent skins'),firstRow[key],date(firstRow.last_seen)+(latest[key]!==firstRow[key]?' → '+latest[key]+', '+date(latest.last_seen):''),null,key==='skin_name'?{skins:[...new Set([firstRow[key],latest[key]])]}:null)
+if(key==='skin_name'){
+const previous=rows.find(row=>row.skin_name!==latest.skin_name)||latest
+add('','','',null,{skins:[previous.skin_name,latest.skin_name]})
+}else add(tr('Недавние кланы','Recent clans'),firstRow[key],date(firstRow.last_seen)+(latest[key]!==firstRow[key]?' → '+latest[key]+', '+date(latest.last_seen):''))
 }
 if(P?.general_activity?.total_seconds_played)add(tr('Всё время в игре','Total playtime'),hours(P.general_activity.total_seconds_played),'')
 if(D?.types){
@@ -246,9 +267,9 @@ slides.at(-1)[2].split('\n').forEach((v,i)=>line(v,575+i*151,102))
 let link=document.createElement('a');link.download='TeeRecap-2026.png';link.href=c.toDataURL();link.click()}
 $('#brand').onclick=reset;
 $('form').onsubmit=e=>{e.preventDefault();start(input.value)}
-$('#prev').onclick=()=>{if(pos)move(-1);else reset()}
+
 $('#next').onclick=()=>{if(pos===slides.length-1)save();else move(1)}
-$('#share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);put('share','✓')}catch{prompt('URL',location.href)}}
+$('#share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);put('share',tr('Скопировано','Copied'))}catch{prompt('URL',location.href)}}
 onkeydown=e=>{if(story.hidden)return;if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);if(e.key==='Escape')reset()}
 
 let drag,unlock=0
