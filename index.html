@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TeeRecap • DDNet 2026</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09163b;color:white;font:600 17px Arial,sans-serif}canvas{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}article{position:relative;min-height:max(640px,100svh);display:flex;flex-direction:column;overflow:hidden}header,footer,main{position:relative;margin:auto;width:min(85%,1220px)}header,footer{display:flex;align-items:center;justify-content:space-between;margin:0 auto;padding:32px 0}header strong{font:bold italic 29px Arial;letter-spacing:-2px}strong span{color:#80e6ff}button,input{font:inherit;border:none;border-radius:14px;padding:15px 20px}button{cursor:pointer;background:#fff2;color:white}button:hover{filter:brightness(1.13);transform:translateY(-2px)}header button{padding:10px 16px;font-size:14px;border:1px solid #ffffff40}main{padding:45px 0}section{width:53%}small{color:#88e6ff;font-size:14px;letter-spacing:3px;text-transform:uppercase}h1{font:1000 italic clamp(68px,8.7vw,138px)/.93 Arial,sans-serif;letter-spacing:-.075em;margin:24px 0;text-shadow:0 6px #193776}em{color:#85ebff}p{line-height:1.45;color:#d9ecff;margin:20px 0 28px}form{background:white;border-radius:19px;display:flex;padding:6px;max-width:475px;box-shadow:0 10px 32px #02093344}input{min-width:0;flex:1;color:#122554;background:none;padding:12px}button.primary{background:#ff435d;box-shadow:inset 0 -4px #cb294b}#demo{font-size:14px;background:none;padding:17px 0;color:#c3eaff}footer{font-size:13px;color:#def5ff;text-shadow:0 1px 5px #092454}#story h1{font-size:clamp(42px,5.7vw,96px);overflow-wrap:anywhere;letter-spacing:-.05em}nav{display:flex;gap:8px;flex-wrap:wrap}#steps{display:flex;gap:5px;margin-bottom:32px}i{height:4px;flex:1;border-radius:4px;background:#fff3}i.on{background:#93efff}#chart{display:flex;height:110px;gap:5px;align-items:end;margin:0 0 30px}#chart:empty{display:none}b{flex:1;background:#83dcff;text-align:center;border-radius:4px;position:relative}b span{position:absolute;top:100%;left:0;right:0;font-size:12px}#brand{background:none;padding:0}output{display:block;color:#ffdfdb;max-width:470px}button:disabled{opacity:.6}
+@media(max-width:800px){article{min-height:max(840px,100svh)}header,footer{padding:20px 0}main{margin:0 auto;padding:22px 0 350px}section{width:100%}h1{font-size:clamp(62px,15vw,98px);margin:16px 0}body{font-size:16px}button{padding:14px}small{font-size:12px}footer{margin-top:auto}#steps{margin-bottom:20px}p{margin:16px 0}#story h1{font-size:43px}}
+</style>
+<article><canvas id="sky"></canvas>
+<header><button id="brand"><strong>Tee<span>Recap</span></strong></button><button id="lang"></button></header>
+<main><section id="home"><small>DDNet • 2026</small><h1 id="title"></h1><p id="intro"></p>
+<form><input required aria-label="DDNet nickname" maxlength="32" autocomplete="off" placeholder="Kakkek53"><button class="primary" id="go"></button></form>
+<button id="demo"></button><output role="status"></output></section>
+<section hidden id="story" aria-live="polite"><div id="steps"></div><small id="label"></small><h1 id="value"></h1><p id="desc"></p><div id="chart"></div><nav><button id="prev">←</button><button id="next" class="primary"></button><button id="share"></button></nav></section></main>
+<footer><span>by Kakkek53</span><span>DDNet × DDStats</span></footer></article>
+<script>
+const $=s=>document.querySelector(s),sky=$('canvas'),home=$('#home'),story=$('#story'),input=$('input')
+function art(c,w,h,t=0,poster=false){
+const a=c.getContext('2d'),mobile=w<=800||poster
+function fill(color){a.fillStyle=color;a.fill()}
+function oval(x,y,r,s,color,angle=0){a.beginPath();a.ellipse(x,y,r,s,angle,0,7);fill(color)}
+function poly(col,...p){a.beginPath();for(let i=0;i<p.length;i+=2)a.lineTo(p[i],p[i+1]);a.closePath();fill(col)}
+function grad(y,z,...colors){let g=a.createLinearGradient(0,y,0,z);colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g}
+a.fillStyle=grad(0,h,'#071334','#173782','#478dd4');a.fillRect(0,0,w,h)
+let x=w*(mobile?.51:.745),y=mobile?h-(poster?520:196):h*.53,S=mobile?(poster?2.04:Math.min(.83,w/510)):Math.min(w/1130,h/670)
+let glow=a.createRadialGradient(x,y,0,x,y,340*S);glow.addColorStop(0,'#83ecffab');glow.addColorStop(1,'#5897ff00');a.fillStyle=glow;a.fillRect(0,0,w,h)
+for(let i=1;i<99;i++){let X=w*(i*.618%1),Y=h*(i*i*.1397%1);oval(X,Y,i%3*.65+.5,i%3*.65+.5,'#c7efff85')}
+for(let j=0;j<2;j++)for(let i=-1;i<w/(240*S)+2;i++){
+let X=i*240*S+j*87*S,Y=h-(85+j*16+115*(.5+.5*Math.sin(i*53+j)))*S
+poly(j?'#22468b':'#426eb1',X-230*S,h,X,Y,X+260*S,h)
+poly(j?'#5288c4':'#80afe4',X,Y,X+260*S,h,X+76*S,h)}
+function pine(X,Y,r,col){for(let i=0;i<4;i++){let R=r*(.14+i*.046),B=Y-r*(.55-i*.19);poly(col,X-R,B,X,B-r*.45,X+R,B)}}
+for(let i=0;i<48;i++)pine(w*i/47,h, S*(65+75*(1+Math.sin(i*31.7))),'#112c65')
+if(!mobile){a.fillStyle=(()=>{let g=a.createLinearGradient(0,0,w*.7,0);g.addColorStop(0,'#071335eb');g.addColorStop(1,'#08194100');return g})();a.fillRect(0,0,w,h)}
+a.save();a.translate(x,y);a.scale(S,S)
+oval(100,315,375,208,'#285aa4');oval(100,300,375,195,grad(105,240,'#fff','#83cbff','#3465a8'))
+pine(209,112,227,'#102859');pine(278,140,302,'#102859')
+oval(3,141,166,19,'#387bc86b')
+a.translate(0,Math.sin(t)*4)
+const ink='#071634'
+a.lineWidth=10;a.strokeStyle=ink;a.lineJoin='round'
+function foot(X,Y,r){oval(X,Y,72,41,ink,r);oval(X,Y,62,31,'#70b3ed',r);oval(X,Y-7,57,23,'#edfaff',r)}
+foot(93,92,-.65)
+oval(0,0,143,143,ink);oval(0,0,133,133,grad(-100,135,'#e1fbff','#6edaff','#3287db'));oval(-29,-26,100,100,'#b3f4ff66')
+for(let [X,Y,R] of [[-90,-13,34],[-26,-5,40]]){oval(X,Y,R,48,ink);oval(X,Y,R-8,40,'white');oval(X-10,Y+6,15,24,ink);oval(X-14,Y-4,5,7,'white')}
+foot(-72,113,-.23)
+a.rotate(.22)
+a.beginPath();a.moveTo(-143,-92);a.quadraticCurveTo(-52,-303,147,-206);a.quadraticCurveTo(194,-176,192,-107);a.lineTo(115,-145);a.lineTo(136,-92);a.closePath();fill(grad(-238,-95,'#ff7781','#ff304b','#b81848'));a.stroke()
+oval(191,-105,42,42,ink);oval(191,-105,33,33,'#f1ffff')
+a.beginPath();a.moveTo(-150,-56);a.quadraticCurveTo(-183,-124,-92,-129);a.quadraticCurveTo(94,-146,145,-109);a.quadraticCurveTo(177,-81,143,-48);a.quadraticCurveTo(0,-82,-150,-56);fill(grad(-130,-47,'white','#e8faff','#96c8ef'));a.closePath();a.stroke()
+a.restore()}
+let still=matchMedia('(prefers-reduced-motion: reduce)').matches
+function paint(){let w=sky.clientWidth,h=sky.clientHeight,d=Math.min(devicePixelRatio,2);if(sky.width!==Math.floor(w*d)||sky.height!==Math.floor(h*d)){sky.width=w*d;sky.height=h*d;sky.getContext('2d').scale(d,d)};art(sky,w,h,performance.now()/560)}
+new ResizeObserver(paint).observe(sky);if(!still)setInterval(()=>{if(!document.hidden)paint()},65)
+let ru=(localStorage.lang||navigator.language).startsWith('ru'),D,P,name='',slides=[],pos=0,run=0
+const tr=(a,b)=>ru?a:b, put=(id,v)=>$('#'+id).textContent=v
+function language(){
+document.documentElement.lang=tr('ru','en')
+put('lang',tr('EN','RU'));$('#title').innerHTML=tr('Твой год<br>в <em>DDNet</em>','Your year<br>in <em>DDNet</em>')
+put('intro',tr('Введи ник и вспомни, каким был твой 2026-й.','Enter your nickname to relive 2026.'))
+put('go',tr('Поехали →','Let’s go →'));put('demo',tr('Посмотреть итоги Kakkek53 ↗','View Kakkek53’s recap ↗'))
+if(!story.hidden)build()}
+function build(){
+slides=[];let add=(...args)=>slides.push(args)
+let maps=[],counts={},months=Array(12).fill(0)
+for(let [mode,type] of Object.entries(D?.types||{}))for(let [map,v] of Object.entries(type.maps)){
+if(v.first_finish>=1767225600&&v.first_finish<1798761600){maps.push({map,mode,...v});counts[mode]=(counts[mode]||0)+1}}
+maps.sort((a,b)=>b.points-a.points)
+let pts=maps.reduce((s,v)=>s+v.points,0),top=maps[0],mode=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0]
+for(let m of P?.playtime_per_month||[])if(m.year_month.startsWith('2026-'))months[+m.year_month.slice(5)-1]+=m.seconds_played
+let hours=s=>Math.floor(s/3600)+tr(' ч ','h ')+Math.floor(s%3600/60)+tr(' мин','m'),time=hours(months.reduce((a,b)=>a+b)),peak=Math.max(...months)
+let summary=[P&&time,D&&tr('Новых карт — '+maps.length,'New maps — '+maps.length),D&&('+'+pts+tr(' очк.',' pts'))].filter(Boolean).join('  ·  ')
+add('TeeRecap • 2026',name,tr('Твой год в DDNet','Your year in DDNet')+(!P?' · DDStats offline':!D?' · DDNet offline':''))
+if(P)add('DDStats • 2026',time,tr('Столько времени ты провёл в игре на всех серверах.','Your playtime across all servers.'))
+if(D){
+add('DDNet • 2026',maps.length,tr('Столько карт ты впервые прошёл в этом году.','Maps you finished for the first time this year.'))
+add('DDNet • 2026','+'+pts,tr('Очки за новые карты по их текущей стоимости.','Points from new maps at their current values.'))
+if(top){
+add(tr('Любимый режим','Favourite mode'),mode,tr('Больше всего новых карт в этом режиме — ','Most new maps in this mode — ')+counts[mode])
+add(tr('Самая дорогая карта','Highest scoring map'),top.map,top.mode+' · '+top.points+tr(' очк. за первое прохождение',' pts for your first finish'))}}
+if(peak)add(tr('Пик активности','Peak activity'),new Date(2026,months.indexOf(peak),1).toLocaleString(tr('ru','en'),{month:'long'}),hours(peak)+' · 2026',months)
+let team=D?.favorite_partners||P?.favourite_teammates
+if(team?.length){add(tr('Напарник • за всё время','Teammate • all time'),team[0].name,tr('Совместных финишей — ','Shared finishes — ')+(team[0].finishes??team[0].ranks_together))
+if(team.length>1)add(tr('Твоя команда • за всё время','Your team • all time'),team.slice(0,3).map(v=>v.name).join(' / '),tr('Топ по совместным финишам','Most shared finishes'))}
+if(mode)add(tr('Твой стиль • 2026','Your style • 2026'),counts[mode]*2>maps.length?tr('Специалист • ','Specialist • ')+mode:tr('Исследователь','Explorer'),tr('Режимов с новыми картами — ','Modes with new maps — ')+Object.keys(counts).length)
+add('TeeRecap • 2026',name,summary)
+show()}
+function show(){
+let [label,value,desc,m]=slides[pos],last=pos===slides.length-1
+put('label',label);put('value',value);put('desc',desc)
+$('#steps').innerHTML=slides.map((_,i)=>i<=pos?'<i class="on"></i>':'<i></i>').join('')
+$('#chart').innerHTML=m?m.map((v,i)=>'<b style="height:'+Math.max(1,v/Math.max(...m)*100)+'%" title="'+Math.round(v/60)+' min"><span>'+(i+1)+'</span></b>').join(''):''
+put('next',last?tr('Сохранить PNG','Save PNG'):tr('Далее →','Next →'));put('share',tr('Ссылка','Copy link'))
+if(!still)story.animate([{opacity:.25,transform:'translateY(12px)'},{opacity:1,transform:'none'}],240)}
+function reset(){run++;history.replaceState(null,'',location.pathname);story.hidden=true;home.hidden=false;$('#go').disabled=false;$('output').textContent='';input.focus()}
+async function start(n){
+if(!n.trim())return input.focus()
+let id=++run;$('#go').disabled=true;$('output').textContent=tr('Собираем итоги…','Loading your recap…')
+let key=encodeURIComponent(n)
+async function get(url){try{let r=await fetch(url+key,{signal:AbortSignal.timeout(25000)});if(r.ok)return await r.json()}catch{}}
+let [d,p]=await Promise.all([get('https://ddnet.org/players/?json2='),get('https://ddstats.tw/player/json?player=')])
+if(id!==run)return
+$('#go').disabled=false
+D=d?.player===n&&d.types?d:null;P=p?.profile?.name===n&&Array.isArray(p.playtime_per_month)?p:null
+if(!D&&!P){$('output').textContent=tr('Не удалось получить профиль. Проверь ник и регистр букв или попробуй позже.','Could not load profile. Check spelling and case or retry later.');return}
+name=n;pos=0;home.hidden=true;story.hidden=false;history.replaceState(null,'','#/2026/'+key);build()}
+function save(){
+let c=document.createElement('canvas');c.width=1080;c.height=1920;art(c,1080,1920,0,true)
+let a=c.getContext('2d');a.textAlign='center'
+function line(v,y,size,col='white'){a.fillStyle=col;a.font='italic 900 '+size+'px Arial';a.fillText(v,540,y,960)}
+line('TeeRecap  /  2026',155,64,'#94ecff');line(name,365,136)
+slides.at(-1)[2].split('  ·  ').forEach((v,i)=>line(v,575+i*151,102))
+line('DDNet   ×   DDStats     •     by Kakkek53',1810,36)
+let link=document.createElement('a');link.download='TeeRecap-2026.png';link.href=c.toDataURL();link.click()}
+$('#brand').onclick=reset;$('#lang').onclick=()=>{ru=!ru;localStorage.lang=tr('ru','en');language()}
+$('form').onsubmit=e=>{e.preventDefault();start(input.value)}
+$('#demo').onclick=()=>start('Kakkek53')
+$('#prev').onclick=()=>{if(pos){pos--;show()}else reset()}
+$('#next').onclick=()=>{if(pos===slides.length-1)save();else{pos++;show()}}
+$('#share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);put('share','✓')}catch{prompt('URL',location.href)}}
+onkeydown=e=>{if(story.hidden)return;if(e.key==='ArrowRight'&&pos<slides.length-1)$('#next').click();if(e.key==='ArrowLeft')$('#prev').click();if(e.key==='Escape')reset()}
+let touch;ontouchstart=e=>touch=e.touches[0].clientX;ontouchend=e=>{let dx=e.changedTouches[0].clientX-touch;if(story.hidden)return;if(dx>65)$('#prev').click();if(dx< -65&&pos<slides.length-1)$('#next').click()}
+language();if(location.hash.startsWith('#/2026/'))try{start(decodeURIComponent(location.hash.slice(7)))}catch{}
+</script></html>
