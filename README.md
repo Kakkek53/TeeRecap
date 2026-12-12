@@ -1,9 +1,38 @@
-# TeeRecap
+<p align="center">
+  <a href="https://kakkek53.github.io/TeeRecap/"><img src="./logo-wide.png" width="600" alt="TeeRecap"></a>
+</p>
 
-By Kakkek53.
+<p align="center">
+<strong>English</strong> &nbsp; <a href="./README.ru.md">Русский</a> &nbsp; <a href="./README.de.md">Deutsch</a> &nbsp; <a href="./README.es.md">Español</a> &nbsp; <a href="./README.pt.md">Português (Brasil)</a> &nbsp; <a href="./README.zh.md">简体中文</a> &nbsp; <a href="./README.fr.md">Français</a> &nbsp; <a href="./README.pl.md">Polski</a> &nbsp; <a href="./README.tr.md">Türkçe</a>
+</p>
 
-A winter-themed DDNet year in review, starting with the 2026 edition.
+## [Open TeeRecap ↗](https://kakkek53.github.io/TeeRecap/)
 
-Planned: GitHub Pages, browser-side DDNet and DDStats API requests, animated yearly statistics, and shareable recap cards.
+Which map kept you coming back? Who crossed the finish line with you most often? Enter your exact DDNet nickname, including capital letters, to find out.
 
-Status: early development. API coverage and CORS are not yet verified.
+### Your 2026
+
+Explore your playtime by month, new maps and points earned.
+
+### All time
+
+Revisit your first finish, favourite map, teammates and previous skins.
+
+---
+
+Swipe left or right, drag with the mouse or use the arrow keys. On the final screen, save a PNG or share your recap by link or QR code.
+
+> The browser requests public data from [DDNet](https://ddnet.org/) and [DDStats](https://ddstats.tw/). If a source is unavailable, some slides may be missing.
+
+<details>
+<summary>Run locally</summary>
+
+```sh
+git clone https://github.com/Kakkek53/TeeRecap.git
+cd TeeRecap
+python -m http.server 8000
+```
+
+[http://localhost:8000](http://localhost:8000)
+
+</details>
