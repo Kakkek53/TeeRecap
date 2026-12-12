@@ -351,39 +351,52 @@ unlock=performance.now()+600;move(Math.sign(delta))
 const sound=$('#sound')
 let muted=false,ctx,gain,source,loadingMusic=false
 try{muted=localStorage.getItem('teeMuted')==='1'}catch{}
+function playing(){return !muted && ctx?.state==='running' && !!source}
 function soundState(){
-sound.setAttribute('aria-pressed',String(!muted))
-sound.title=muted?tr('Включить музыку','Play music'):tr('Выключить музыку','Mute music')
+const on=!!playing()
+sound.setAttribute('aria-pressed',String(on))
+sound.title=on?tr('Выключить музыку','Mute music'):tr('Включить музыку','Play music')
 sound.setAttribute('aria-label',sound.title)
 if(gain)gain.gain.setTargetAtTime(muted?0:.24,ctx.currentTime,muted?.012:.2)
 }
 async function music(){
-if(muted)return
+if(muted||playing())return
 try{
-if(!ctx){
+if(!ctx||ctx.state==='closed'){
 ctx=new (window.AudioContext||window.webkitAudioContext)()
+source=null
 gain=ctx.createGain();gain.gain.value=0;gain.connect(ctx.destination)
+ctx.onstatechange=soundState
 }
-if(ctx.state!=='running')await ctx.resume()
-if(source||loadingMusic||muted)return
+// Resume inside each user gesture, even if an earlier autoplay request is pending.
+if(ctx.state!=='running')ctx.resume().then(soundState,soundState)
+if(source||loadingMusic)return
 loadingMusic=true
+try{
 const response=await fetch('snow.mp3')
 if(!response.ok)throw Error('audio')
 const buffer=await ctx.decodeAudioData(await response.arrayBuffer())
-source=ctx.createBufferSource();source.buffer=buffer;source.loop=true
-source.connect(gain);source.start();soundState()
-}catch{loadingMusic=false;muted=true;source=null;soundState()}
-finally{if(!source&&ctx?.state==='closed')ctx=null}
+const loop=ctx.createBufferSource();loop.buffer=buffer;loop.loop=true
+loop.connect(gain);loop.start();source=loop
+}finally{loadingMusic=false}
+}catch(error){console.warn('Music unavailable',error)}
+soundState()
 }
 sound.onclick=()=>{
-muted=!muted
+muted=!!playing()
 try{localStorage.setItem('teeMuted',muted?'1':'0')}catch{}
 soundState()
 if(!muted)music()
 }
+function tryMusic(e){
+if(!sound.contains(e.target)&&!e.repeat)music()
+}
+for(const type of ['pointerdown','pointerup','touchend','click','keydown']){
+document.addEventListener(type,tryMusic,{capture:true,passive:true})
+}
+window.addEventListener('pageshow',()=>music())
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)music()})
 soundState()
-document.addEventListener('click',e=>{if(!story.hidden&&!e.target.closest('button'))music()})
-document.addEventListener('touchend',e=>{if(!story.hidden&&!e.target.closest('button'))music()},{passive:true})
-document.addEventListener('keydown',e=>{if(!story.hidden&&['ArrowLeft','ArrowRight'].includes(e.key))music()})
+music()
 language();if(location.hash.startsWith('#/2026/'))try{start(decodeURIComponent(location.hash.slice(7)))}catch{}
 </script></html>
