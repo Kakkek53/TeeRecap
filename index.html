@@ -160,6 +160,10 @@ $('#title').innerHTML=tr('Твой год<br>в <em>DDNet</em>','Your year<br>in
 put('go',tr('Поехали','Let’s go'))
 if(!story.hidden)build()}
 let split=0
+function pointsText(n){
+const forms={one:'поинт',few:'поинта',many:'поинтов',other:'поинта'}
+return n+' '+tr(forms[new Intl.PluralRules('ru').select(n)],n===1?'point':'points')
+}
 function build(){
 slides=[];let add=(...args)=>slides.push(args)
 let maps=[],counts={},months=Array(12).fill(0)
@@ -169,15 +173,15 @@ maps.sort((a,b)=>b.points-a.points)
 let pts=maps.reduce((s,v)=>s+v.points,0),top=maps[0],mode=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0]
 for(let m of P?.playtime_per_month||[])if(m.year_month.startsWith('2026-'))months[+m.year_month.slice(5)-1]+=m.seconds_played
 let hours=s=>Math.floor(s/3600)+tr(' ч ','h ')+Math.floor(s%3600/60)+tr(' мин','m'),time=hours(months.reduce((a,b)=>a+b)),peak=Math.max(...months)
-let summary=[P&&time,D&&tr('Новых карт: '+maps.length,'New maps: '+maps.length),D&&('+'+pts+tr(' очк.',' pts'))].filter(Boolean).join('\n')
+let summary=[P&&time,D&&tr('Новых карт: '+maps.length,'New maps: '+maps.length),D&&('+'+pointsText(pts))].filter(Boolean).join('\n')
 add('',name,tr('Твой год в DDNet','Your year in DDNet')+(!P||!D?tr('\nЧасть данных недоступна','\nPartial results'):''))
 if(P)add(tr('Время в игре','Playtime'),time,tr('Столько времени ты провёл в игре на всех серверах.','Your playtime across all servers.'))
 if(D){
 add(tr('Новые карты','New maps'),maps.length,tr('Столько карт ты впервые прошёл в этом году.','Maps you finished for the first time this year.'))
-add(tr('Очки за год','Points this year'),'+'+pts,tr('Очки за новые карты по их текущей стоимости.','Points from new maps at their current values.'))
+add(tr('Поинты за год','Points this year'),'+'+pts,tr('Поинты за новые карты по их текущей стоимости.','Points from new maps at their current values.'))
 if(top){
 add(tr('Любимый режим','Favourite mode'),mode,tr('Больше всего новых карт в этом режиме: ','Most new maps in this mode: ')+counts[mode])
-add(tr('Самая дорогая карта','Highest scoring map'),top.map,top.mode+', '+top.points+tr(' очк. за первое прохождение',' pts for your first finish'),null,{map:top.map})}}
+add(tr('Самая дорогая карта','Highest scoring map'),top.map,top.mode+', '+pointsText(top.points)+tr(' за первое прохождение',' for your first finish'),null,{map:top.map})}}
 if(peak)add(tr('Пик активности','Peak activity'),new Date(2026,months.indexOf(peak),1).toLocaleString(tr('ru','en'),{month:'long'}),hours(peak),months)
 if(mode)add(tr('Твой стиль 2026','Your style 2026'),counts[mode]*2>maps.length?tr('Специалист ','Specialist ')+mode:tr('Исследователь','Explorer'),tr('Режимов с новыми картами: ','Modes with new maps: ')+Object.keys(counts).length)
 
@@ -201,7 +205,7 @@ if(D?.types){
 const all=Object.values(D.types).flatMap(t=>Object.entries(t.maps)).filter(([,v])=>v.finishes>0)
 const favorite=all.sort((a,b)=>b[1].finishes-a[1].finishes)[0]
 if(favorite)add(tr('Сюда ты возвращался чаще всего','Your most replayed map'),favorite[0],tr('Финишей: ','Finishes: ')+favorite[1].finishes,null,{map:favorite[0]})
-add(tr('За всё время','All time'),all.length,tr('Пройдено разных карт','Distinct maps finished')+'\n'+(D.points?.points||0)+tr(' очк.',' pts'))}
+add(tr('За всё время','All time'),all.length,tr('Пройдено разных карт','Distinct maps finished')+'\n'+pointsText(D.points?.points||0))}
 let team=D?.favorite_partners||P?.favourite_teammates
 if(team?.length){add(tr('Напарник за всё время','Teammate all time'),team[0].name,tr('Совместных финишей: ','Shared finishes: ')+(team[0].finishes??team[0].ranks_together))
 if(team.length>1)add(tr('Твоя команда за всё время','Your team all time'),team.slice(0,3).map(v=>v.name).join(', '),tr('Топ по совместным финишам','Most shared finishes'))}
