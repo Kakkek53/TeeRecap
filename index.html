@@ -28,17 +28,16 @@ body.play article{background:radial-gradient(ellipse at 50% 70%,var(--tone),tran
 body.archive #story small{color:#ffdc91}
 #chart{width:min(480px,94%);margin-top:20px}
 nav{justify-content:center;margin:20px auto 0}
-#hint{margin-top:18px;font-size:13px;color:#bfdbff}
 #gift{width:min(23vh,210px);pointer-events:none}
 @media(max-width:800px){body.play header{width:94%;gap:9px}body.play #brand img{width:40px}#counter{font-size:12px}#steps{gap:2px}#story h1{font-size:clamp(42px,12vw,80px)}body.play footer{padding:10px 0}#chart{height:76px}#lang{padding:9px}nav button{padding:12px}}
-</style>
+nav[hidden],#desc:empty{display:none}</style>
 <article><canvas id="sky"></canvas>
 <header><button id="brand"><img src="logo.webp" alt="TeeRecap" draggable="false"></button><div hidden id="meter"><div id="counter"><span id="part"></span><span id="count"></span></div><div id="steps"></div></div><button id="lang"></button></header>
 <main><section id="home"><small>DDNet • 2026</small><h1 id="title"></h1><p id="intro"></p>
 <form><input required aria-label="DDNet nickname" maxlength="32" autocomplete="off" placeholder="Kakkek53"><button class="primary" id="go"></button></form>
 <button id="demo"></button><output role="status"></output></section>
-<section hidden id="story" aria-live="polite"><div id="page"><img id="gift" src="logo.webp" alt="" hidden><small id="label"></small><h1 id="value"></h1><p id="desc"></p><div id="chart"></div></div><nav><button id="prev">←</button><button id="next" class="primary"></button><button id="share"></button></nav><div id="hint"></div></section></main>
-<footer><span>by Kakkek53</span><span>DDNet × DDStats</span></footer></article>
+<section hidden id="story" aria-live="polite"><div id="page"><img id="gift" src="logo.webp" alt="" hidden><small id="label"></small><h1 id="value"></h1><p id="desc"></p><div id="chart"></div></div><nav hidden><button id="prev">←</button><button id="next" class="primary"></button><button id="share"></button></nav></section></main>
+</article>
 <script>
 const $=s=>document.querySelector(s),sky=$('canvas'),home=$('#home'),story=$('#story'),input=$('input')
 function art(c,w,h,t=0,poster=false){
@@ -97,11 +96,11 @@ let pts=maps.reduce((s,v)=>s+v.points,0),top=maps[0],mode=Object.keys(counts).so
 for(let m of P?.playtime_per_month||[])if(m.year_month.startsWith('2026-'))months[+m.year_month.slice(5)-1]+=m.seconds_played
 let hours=s=>Math.floor(s/3600)+tr(' ч ','h ')+Math.floor(s%3600/60)+tr(' мин','m'),time=hours(months.reduce((a,b)=>a+b)),peak=Math.max(...months)
 let summary=[P&&time,D&&tr('Новых карт — '+maps.length,'New maps — '+maps.length),D&&('+'+pts+tr(' очк.',' pts'))].filter(Boolean).join('  ·  ')
-add('TeeRecap • 2026',name,tr('Твой год в DDNet','Your year in DDNet')+(!P?' · DDStats offline':!D?' · DDNet offline':''))
-if(P)add('DDStats • 2026',time,tr('Столько времени ты провёл в игре на всех серверах.','Your playtime across all servers.'))
+add('TeeRecap • 2026',name,tr('Твой год в DDNet','Your year in DDNet')+(!P||!D?tr(' · Часть данных недоступна',' · Partial results'):''))
+if(P)add(tr('Время в игре','Playtime'),time,tr('Столько времени ты провёл в игре на всех серверах.','Your playtime across all servers.'))
 if(D){
-add('DDNet • 2026',maps.length,tr('Столько карт ты впервые прошёл в этом году.','Maps you finished for the first time this year.'))
-add('DDNet • 2026','+'+pts,tr('Очки за новые карты по их текущей стоимости.','Points from new maps at their current values.'))
+add(tr('Новые карты','New maps'),maps.length,tr('Столько карт ты впервые прошёл в этом году.','Maps you finished for the first time this year.'))
+add(tr('Очки за год','Points this year'),'+'+pts,tr('Очки за новые карты по их текущей стоимости.','Points from new maps at their current values.'))
 if(top){
 add(tr('Любимый режим','Favourite mode'),mode,tr('Больше всего новых карт в этом режиме — ','Most new maps in this mode — ')+counts[mode])
 add(tr('Самая дорогая карта','Highest scoring map'),top.map,top.mode+' · '+top.points+tr(' очк. за первое прохождение',' pts for your first finish'))}}
@@ -118,14 +117,14 @@ for(const key of ['clan','skin_name']){
 const rows=records.filter(r=>r[key]?.trim())
 if(!rows.length)continue
 let firstRow=rows[0],latest=rows.at(-1)
-add(key==='clan'?tr('Клан • недавние записи','Clan • recent records'):tr('Скин • недавние записи','Skin • recent records'),firstRow[key],date(firstRow.last_seen)+(latest[key]!==firstRow[key]?' → '+latest[key]+' · '+date(latest.last_seen):'')+tr(' · Даты последнего появления в DDStats',' · Last seen dates from DDStats'))
+add(key==='clan'?tr('Клан • недавние записи','Clan • recent records'):tr('Скин • недавние записи','Skin • recent records'),firstRow[key],date(firstRow.last_seen)+(latest[key]!==firstRow[key]?' → '+latest[key]+' · '+date(latest.last_seen):''))
 }
-if(P?.general_activity?.total_seconds_played)add(tr('Всё время в игре','Total playtime'),hours(P.general_activity.total_seconds_played),tr('DDStats ведёт отсчёт с ','Tracked by DDStats since ')+date(P.general_activity.start_of_playtime))
+if(P?.general_activity?.total_seconds_played)add(tr('Всё время в игре','Total playtime'),hours(P.general_activity.total_seconds_played),'')
 if(D?.types){
 const all=Object.values(D.types).flatMap(t=>Object.entries(t.maps)).filter(([,v])=>v.finishes>0)
 const favorite=all.sort((a,b)=>b[1].finishes-a[1].finishes)[0]
 if(favorite)add(tr('Сюда ты возвращался чаще всего','Your most replayed map'),favorite[0],tr('Финишей — ','Finishes — ')+favorite[1].finishes)
-add(tr('За всё время • DDNet','All time • DDNet'),all.length,tr('Пройдено разных карт','Distinct maps finished')+' · '+(D.points?.points||0)+tr(' очк.',' pts'))}
+add(tr('За всё время','All time'),all.length,tr('Пройдено разных карт','Distinct maps finished')+' · '+(D.points?.points||0)+tr(' очк.',' pts'))}
 let team=D?.favorite_partners||P?.favourite_teammates
 if(team?.length){add(tr('Напарник • за всё время','Teammate • all time'),team[0].name,tr('Совместных финишей — ','Shared finishes — ')+(team[0].finishes??team[0].ranks_together))
 if(team.length>1)add(tr('Твоя команда • за всё время','Your team • all time'),team.slice(0,3).map(v=>v.name).join(' / '),tr('Топ по совместным финишам','Most shared finishes'))}
@@ -138,8 +137,6 @@ document.body.classList.toggle('archive',old)
 $('#meter').hidden=false
 put('part',old?tr('02 / Вся история','02 / All time'):tr('01 / Твой 2026','01 / Your 2026'))
 put('count',(pos+1)+' / '+slides.length+' · '+Math.round(100*(pos+1)/slides.length)+'%')
-put('hint',tr('Листай влево или вправо','Swipe left or right'))
-if(matchMedia('(pointer:fine)').matches)put('hint',tr('Тяни мышью, крути колесо или нажимай ← →','Drag, scroll or press ← →'))
 $('#gift').hidden=pos!==0&&pos!==split&&pos!==slides.length-1
 document.body.style.setProperty('--tone',old?['#853e57','#683e91','#8c492b'][pos%3]:['#164e97','#463399','#006480'][pos%3])
 
@@ -147,7 +144,7 @@ let [label,value,desc,m]=slides[pos],last=pos===slides.length-1
 put('label',label);put('value',value);put('desc',desc)
 $('#steps').innerHTML=slides.map((_,i)=>'<i class="'+(i===split?'past ':'')+(i<=pos?'on':'')+'"></i>').join('')
 $('#chart').innerHTML=m?m.map((v,i)=>'<b style="height:'+Math.max(1,v/Math.max(...m)*100)+'%" title="'+Math.round(v/60)+' min"><span>'+(i+1)+'</span></b>').join(''):''
-put('next',last?tr('Сохранить PNG','Save PNG'):tr('Далее →','Next →'));put('share',tr('Ссылка','Copy link'))
+$('nav').hidden=!last;put('next',tr('Сохранить PNG','Save PNG'));put('share',tr('Ссылка','Copy link'))
 
 const page=$('#page'),v=$('#value')
 v.classList.toggle('long',String(value).length>18)
@@ -190,7 +187,6 @@ let a=c.getContext('2d');a.textAlign='center'
 function line(v,y,size,col='white'){a.fillStyle=col;a.font='italic 900 '+size+'px Arial';a.fillText(v,540,y,960)}
 line('TeeRecap  /  2026',155,64,'#94ecff');line(name,365,136)
 slides.at(-1)[2].split('  ·  ').forEach((v,i)=>line(v,575+i*151,102))
-line('DDNet   ×   DDStats     •     by Kakkek53',1810,36)
 let link=document.createElement('a');link.download='TeeRecap-2026.png';link.href=c.toDataURL();link.click()}
 $('#brand').onclick=reset;$('#lang').onclick=()=>{ru=!ru;localStorage.lang=tr('ru','en');language()}
 $('form').onsubmit=e=>{e.preventDefault();start(input.value)}
@@ -198,7 +194,7 @@ $('#demo').onclick=()=>start('Kakkek53')
 $('#prev').onclick=()=>{if(pos)move(-1);else reset()}
 $('#next').onclick=()=>{if(pos===slides.length-1)save();else move(1)}
 $('#share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);put('share','✓')}catch{prompt('URL',location.href)}}
-onkeydown=e=>{if(story.hidden)return;if(e.key==='ArrowRight'&&pos<slides.length-1)$('#next').click();if(e.key==='ArrowLeft')$('#prev').click();if(e.key==='Escape')reset()}
+onkeydown=e=>{if(story.hidden)return;if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);if(e.key==='Escape')reset()}
 
 let drag,unlock=0
 const surface=$('article')
