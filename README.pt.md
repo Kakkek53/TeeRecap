@@ -12,7 +12,7 @@ Qual mapa você mais repetiu? Com quem mais cruzou a linha de chegada? Digite se
 
 ### Seu ano
 
-O ano atual vem selecionado. A partir de 2027, você poderá escolher qualquer ano desde 2026.
+Você começa pelo ano atual. Abaixo dos botões de compartilhamento, escolha um ano anterior com tempo de jogo ou mapas concluídos pela primeira vez.
 
 Veja o tempo de jogo por mês, os novos mapas concluídos e os pontos que ganhou.
 

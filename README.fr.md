@@ -12,7 +12,7 @@ Sur quelle carte es-tu revenu le plus souvent ? Avec qui as-tu franchi le plus d
 
 ### Ton année
 
-L’année en cours est sélectionnée par défaut. Dès 2027, tu pourras choisir une année à partir de 2026.
+Le bilan commence par l’année en cours. Sous les boutons de partage, choisis une année passée avec du temps de jeu ou des cartes terminées pour la première fois.
 
 Découvre ton temps de jeu par mois, les nouvelles cartes terminées et les points gagnés.
 

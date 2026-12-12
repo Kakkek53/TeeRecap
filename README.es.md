@@ -12,7 +12,7 @@
 
 ### Tu año
 
-Se selecciona el año actual por defecto. A partir de 2027 podrás elegir cualquier año desde 2026.
+Empiezas con el año actual. Debajo de los botones para compartir puedes elegir un año anterior con tiempo de juego o mapas completados por primera vez.
 
 Consulta las horas de juego por mes, los mapas nuevos que completaste y los puntos que ganaste.
 

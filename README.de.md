@@ -12,7 +12,7 @@ Auf welche Map bist du immer wieder zurückgekehrt? Mit wem warst du am häufigs
 
 ### Dein Jahr
 
-Das aktuelle Jahr ist vorausgewählt. Ab 2027 kannst du jedes Jahr ab 2026 auswählen.
+Du startest im aktuellen Jahr. Unter den Teilen-Buttons kannst du ein früheres Jahr mit Spielzeit oder ersten Abschlüssen auswählen.
 
 Entdecke deine monatliche Spielzeit, neu geschaffte Maps und gesammelte Punkte.
 

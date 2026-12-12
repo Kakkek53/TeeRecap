@@ -12,7 +12,7 @@ Which map kept you coming back? Who crossed the finish line with you most often?
 
 ### Your year
 
-The current year is selected by default. From 2027, you can choose any year since 2026.
+Start with the current year. Below the sharing buttons, choose a previous year with recorded playtime or first finishes.
 
 Explore your playtime by month, new maps and points earned.
 

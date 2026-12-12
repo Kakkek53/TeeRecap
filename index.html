@@ -184,16 +184,16 @@ body.play #steps{gap:6px}
 body.play .track{height:9px}
 #home h1{font-size:clamp(36px,13vw,96px)}}
 @media(max-width:480px){nav button#share{min-width:0}#next,#share{padding:0 10px;font-size:14px}#home input{font-size:16px}}
-#season{margin:0 auto 16px;padding:8px 14px;border:1px solid #426589;border-radius:20px;background:#173357;color:#abedff;color-scheme:dark;font:800 17px Nunito,Arial,sans-serif;cursor:pointer}
+#archive:not([hidden]){display:flex;align-items:center;justify-content:center;gap:12px;color:#a9dbff;margin:18px auto 24px}
+#season{padding:8px 14px;border:1px solid #426589;border-radius:20px;background:#173357;color:#abedff;color-scheme:dark;font:800 17px Nunito,Arial,sans-serif;cursor:pointer}
 </style>
 <article><img id="backdrop" alt="" draggable="false"><canvas id="sky"></canvas>
 <header><button id="brand"><img src="logo.webp" alt="TeeRecap" draggable="false"></button><div hidden id="meter"><div id="steps"></div></div><button id="sound" hidden type="button" aria-label="Звук"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button><div class="locale"><button id="lang" aria-expanded="false" aria-controls="languages"><span id="code"></span></button><div id="languages" inert></div></div></header>
 <main><section id="home"><h1 id="title"></h1>
-<select id="season" hidden></select>
 <form novalidate><input required aria-describedby="nickError" aria-label="DDNet nickname" maxlength="32" autocomplete="off" placeholder="Ник в DDNet"><button class="primary" id="go"></button></form>
 <output id="nickError" role="status"></output></section>
 <section id="loading" hidden role="status"><svg viewBox="-50 -50 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path transform="rotate(0)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(60)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(120)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(180)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(240)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(300)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/></svg><span id="loadingText"></span></section>
-<section hidden id="story" aria-live="polite"><div id="page"><img id="gift" src="logo.webp" alt="" hidden><small id="label"></small><h1 id="value"></h1><p id="desc"></p><div id="media"></div><div id="chart"></div><div id="results" hidden></div></div><nav hidden><button id="next" class="primary"></button><button id="share"></button></nav></section></main>
+<section hidden id="story" aria-live="polite"><div id="page"><img id="gift" src="logo.webp" alt="" hidden><small id="label"></small><h1 id="value"></h1><p id="desc"></p><div id="media"></div><div id="chart"></div><div id="results" hidden></div></div><nav hidden><button id="next" class="primary"></button><button id="share"></button></nav><label id="archive" hidden><span id="yearLabel"></span> <select id="season"></select></label></section></main>
 </article>
 <script src="qrcode.js"></script>
 <script>
@@ -371,26 +371,29 @@ opts[e.key==='Home'?0:e.key==='End'?opts.length-1:(i+(e.key==='ArrowDown'?1:-1)+
 }
 let lang,D,P,name='',slides=[],pos=0,run=0
 const tr=(a,b)=>lang==='ru'?a:translations[b]?.[codes.indexOf(lang)]??b, put=(id,v)=>$('#'+id).textContent=v
-const firstYear=2026,season=$('#season')
-let year,latestYear
+const firstYear=2013,season=$('#season')
+const currentYear=()=>new Date().getFullYear()
+let year=currentYear()
 function refreshYears(){
-const current=Math.max(firstYear,new Date().getFullYear())
-if(latestYear===current)return
-const selected=season.value
+const current=currentYear(),years=new Set([year,current])
+for(const type of Object.values(D?.types||{}))for(const m of Object.values(type.maps)){
+if(m.first_finish)years.add(new Date(m.first_finish*1000).getUTCFullYear())
+}
+for(const m of P?.playtime_per_month||[])if(m.seconds_played>0)years.add(Number(m.year_month.slice(0,4)))
 season.replaceChildren()
-for(let y=current;y>=firstYear;y--)season.add(new Option(String(y),String(y)))
-if(selected && +selected!==latestYear && +selected<=current)season.value=selected
-latestYear=current
-season.hidden=current===firstYear
-if(home.hidden===false)chooseYear()
+for(const y of [...years].sort((a,b)=>b-a))if(y>=firstYear&&y<=current)season.add(new Option(String(y),String(y)))
+season.value=String(year)
 }
-function chooseYear(){
-year=Number(season.value)
+function openYear(y){
+year=y
 document.title='TeeRecap DDNet '+year
-}
-season.onchange=chooseYear
 refreshYears()
-window.addEventListener('focus',refreshYears)
+pos=0
+history.replaceState(null,'',recapURL())
+build()
+surface.scrollTop=0
+}
+season.onchange=()=>{season.blur();openYear(Number(season.value))}
 const yearly=(ru,en)=>tr(ru,en).replace('{year}',year)
 function emptyNick(){
 return {ru:'Введи свой ник в DDNet',en:'Enter your DDNet nickname',de:'Gib deinen DDNet-Namen ein',es:'Escribe tu nick de DDNet',pt:'Digite seu nick do DDNet',zh:'请输入你的 DDNet 昵称',fr:'Saisis ton pseudo DDNet',pl:'Wpisz swój nick w DDNet',tr:'DDNet takma adını gir'}[lang]
@@ -399,7 +402,7 @@ function clearError(){input.removeAttribute('aria-invalid');put('nickError','')}
 input.addEventListener('input',clearError)
 function language(){
 lang=picker.value
-season.setAttribute('aria-label',({ru:'Год',en:'Year',de:'Jahr',es:'Año',pt:'Ano',zh:'年份',fr:'Année',pl:'Rok',tr:'Yıl'})[lang])
+put('yearLabel',({ru:'Год',en:'Year',de:'Jahr',es:'Año',pt:'Ano',zh:'年份',fr:'Année',pl:'Rok',tr:'Yıl'})[lang])
 put('code',lang.toUpperCase())
 picker.querySelector('svg')?.remove();picker.prepend(flag(lang))
 for(const el of menu.children)el.setAttribute('aria-pressed',String(el.value===lang))
@@ -429,11 +432,13 @@ for(let [mode,type] of Object.entries(D?.types||{}))for(let [map,v] of Object.en
 if(v.first_finish>=from&&v.first_finish<until){maps.push({map,mode,...v});counts[mode]=(counts[mode]||0)+1}}
 maps.sort((a,b)=>b.points-a.points)
 let pts=maps.reduce((s,v)=>s+v.points,0),top=maps[0],mode=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0]
-for(let m of P?.playtime_per_month||[])if(m.year_month.startsWith(year+'-'))months[+m.year_month.slice(5)-1]+=m.seconds_played
+const recordsByMonth=(P?.playtime_per_month||[]).filter(m=>m.year_month.startsWith(year+'-'))
+const partial=recordsByMonth.length<(year===currentYear()?new Date().getMonth()+1:12)
+for(let m of recordsByMonth)months[+m.year_month.slice(5)-1]+=m.seconds_played
 let hours=s=>Math.floor(s/3600)+tr(' ч ','h ')+Math.floor(s%3600/60)+tr(' мин','m'),time=hours(months.reduce((a,b)=>a+b)),peak=Math.max(...months)
 
-add('',name,tr('Твой год в DDNet','Your year in DDNet')+' '+year+(!P||!D?tr('\nЧасть данных недоступна','\nPartial results'):''))
-if(P)add(tr('Время в игре','Playtime'),time,tr('Столько времени ты провёл в игре на всех серверах.','Your playtime across all servers.'))
+add('',name,tr('Твой год в DDNet','Your year in DDNet')+' '+year+(partial||!D?tr('\nЧасть данных недоступна','\nPartial results'):''))
+if(recordsByMonth.length)add(tr('Время в игре','Playtime'),time,tr('Столько времени ты провёл в игре на всех серверах.','Your playtime across all servers.'))
 if(D){
 add(tr('Новые карты','New maps'),maps.length,tr('Столько карт ты впервые прошёл в этом году.','Maps you finished for the first time this year.'))
 add(tr('Поинты за год','Points this year'),'+'+pts,tr('Поинты за новые карты по их текущей стоимости.','Points from new maps at their current values.'))
@@ -470,7 +475,7 @@ let team=D?.favorite_partners||P?.favourite_teammates
 if(team?.length){add(tr('Напарник за всё время','Teammate all time'),team[0].name,tr('Совместных финишей: ','Shared finishes: ')+(team[0].finishes??team[0].ranks_together))
 if(team.length>1)add(tr('Твоя команда за всё время','Your team all time'),team.slice(0,3).map(v=>v.name).join(', '),tr('Топ по совместным финишам','Most shared finishes'))}
 groups=[
-[P&&[tr('Время в игре','Playtime'),time],
+[recordsByMonth.length&&[tr('Время в игре','Playtime'),time],
 D&&[tr('Новые карты','New maps'),maps.length],
 D&&[tr('Поинты','Points'),'+'+pts],
 mode&&[tr('Любимый режим','Favourite mode'),mode],
@@ -509,7 +514,7 @@ el.setAttribute('aria-label',i<pos?(i+1)+' '+slides[i][0]:String(i+1))
 meter.children[0].style.setProperty('--fill',Math.min(1,(pos+1)/split))
 meter.children[1].style.setProperty('--fill',Math.max(0,(pos+1-split)/(slides.length-split)))
 $('#chart').innerHTML=m?m.map((v,i)=>'<b style="height:'+Math.max(1,v/Math.max(...m)*100)+'%" title="'+Math.round(v/60)+' '+tr('мин','m').trim()+'" ><span>'+(i+1)+'</span></b>').join(''):''
-$('nav').hidden=!last;put('next',tr('Скачать PNG','Save PNG'));resetCopy()
+$('#archive').hidden=!last||season.options.length<2;$('nav').hidden=!last;put('next',tr('Скачать PNG','Save PNG'));resetCopy()
 $('#page').classList.toggle('final',last)
 $('#results').hidden=!last
 if(last)renderResults()
@@ -545,9 +550,8 @@ layer.firstChild.style.transform=''
 layer.animate([{transform:'translateX('+offset+'px)'},{transform:'translateX('+(-dir*innerWidth)+'px)'}],{duration:420,easing:'cubic-bezier(.18,.75,.22,1)'}).onfinish=()=>layer.remove()
 }
 pos+=delta;show(dir,offset)}
-function reset(){$('#loading').hidden=true;mediaFor(null);images.clear();document.body.classList.remove('play','archive');$('#meter').hidden=true;run++;history.replaceState(null,'',location.pathname);story.hidden=true;home.hidden=false;$('#go').disabled=false;clearError();input.focus()}
-async function start(n){
-refreshYears();chooseYear()
+function reset(){document.title='TeeRecap DDNet';$('#loading').hidden=true;mediaFor(null);images.clear();document.body.classList.remove('play','archive');$('#meter').hidden=true;run++;history.replaceState(null,'',location.pathname);story.hidden=true;home.hidden=false;$('#go').disabled=false;clearError();input.focus()}
+async function start(n,y=currentYear()){
 if(!n.trim()){
 input.setAttribute('aria-invalid','true')
 put('nickError',emptyNick())
@@ -571,7 +575,7 @@ $('#loading').hidden=true
 $('#go').disabled=false
 D=d?.player===n&&d.types?d:null;P=p?.profile?.name===n&&Array.isArray(p.playtime_per_month)?p:null
 if(!D&&!P){home.hidden=false;$('output').textContent=tr('Не удалось получить профиль. Проверь ник и регистр букв или попробуй позже.','Could not load profile. Check spelling and case or retry later.');return}
-name=n;pos=0;home.hidden=true;story.hidden=false;history.replaceState(null,'','#/'+year+'/'+key);build()}
+name=n;home.hidden=true;story.hidden=false;openYear(y)}
 
 function recapURL(){return location.origin+location.pathname+'#/'+year+'/'+encodeURIComponent(name)}
 function makeCode(){
@@ -649,7 +653,7 @@ put('share',tr('Скопировано','Copied'))
 copyTimer=setTimeout(resetCopy,1000)
 }catch{prompt('URL',url)}
 }
-onkeydown=e=>{if(!menu.inert||e.target===picker)return;if(story.hidden){if(e.key==='Escape'&&!$('#loading').hidden)reset();return};if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);if(e.key==='Escape')reset()}
+onkeydown=e=>{if(!menu.inert||e.target===picker||e.target===season)return;if(story.hidden){if(e.key==='Escape'&&!$('#loading').hidden)reset();return};if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);if(e.key==='Escape')reset()}
 
 let drag,unlock=0
 const surface=$('article')
@@ -677,7 +681,7 @@ $('#page').style.transform=''
 if(e.type==='pointerup'&&Math.abs(dx)>Math.max(Math.abs(dy),Math.min(75,innerWidth*.13)))move(dir,dx)
 }
 surface.addEventListener('wheel',e=>{
-if(e.target.closest(".locale")||!menu.inert)return;if(!story.hidden&&!ctx)music()
+if(e.target.closest(".locale,select")||!menu.inert)return;if(!story.hidden&&!ctx)music()
 if(story.hidden||e.ctrlKey)return
 let horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY),delta=horizontal?e.deltaX:e.deltaY
 if(!horizontal&&surface.scrollHeight>surface.clientHeight+2&&(delta>0||surface.scrollTop>0))return
@@ -736,9 +740,8 @@ window.addEventListener('pageshow',()=>music())
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)music()})
 language();music()
 const shared=location.hash.match(/^#\/(\d{4})\/(.+)$/)
-if(shared && +shared[1]>=firstYear && +shared[1]<=latestYear)try{
+if(shared && +shared[1]>=firstYear && +shared[1]<=currentYear())try{
 input.value=decodeURIComponent(shared[2])
-season.value=shared[1]
-start(input.value)
+start(input.value,+shared[1])
 }catch{}
 </script></html>

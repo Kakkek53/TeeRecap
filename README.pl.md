@@ -12,7 +12,7 @@ Do której mapy wracasz najczęściej? Z kim najczęściej docierasz do mety? Wp
 
 ### Twój rok
 
-Domyślnie wybrany jest bieżący rok. Od 2027 roku możesz wybrać dowolny rok od 2026.
+Na początku widzisz bieżący rok. Pod przyciskami udostępniania możesz wybrać wcześniejszy rok z czasem gry lub pierwszymi ukończeniami map.
 
 Sprawdź czas gry w poszczególnych miesiącach, nowo ukończone mapy i zdobyte punkty.
 

@@ -12,7 +12,7 @@ En çok hangi haritaya geri döndün? Bitiş çizgisini en sık kiminle geçtin?
 
 ### Yıllık özetin
 
-Varsayılan olarak içinde bulunduğun yıl seçilir. 2027’den itibaren 2026 ve sonraki yılları seçebilirsin.
+Önce bu yılın özeti açılır. Paylaşım düğmelerinin altından oyun süresi veya ilk bitiriş kaydı olan geçmiş bir yılı seçebilirsin.
 
 Aylara göre oyun süreni, ilk kez bitirdiğin haritaları ve kazandığın puanları gör.
 
