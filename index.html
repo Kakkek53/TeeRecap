@@ -105,6 +105,14 @@ body:not(.play) main{margin:auto;padding:100px 0 70px}
 body:not(.play) header{width:88%}
 @media(max-width:800px){body.play header{gap:9px}}
 #sound[hidden]{display:grid;visibility:hidden;pointer-events:none}
+@keyframes sound-in{
+  0%{opacity:0;transform:translateY(-6px) scale(.8)}
+  70%{opacity:1;transform:translateY(0) scale(1.05)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@media(prefers-reduced-motion:no-preference){
+  #sound:not([hidden]){animation:sound-in .38s ease-out backwards}
+}
 </style>
 <article><img id="backdrop" alt="" draggable="false"><canvas id="sky"></canvas>
 <header><button id="brand"><img src="logo.webp" alt="TeeRecap" draggable="false"></button><div hidden id="meter"><div id="steps"></div></div><button id="sound" hidden type="button" aria-label="Звук"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button></header>
