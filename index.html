@@ -10,7 +10,7 @@
 @media(max-width:800px){article{min-height:max(840px,100svh)}header,footer{padding:20px 0}main{margin:0 auto;padding:22px 0 350px}section{width:100%}h1{font-size:clamp(62px,15vw,98px);margin:16px 0}body{font-size:16px}button{padding:14px}small{font-size:12px}footer{margin-top:auto}#steps{margin-bottom:20px}p{margin:16px 0}#story h1{font-size:43px}}
 
 #brand img{width:88px;display:block}
-#next,#share{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#next,#share,#sound,.locale button{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 @media (pointer:coarse){
 html:has(body.play),body.play,body.play article{overscroll-behavior-y:none}
 body.play article{overflow-anchor:none}
@@ -164,12 +164,12 @@ body:not(.play) header{width:88%}
 .locale{position:relative;flex:none}
 #lang{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 13px;border-radius:22px;border:1px solid #426589;background:#173357;color:#d9f4ff;font-size:14px;font-weight:800}
 .locale svg{width:22px;height:18px;border-radius:5px;box-shadow:0 0 0 1px #ffffff30;flex:none}
-.locale button:hover{transform:none;filter:none;background:#203d60}
+@media (hover:hover){.locale button:hover{transform:none;filter:none;background:#203d60}}
 .locale button:focus-visible{outline:2px solid #88e6ff;outline-offset:-2px}
 #languages{position:absolute;z-index:5;right:0;top:calc(100% + 9px);background:#0d203d;border:1px solid #345070;border-radius:18px;padding:6px;box-shadow:0 16px 40px #01081777;width:224px;max-height:calc(100dvh - 120px);overflow-y:auto;overscroll-behavior:contain;color-scheme:dark;transform-origin:top right;opacity:0;visibility:hidden;transform:translateY(-7px) scale(.96);transition:opacity .16s,transform .2s,visibility 0s .2s}
 #lang[aria-expanded=true]+#languages{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 #languages button{display:flex;align-items:center;gap:12px;padding:0 12px;width:100%;height:43px;border:none;border-radius:12px;text-align:left;background:transparent;color:#e3efff;font-size:15px;transition:background .15s}
-#languages button:hover{background:#193458}
+@media (hover:hover){#languages button:hover{background:#193458}}
 #languages button[aria-pressed=true]{color:#98ebff;background:#183c5e}
 #languages button[aria-pressed=true]::after{content:'✓';margin-left:auto}
 @media(prefers-reduced-motion:reduce){#languages,#languages button{transition:none}}
