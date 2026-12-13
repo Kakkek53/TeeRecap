@@ -405,7 +405,7 @@ if(menu.inert)return toggleMenu(true)
 const opts=[...menu.children],i=opts.indexOf(document.activeElement)
 opts[e.key==='Home'?0:e.key==='End'?opts.length-1:(i+(e.key==='ArrowDown'?1:-1)+opts.length)%opts.length].focus()
 }
-let lang,D,P,name='',slides=[],pos=0,run=0
+let lang,D,P,loadFailed=false,name='',slides=[],pos=0,run=0
 const tr=(a,b)=>lang==='ru'?a:translations[b]?.[codes.indexOf(lang)]??b, put=(id,v)=>$('#'+id).textContent=v
 const firstYear=2013,season=$('#archive')
 const words={"years":["Выбери год","Choose a year","Jahr wählen","Elige un año","Escolha o ano","选择年份","Choisis une année","Wybierz rok","Yıl seç"],"days":["Дни в игре","Days played","Spieltage","Días de juego","Dias de jogo","游戏天数","Jours de jeu","Dni gry","Oynanan günler"],"streak":["Дней подряд","Days in a row","Tage in Folge","Días seguidos","Dias seguidos","连续天数","Jours de suite","Dni z rzędu","Üst üste gün"],"peak":["Самый активный день","Busiest day","Aktivster Tag","Día más activo","Dia mais ativo","最活跃的一天","Jour le plus actif","Najaktywniejszy dzień","En aktif gün"],"debut":["Первая новая карта года","First new map of the year","Erste neue Map des Jahres","Primer mapa nuevo del año","Primeiro mapa novo do ano","年度首张新地图","Première nouvelle carte de l’année","Pierwsza nowa mapa roku","Yılın ilk yeni haritası"],"best":["Больше всего новых карт за день","Most new maps in a day","Meiste neue Maps an einem Tag","Más mapas nuevos en un día","Mais mapas novos em um dia","单日最多新地图","Record de nouvelles cartes en un jour","Najwięcej nowych map w dzień","Bir günde en çok yeni harita"],"author":["Чьи карты ты открывал чаще всего","Top mapper on new maps","Häufigster Mapper neuer Maps","Autor más frecuente","Autor mais frequente","新地图最多的作者","Auteur le plus fréquent","Najczęstszy autor map","En sık görülen haritacı"],"graph":["История поинтов","Points history","Punkteverlauf","Historial de puntos","Histórico de pontos","积分历史","Historique des points","Historia punktów","Puan geçmişi"],"fin":["Всего финишей","Total finishes","Zieleinläufe","Llegadas a meta","Chegadas","通关次数","Arrivées","Ukończenia","Toplam bitiriş"],"repeat":["Повторные прохождения","Repeat finishes","Wiederholungen","Repeticiones","Repetições","重复通关","Arrivées supplémentaires","Powtórne ukończenia","Tekrar bitirişler"],"fast":["Самый быстрый финиш","Fastest finish","Schnellster Abschluss","Final más rápido","Conclusão mais rápida","最快通关","Meilleur temps","Najszybsze ukończenie","En hızlı bitiriş"],"rank":["Место по поинтам","Points rank","Punkteplatzierung","Puesto por puntos","Posição por pontos","积分排名","Classement par points","Miejsce w rankingu","Puan sırası"],"record":["Лучшее место на карте","Best map rank","Beste Platzierung","Mejor puesto en un mapa","Melhor posição em mapa","最佳地图排名","Meilleur classement sur une carte","Najlepsza pozycja na mapie","En iyi harita sırası"],"team":["Лучшее командное место","Best team rank","Beste Teamplatzierung","Mejor puesto en equipo","Melhor posição em equipe","最佳团队排名","Meilleur rang en équipe","Najlepsza pozycja drużyny","En iyi takım sırası"],"progress":["Прогресс по категориям","Category progress","Fortschritt nach Kategorie","Progreso por categoría","Progresso por categoria","分类进度","Progression par catégorie","Postęp kategorii","Kategori ilerlemesi"],"left":["Осталось карт","Maps remaining","Offene Maps","Mapas pendientes","Mapas restantes","未完成地图","Cartes restantes","Pozostałe mapy","Kalan harita"],"next":["А что пройдёшь дальше?","What will you finish next?","Welche Map kommt als Nächstes?","¿Qué mapa sigue?","Qual é o próximo mapa?","下一张挑战哪张地图？","Quelle carte ensuite ?","Która mapa następna?","Sıradaki harita hangisi?"],"server":["Любимый сервер","Favourite server","Lieblingsserver","Servidor favorito","Servidor favorito","常用服务器","Serveur préféré","Ulubiony serwer","Favori sunucu"],"recent":["Последний финиш","Latest finish","Letzter Zieleinlauf","Última llegada","Última chegada","最近通关","Dernière arrivée","Ostatnie ukończenie","Son bitiriş"],"map":["Время на картах","Time by map","Spielzeit je Map","Tiempo por mapa","Tempo por mapa","地图时长","Temps par carte","Czas na mapach","Harita süreleri"],"cat":["Время по категориям","Time by category","Zeit je Kategorie","Tiempo por categoría","Tempo por categoria","分类时长","Temps par catégorie","Czas według kategorii","Kategori süreleri"],"game":["Время по режимам","Time by game type","Zeit je Spielmodus","Tiempo por modo","Tempo por modo","模式时长","Temps par mode","Czas według trybu","Oyun türü süreleri"],"region":["Время по регионам","Time by region","Zeit je Region","Tiempo por región","Tempo por região","地区时长","Temps par région","Czas według regionu","Bölge süreleri"],"top":["Попадания в топ-10","Top 10 finishes","Top-10-Plätze","Puestos en el top 10","Top 10","前十名","Classements dans le top 10","Miejsca w top 10","İlk 10"],"live":["Сейчас","Now","Jetzt","Ahora","Agora","现在","Maintenant","Teraz","Şimdi"],"recentDays":["Последние 365 дней","Last 365 days","Letzte 365 Tage","Últimos 365 días","Últimos 365 dias","过去365天","365 derniers jours","Ostatnie 365 dni","Son 365 gün"]}
@@ -505,12 +505,11 @@ if(v.first_finish>=from&&v.first_finish<until){maps.push({map,mode,...v});counts
 maps.sort((a,b)=>b.points-a.points)
 let pts=maps.reduce((s,v)=>s+v.points,0),top=maps[0],mode=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0]
 const recordsByMonth=(P?.playtime_per_month||[]).filter(m=>m.year_month.startsWith(year+'-'))
-const partial=recordsByMonth.length<(year===currentYear()?new Date().getMonth()+1:12)
 for(let m of recordsByMonth)months[+m.year_month.slice(5)-1]+=m.seconds_played
 let hours=s=>Math.floor(s/3600)+tr(' ч ','h ')+Math.floor(s%3600/60)+tr(' мин','m'),time=hours(months.reduce((a,b)=>a+b)),peak=Math.max(...months)
 
 const yearTime=months.reduce((a,b)=>a+b)
-add('',name,tr('Твой год в DDNet','Your year in DDNet')+' '+year+(partial||!D?tr('\nЧасть данных недоступна','\nPartial results'):''))
+add('',name,tr('Твой год в DDNet','Your year in DDNet')+' '+year+(loadFailed?tr('\nЧасть данных недоступна','\nPartial results'):''))
 if(recordsByMonth.length)add(tr('Время в игре','Playtime'),time,share(yearTime,totalTime,L('allTimeShare')).trim()||tr('Столько времени ты провёл в игре на всех серверах.','Your playtime across all servers.'))
 if(D){
 add(tr('Новые карты','New maps'),maps.length,tr('Столько карт ты впервые прошёл в этом году.','Maps you finished for the first time this year.')+share(maps.length,career.length,L('careerMaps')))
@@ -875,7 +874,7 @@ clearError()
 let id=++run;$('#go').disabled=true;$('output').textContent=''
 input.blur();home.hidden=true;put('loadingText',tr('Загрузка','Loading'));$('#loading').hidden=false
 let key=encodeURIComponent(n)
-async function get(url){try{let r=await fetch(url+key,{signal:AbortSignal.timeout(25000)});if(r.ok)return await r.json()}catch{}}
+async function get(url){try{let r=await fetch(url+key,{signal:AbortSignal.timeout(25000)});if(r.status===404)return null;if(r.ok)return await r.json()}catch{}}
 async function getDDNet(){
 const profile=await get('https://ddnet.org/players/?json2=')
 if(profile?.player===n && profile.types)return profile
@@ -886,6 +885,8 @@ let [d,p]=await Promise.all([getDDNet(),get('https://ddstats.tw/player/json?play
 if(id!==run)return
 $('#loading').hidden=true
 $('#go').disabled=false
+// Missing profiles and inactive months are not request failures.
+loadFailed=d===undefined||p===undefined
 D=d?.player===n&&d.types?d:null;P=p?.profile?.name===n&&Array.isArray(p.playtime_per_month)?p:null
 if(!D&&!P){home.hidden=false;$('output').textContent=tr('Не удалось получить профиль. Проверь ник и регистр букв или попробуй позже.','Could not load profile. Check spelling and case or retry later.');return}
 name=n;home.hidden=true;story.hidden=false;openYear(y)}
