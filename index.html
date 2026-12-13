@@ -63,18 +63,12 @@ body.mapped #story h1{text-shadow:0 4px 16px #041125}
 #media img{display:block;max-width:90%;width:min(360px,49vh);border-radius:16px;box-shadow:0 8px 32px #0006;pointer-events:none}
 #media figure{margin:0;width:min(43%,27vh,240px);overflow-wrap:anywhere}#media figcaption{font-size:15px;color:#c5eaff}body.play #media canvas{position:static;width:100%;height:auto;opacity:1;filter:drop-shadow(0 10px 10px #0005)}
 #desc{white-space:pre-line}
-#chapter:not(:empty){font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#9ceaff;font-size:14px;margin-bottom:18px}
-.archive #chapter:not(:empty){color:#ffcf77}
 #story #page.wrap h1{font-size:clamp(64px,12vh,116px);color:#ffcf77;margin:0}
-#board .pct{display:inline-block;margin-left:12px;min-width:4em;color:white;font-size:.86em}
 .donut{position:relative;width:min(30svh,240px);margin:auto;display:grid;place-items:center}
 .donut svg{width:100%;fill:none;stroke-width:11}
 .donut strong{position:absolute;font-size:clamp(24px,5svh,42px);color:#ffcf77}
 .rest{margin-top:12px;font-weight:800}
-@media(max-width:540px){
-#board .pct{display:block}
-#board :is(th,td){padding-block:10px}
-}
+
 @media(max-width:800px){#brand img{width:62px}#home h1{font-size:clamp(52px,16vw,100px)}}
 
 #story h1:empty{display:none}
@@ -201,21 +195,33 @@ body.play .track{height:9px}
 #archive button:disabled{color:#ffcf77;border-color:#ffcf77;cursor:default}
 #board{width:min(100%,660px);margin:16px auto}
 #story .ranked h1{font-size:clamp(28px,5vw,54px);line-height:1.13;text-wrap:balance}
-#board table{border-spacing:0;width:100%;border-radius:20px;overflow:hidden;background:#102849;font-size:clamp(16px,2.4vw,24px);line-height:1.3}
-#board tr{position:relative;isolation:isolate}
-#board th::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--amount,0%);border-radius:0 14px 14px 0;background:#2c69965c;z-index:-1;pointer-events:none}
-#board tr.complete th::before{border-radius:0}
-#board :is(th,td){padding:clamp(15px,3vw,23px) clamp(10px,2vw,22px)}
-#board tr+tr>*{border-top:1px solid #ffffff18}
-#board th{text-align:left;overflow-wrap:anywhere;font-weight:800}
-#board td{text-align:right;white-space:pre;font-variant-numeric:tabular-nums;font-weight:900;color:#b1ebff}
-#board tr:first-child td{color:#ffcf77}
+.wheel{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,36px)}
+.disc{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:var(--paint);width:min(36vw,280px);flex:none}
+.disc strong{background:#0b1c38;width:74%;aspect-ratio:1;border-radius:50%;display:grid;place-content:center;color:var(--ink,#ffcf77);font-size:clamp(22px,4vw,36px);font-weight:900}
+.legend{display:grid;gap:12px;min-width:0;text-align:left}
+.slice{display:grid;grid-template-columns:12px 1fr auto;align-items:center;gap:10px;font-size:clamp(15px,1.9vw,20px)}
+.slice:before{content:'';background:var(--ink);height:12px;border-radius:50%}
+.slice .key,.gauge .key{font-weight:800;overflow-wrap:anywhere;min-width:0}
+.slice span,.gauge span{display:block;color:#bed3eb;font-size:.86em}
+.slice strong{color:var(--ink);font-weight:900;white-space:nowrap}
+.gauges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px;justify-content:center;max-width:500px;margin:auto}
+.gauge{display:grid;justify-items:center;gap:5px;font-size:clamp(15px,2vw,20px)}
+.gauge:only-child,.gauge:last-child:nth-child(odd){grid-column:1/-1}
+.gauge .disc{width:min(35vw,19svh,160px)}
+.gauge strong{font-size:clamp(16px,2.8svh,25px);width:84%}
+.wrap .gauge .disc{width:min(34vw,16svh,150px)}
+.wrap .gauge strong{font-size:clamp(14px,2.3svh,21px);white-space:pre-line}
+@media(max-width:620px){
+.wheel{flex-direction:column}
+.wheel .disc{width:min(54vw,29svh)}
+.legend{width:min(92%,350px);gap:9px}
+}
 .compare svg{color:#93efff;width:100%;display:block}
 .compare{display:grid;grid-template-columns:1fr clamp(34px,7vw,60px) 1fr;gap:10px;align-items:center}
 .compare strong{font-size:clamp(26px,6vw,72px);line-height:1.1;overflow-wrap:anywhere}
 .compare span{color:#b1dbf7;font-size:clamp(14px,2vw,21px)}
 .compare span:last-child{grid-column:3}
-@media(max-width:480px){#page.ranked{padding:0 3%}#board th{padding-right:2px}#board td{font-size:15px}}
+@media(max-width:480px){#page.ranked{padding:0 3%}}
 </style>
 <article><img id="backdrop" alt="" draggable="false"><canvas id="sky"></canvas>
 <header><button id="brand"><img src="logo.webp" alt="TeeRecap" draggable="false"></button><div hidden id="meter"><div id="steps"></div></div><button id="sound" hidden type="button" aria-label="Звук"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button><div class="locale"><button id="lang" aria-expanded="false" aria-controls="languages"><span id="code"></span></button><div id="languages" inert></div></div></header>
@@ -223,7 +229,7 @@ body.play .track{height:9px}
 <form novalidate><input required aria-describedby="nickError" aria-label="DDNet nickname" maxlength="32" autocomplete="off" placeholder="Ник в DDNet"><button class="primary" id="go"></button></form>
 <output id="nickError" role="status"></output></section>
 <section id="loading" hidden role="status"><svg viewBox="-50 -50 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path transform="rotate(0)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(60)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(120)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(180)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(240)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(300)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/></svg><span id="loadingText"></span></section>
-<section hidden id="story" aria-live="polite"><div id="page"><div id="chapter"></div><img id="gift" src="logo.webp" alt="" hidden><small id="label"></small><h1 id="value"></h1><p id="desc"></p><div id="board" hidden></div><div id="media"></div><div id="chart"></div><div id="archive" hidden></div><div id="results" hidden></div></div><nav hidden><button id="next" class="primary"></button><button id="share"></button></nav></section></main>
+<section hidden id="story" aria-live="polite"><div id="page"><img id="gift" src="logo.webp" alt="" hidden><small id="label"></small><h1 id="value"></h1><p id="desc"></p><div id="board" hidden></div><div id="media"></div><div id="chart"></div><div id="archive" hidden></div><div id="results" hidden></div></div><nav hidden><button id="next" class="primary"></button><button id="share"></button></nav></section></main>
 </article>
 <script src="qrcode.js"></script>
 <script>
@@ -404,6 +410,9 @@ const tr=(a,b)=>lang==='ru'?a:translations[b]?.[codes.indexOf(lang)]??b, put=(id
 const firstYear=2013,season=$('#archive')
 const words={"years":["Выбери год","Choose a year","Jahr wählen","Elige un año","Escolha o ano","选择年份","Choisis une année","Wybierz rok","Yıl seç"],"days":["Дни в игре","Days played","Spieltage","Días de juego","Dias de jogo","游戏天数","Jours de jeu","Dni gry","Oynanan günler"],"streak":["Дней подряд","Days in a row","Tage in Folge","Días seguidos","Dias seguidos","连续天数","Jours de suite","Dni z rzędu","Üst üste gün"],"peak":["Самый активный день","Busiest day","Aktivster Tag","Día más activo","Dia mais ativo","最活跃的一天","Jour le plus actif","Najaktywniejszy dzień","En aktif gün"],"debut":["Первая новая карта года","First new map of the year","Erste neue Map des Jahres","Primer mapa nuevo del año","Primeiro mapa novo do ano","年度首张新地图","Première nouvelle carte de l’année","Pierwsza nowa mapa roku","Yılın ilk yeni haritası"],"best":["Больше всего новых карт за день","Most new maps in a day","Meiste neue Maps an einem Tag","Más mapas nuevos en un día","Mais mapas novos em um dia","单日最多新地图","Record de nouvelles cartes en un jour","Najwięcej nowych map w dzień","Bir günde en çok yeni harita"],"author":["Чьи карты ты открывал чаще всего","Top mapper on new maps","Häufigster Mapper neuer Maps","Autor más frecuente","Autor mais frequente","新地图最多的作者","Auteur le plus fréquent","Najczęstszy autor map","En sık görülen haritacı"],"graph":["История поинтов","Points history","Punkteverlauf","Historial de puntos","Histórico de pontos","积分历史","Historique des points","Historia punktów","Puan geçmişi"],"fin":["Всего финишей","Total finishes","Zieleinläufe","Llegadas a meta","Chegadas","通关次数","Arrivées","Ukończenia","Toplam bitiriş"],"repeat":["Повторные прохождения","Repeat finishes","Wiederholungen","Repeticiones","Repetições","重复通关","Arrivées supplémentaires","Powtórne ukończenia","Tekrar bitirişler"],"fast":["Самый быстрый финиш","Fastest finish","Schnellster Abschluss","Final más rápido","Conclusão mais rápida","最快通关","Meilleur temps","Najszybsze ukończenie","En hızlı bitiriş"],"rank":["Место по поинтам","Points rank","Punkteplatzierung","Puesto por puntos","Posição por pontos","积分排名","Classement par points","Miejsce w rankingu","Puan sırası"],"record":["Лучшее место на карте","Best map rank","Beste Platzierung","Mejor puesto en un mapa","Melhor posição em mapa","最佳地图排名","Meilleur classement sur une carte","Najlepsza pozycja na mapie","En iyi harita sırası"],"team":["Лучшее командное место","Best team rank","Beste Teamplatzierung","Mejor puesto en equipo","Melhor posição em equipe","最佳团队排名","Meilleur rang en équipe","Najlepsza pozycja drużyny","En iyi takım sırası"],"progress":["Прогресс по категориям","Category progress","Fortschritt nach Kategorie","Progreso por categoría","Progresso por categoria","分类进度","Progression par catégorie","Postęp kategorii","Kategori ilerlemesi"],"left":["Осталось карт","Maps remaining","Offene Maps","Mapas pendientes","Mapas restantes","未完成地图","Cartes restantes","Pozostałe mapy","Kalan harita"],"next":["А что пройдёшь дальше?","What will you finish next?","Welche Map kommt als Nächstes?","¿Qué mapa sigue?","Qual é o próximo mapa?","下一张挑战哪张地图？","Quelle carte ensuite ?","Która mapa następna?","Sıradaki harita hangisi?"],"server":["Любимый сервер","Favourite server","Lieblingsserver","Servidor favorito","Servidor favorito","常用服务器","Serveur préféré","Ulubiony serwer","Favori sunucu"],"recent":["Последний финиш","Latest finish","Letzter Zieleinlauf","Última llegada","Última chegada","最近通关","Dernière arrivée","Ostatnie ukończenie","Son bitiriş"],"map":["Время на картах","Time by map","Spielzeit je Map","Tiempo por mapa","Tempo por mapa","地图时长","Temps par carte","Czas na mapach","Harita süreleri"],"cat":["Время по категориям","Time by category","Zeit je Kategorie","Tiempo por categoría","Tempo por categoria","分类时长","Temps par catégorie","Czas według kategorii","Kategori süreleri"],"game":["Время по режимам","Time by game type","Zeit je Spielmodus","Tiempo por modo","Tempo por modo","模式时长","Temps par mode","Czas według trybu","Oyun türü süreleri"],"region":["Время по регионам","Time by region","Zeit je Region","Tiempo por región","Tempo por região","地区时长","Temps par région","Czas według regionu","Bölge süreleri"],"top":["Попадания в топ-10","Top 10 finishes","Top-10-Plätze","Puestos en el top 10","Top 10","前十名","Classements dans le top 10","Miejsca w top 10","İlk 10"],"live":["Сейчас","Now","Jetzt","Ahora","Agora","现在","Maintenant","Teraz","Şimdi"],"recentDays":["Последние 365 дней","Last 365 days","Letzte 365 Tage","Últimos 365 días","Últimos 365 dias","过去365天","365 derniers jours","Ostatnie 365 dni","Son 365 gün"]}
 Object.assign(words,{
+rest:['Остальное','Other','Sonstiges','Otros','Outros','其他','Autres','Pozostałe','Diğer'],
+starUnit:['звёзд','stars','Sterne','estrellas','estrelas','星','étoiles','gwiazdek','yıldız'],
+
 chapter:['Твои достижения за всё время','Your all-time achievements','Deine bisherigen Erfolge','Todos tus logros','Todas as tuas conquistas','你的历年成就','Toutes tes réussites','Wszystkie twoje osiągnięcia','Tüm başarıların'],
 others:['Остальные карты','All other maps','Alle anderen Maps','Demás mapas','Outros mapas','其他地图','Autres cartes','Pozostałe mapy','Diğer haritalar'],
 homeMap:['Твой второй дом','Your home away from home','Dein zweites Zuhause','Tu segundo hogar','Tua segunda casa','你的第二个家','Ta deuxième maison','Twój drugi dom','İkinci evin'],
@@ -511,14 +520,14 @@ tr('Поинты за новые карты по их текущей стоим�
 if(top){
 const modes=Object.entries(counts).sort((a,b)=>b[1]-a[1])
 const shown=modes.slice(0,6).map(([k,n])=>[k,n,percent(n/maps.length)])
-const caption=shown.length<modes.length?'Top 6 · '+shown.reduce((sum,[,n])=>sum+n,0)+' / '+maps.length:''
-add('',L('modes'),caption,null,shown.length>=3?{radar:shown}:{table:shown.map(([k,n])=>[k,n,n/maps.length])})
+const caption=shown.length<modes.length?'Top 6':''
+add('',L('modes'),caption,null,shown.length>=3?{radar:shown}:{wheel:shown.map(([k,n])=>[k,n,n/maps.length])})
 const weekdays=Array(7).fill(0)
 for(const m of maps)weekdays[new Date(m.first_finish*1000).getDay()]++
 const high=Math.max(...weekdays)
 if(high>1){
 const leaders=weekdays.flatMap((n,i)=>n===high?[new Date(2023,0,1+i).toLocaleDateString(lang,{weekday:'long'})]:[])
-add(L('weekday'),leaders.join(' · '),tr('Новые карты','New maps')+' × '+high+' · '+percent(high/maps.length))
+add(L('weekday'),leaders.join(', '),tr('Новые карты','New maps')+' '+high+'\n'+percent(high/maps.length))
 }
 add(tr('За эту карту ты получил больше всего поинтов за год','Your highest scoring map this year'),top.map,pointsText(top.points)+share(top.points,pts,tr('поинтов за год','Points this year')),null,{map:top.map})}}
 if(peak)add(tr('Пик активности','Peak activity'),new Date(year,months.indexOf(peak),1).toLocaleString(tr('ru','en'),{month:'long'}),hours(peak)+share(peak,yearTime,L('yearTime')),months)
@@ -544,7 +553,7 @@ if(author)authors.set(author,(authors.get(author)||0)+1)
 const earliest=maps.slice().sort((a,b)=>a.first_finish-b.first_finish)[0]
 if(earliest)add(L('debut'),earliest.map,finishAt(earliest.first_finish*1000),null,{map:earliest.map})
 const rare=maps.filter(m=>m.total_finishes>0).sort((a,b)=>a.total_finishes-b.total_finishes)[0]
-if(rare&&maps.length>1)add(L('rare'),rare.map,L('globalFin')+' · '+rare.total_finishes.toLocaleString(lang),null,{map:rare.map})
+if(rare&&maps.length>1)add(L('rare'),rare.map,L('globalFin')+ ' '+rare.total_finishes.toLocaleString(lang),null,{map:rare.map})
 const bestDay=[...byDay].sort((a,b)=>b[1]-a[1])[0]
 if(bestDay?.[1]>1)add(L('best'),bestDay[1],date(bestDay[0])+share(bestDay[1],maps.length,tr('новых карт за год','New maps')))
 const author=[...authors].sort((a,b)=>b[1]-a[1])[0]
@@ -574,11 +583,10 @@ maps.length&&[tr('Новые карты','New maps'),maps.length],
 pts&&[tr('Поинты','Points'),'+'+pts],
 longest>1&&[L('streak'),longest]
 ].filter(Boolean)
-if(highlights.length>=2)add(L('wrap'),year,lang==='ru'?name+', дальше — вся твоя история в DDNet':name,null,{table:highlights,wrap:true})
+if(highlights.length>=2)add(L('wrap'),year,lang==='ru'?name+', впереди вся твоя история в DDNet':name,null,{gauges:highlights,wrap:true})
 split=slides.length
 const first=D?.first_finish
-const debut=first?.timestamp?new Date(first.timestamp*1000).getFullYear():null
-add(debut&&debut!==currentYear()?debut+' — '+currentYear():'',L('chapter'),first?.map?tr('С какой карты всё началось?','Which map started it all?'):name)
+add('',L('chapter'),first?.map?tr('С какой карты всё началось?','Which map started it all?'):name)
 let totalMaps,replayed
 if(first?.timestamp&&first.map)add(tr('Твой первый финиш','Your first finish'),first.map,finishAt(first.timestamp*1000)+(first.time?'\n'+({ru:'Время прохождения',en:'Run time',de:'Laufzeit',es:'Duración',pt:'Duração',fr:'Durée',pl:'Czas przejścia',zh:'通关用时',tr:'Bitirme süresi'})[lang]+' '+Math.floor(first.time/60)+':'+String(Math.floor(first.time%60)).padStart(2,'0'):''),null,{map:first.map})
 const records=(P?.recent_player_info||[]).filter(r=>r.last_seen).sort((a,b)=>a.last_seen.localeCompare(b.last_seen))
@@ -604,7 +612,7 @@ if(team?.length){add(tr('Напарник за всё время','Teammate all 
 if(team.length>1)add(tr('Твоя команда за всё время','Your team all time'),team.slice(0,3).map(v=>v.name).join(', '),tr('Топ по совместным финишам','Most shared finishes'))}
 const completed=D?career:(P?.finishes||[]).map(r=>[r.map?.map,r])
 const finishes=completed.reduce((sum,[,v])=>sum+(v.finishes||0),0)
-if(finishes)add(L('fin'),finishes,L('repeat')+' '+(finishes-completed.length)+' · '+percent((finishes-completed.length)/finishes))
+if(finishes)add(L('fin'),finishes,L('repeat')+' '+(finishes-completed.length)+ '   '+percent((finishes-completed.length)/finishes))
 for(const [field,key] of [['time','fast'],['rank','record'],['team_rank','team']]){
 const best=completed.filter(([,v])=>v[field]>0).sort((a,b)=>a[1][field]-b[1][field])[0]
 if(!best)continue
@@ -626,7 +634,8 @@ add(L('recent'),map,[when,latest?.country||recent.server].filter(Boolean).join('
 }
 if(D?.favorite_server?.server)add(L('server'),D.favorite_server.server,'')
 const rolling=[D?.points_last_week||P?.points?.weekly_points,D?.points_last_month||P?.points?.monthly_points,D?.points_last_year||P?.points?.yearly_points]
-if(rolling.some(r=>r?.points>0))add('',tr('Поинты','Points'),'',null,{table:rolling.flatMap((r,i)=>r?.points?[[new Intl.NumberFormat(lang,{style:'unit',unit:['week','month','year'][i],unitDisplay:'long'}).format(1),'+'+r.points+(r.rank?'   #'+r.rank:'')]]:[])})
+const maxPoints=Math.max(...rolling.map(r=>r?.points||0))
+if(maxPoints>0)add('',tr('Поинты','Points'),'',null,{gauges:rolling.flatMap((r,i)=>r?.points?[[new Intl.NumberFormat(lang,{style:'unit',unit:['week','month','year'][i],unitDisplay:'long'}).format(1),'+'+r.points,r.points/maxPoints,r.rank?'#'+r.rank:'']]:[])})
 if(D?.hours_played_past_365_days)add(L('recentDays'),hours(D.hours_played_past_365_days*3600),tr('Время в игре','Playtime'))
 for(const [field,key] of [['maps','map'],['gametypes','game'],['categories','cat'],['locations','region']]){
 const rows=(P?.['most_played_'+field]||[]).filter(r=>r.seconds_played>0).sort((a,b)=>b.seconds_played-a.seconds_played).slice(0,4)
@@ -636,16 +645,20 @@ const valid=rows.reduce((sum,r)=>sum+r.seconds_played,0)<=totalTime
 if(field==='maps'&&valid&&leader.map_name){
 add(L('homeMap'),leader.map_name,hours(leader.seconds_played)+(lang==='ru'?' на одной карте':''),null,{map:leader.map_name,ring:leader.seconds_played/totalTime})
 }
-add('',L(key),valid?L('allTimeShare'):'',null,{table:rows.map(r=>[r.map_name||r.key,hours(r.seconds_played),valid?r.seconds_played/totalTime:null])})
+add('',L(key),valid?L('allTimeShare'):'',null,{[valid?'wheel':'gauges']:rows.map(r=>[r.map_name||r.key,hours(r.seconds_played),r.seconds_played/(valid?totalTime:leader.seconds_played)])})
 }
 const stars=Array(5).fill(0)
 for(const {map} of P?.finishes||[]){
 if(Number.isInteger(map?.stars)&&map.stars>=1&&map.stars<=5)stars[map.stars-1]++
 }
 const rated=stars.reduce((a,b)=>a+b,0)
-if(rated)add('',L('stars'),'',null,{table:stars.map((n,i)=>['★'.repeat(i+1),n,n/rated])})
+const starLabel=n=>{
+const forms={ru:['звезда','звезды','звёзд'],en:['star','stars','stars'],de:['Stern','Sterne','Sterne'],es:['estrella','estrellas','estrellas'],pt:['estrela','estrelas','estrelas'],fr:['étoile','étoiles','étoiles'],pl:['gwiazdka','gwiazdki','gwiazdek']}
+return n+' '+(forms[lang]?.[n===1?0:n===5?2:1]||L('starUnit'))
+}
+if(rated)add('',L('stars'),'',null,{wheel:stars.map((n,i)=>[starLabel(i+1),n,n/rated]).filter(row=>row[1]).sort((a,b)=>b[1]-a[1])})
 const progress=(P?.completion_progress||[]).filter(r=>r.maps_total&&r.maps_finished).sort((a,b)=>b.maps_finished/b.maps_total-a.maps_finished/a.maps_total)
-if(progress.length)add('',L('progress'),'',null,{table:progress.slice(0,4).map(r=>[r.category,r.maps_finished+' / '+r.maps_total,r.maps_finished/r.maps_total])})
+if(progress.length)add('',L('progress'),'',null,{gauges:progress.slice(0,4).map(r=>[r.category,percent(r.maps_finished/r.maps_total),r.maps_finished/r.maps_total,r.maps_finished+' '+({ru:'из',en:'of',fr:'sur',de:'von',pl:'z',es:'de',pt:'de',zh:'共',tr:'toplam'})[lang]+' '+r.maps_total])})
 if(P?.all_top_10s?.length)add(L('top'),P.all_top_10s.length,'')
 if(P?.unfinished_maps?.length){
 const next=P.unfinished_maps.filter(r=>r.map?.server===progress[0]?.category).sort((a,b)=>b.finishes-a.finishes)[0]||P.unfinished_maps[0]
@@ -680,7 +693,7 @@ function drawRadar(box,rows){
 const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
 svg.setAttribute('viewBox','-220 -180 440 360')
 svg.setAttribute('role','img')
-svg.setAttribute('aria-label',rows.map(row=>row.join(' ')).join(', '))
+svg.setAttribute('aria-label',rows.map(([mode,,pct])=>mode+' '+pct).join(', '))
 svg.style.width='min(100%, 68svh, 580px)'
 const node=(tag,attrs)=>{
 const el=document.createElementNS(svg.namespaceURI,tag)
@@ -710,22 +723,22 @@ const label=node('text',{x:tx,y:y-3,fill:'white','text-anchor':'middle','font-si
 label.textContent=mode
 if(mode.length>7){label.setAttribute('textLength',102);label.setAttribute('lengthAdjust','spacingAndGlyphs')}
 const stat=node('text',{x:tx,y:y+21,fill:'#ffcf77','text-anchor':'middle','font-size':17,'font-weight':900})
-stat.textContent=n+' · '+pct
+stat.textContent=pct
 if(stat.getComputedTextLength()>108){stat.setAttribute('textLength',108);stat.setAttribute('lengthAdjust','spacingAndGlyphs')}
 })
 }
 function drawBoard(asset){
 const box=$('#board')
 box.replaceChildren()
-box.hidden=!(asset?.table||asset?.pair||asset?.radar||asset?.ring)
-$('#page').classList.toggle('ranked',!!(asset?.table||asset?.radar))
+box.hidden=!(asset?.wheel||asset?.gauges||asset?.pair||asset?.radar||asset?.ring)
+$('#page').classList.toggle('ranked',!!(asset?.wheel||asset?.gauges||asset?.radar))
 if(box.hidden)return
 if(asset.ring){
 box.innerHTML='<div class="donut"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" stroke="#7186a4"/><circle cx="60" cy="60" r="52" stroke="#ffcf77" pathLength="100" transform="rotate(-90 60 60)"/></svg><strong></strong></div><div class="rest"></div>'
 const arc=box.querySelector('circle:last-child')
 arc.setAttribute('stroke-dasharray',asset.ring*100+' 100')
 box.querySelector('strong').textContent=percent(asset.ring)
-box.querySelector('.rest').textContent=L('others')+' · '+percent(1-asset.ring)
+box.querySelector('.rest').textContent=L('others')+'  '+percent(1-asset.ring)
 return
 }
 if(asset.radar)return drawRadar(box,asset.radar)
@@ -737,23 +750,53 @@ box.querySelectorAll('span')[i].textContent=date
 })
 return
 }
-const table=document.createElement('table')
-table.setAttribute('aria-labelledby','value')
-for(const [title,score,ratio] of asset.table){
-const row=table.insertRow(),key=document.createElement('th')
-key.scope='row';key.textContent=title;row.append(key)
-const cell=row.insertCell()
-cell.textContent=score
-if(ratio!=null){
-const pct=document.createElement('span')
-pct.className='pct'
-pct.textContent=percent(ratio)
-cell.append(pct)
-row.style.setProperty('--amount',Math.min(100,100*ratio)+'%')
-row.classList.toggle('complete',ratio>=1)
+if(asset.wheel)drawWheel(box,asset.wheel)
+else drawGauges(box,asset.gauges)
+}
+const palette=['#ffcf77','#73e4ff','#baabff','#76e4b7','#ffa8c4']
+function part(parent,tag,cls,text){
+const el=document.createElement(tag)
+if(cls)el.className=cls
+if(text!=null)el.textContent=text
+parent.append(el)
+return el
+}
+function disc(parent,paint,value){
+const el=part(parent,'div','disc')
+el.style.setProperty('--paint',paint)
+part(el,'strong','',value)
+}
+function drawWheel(box,rows){
+const wheel=part(box,'div','wheel')
+const slices=rows.map(([title,score,ratio],i)=>[title,score,ratio,palette[i]])
+const remainder=1-rows.reduce((sum,row)=>sum+row[2],0)
+if(remainder>1e-8)slices.push([L('rest'),null,remainder,'#9bafca'])
+let end=0
+const stops=slices.map(([,,ratio,color])=>{
+const start=end
+end+=ratio*100
+return color+' '+start+'% '+end+'%'
+})
+disc(wheel,'conic-gradient('+stops.join(',')+')',percent(rows[0][2]))
+const legend=part(wheel,'div','legend')
+for(const [title,score,ratio,color] of slices){
+const line=part(legend,'div','slice')
+line.style.setProperty('--ink',color)
+const label=part(line,'div','key',title)
+if(score!=null)part(label,'span','',score)
+part(line,'strong','',percent(ratio))
 }
 }
-box.append(table)
+function drawGauges(box,rows){
+const group=part(box,'div','gauges')
+rows.forEach(([title,value,ratio,detail],i)=>{
+const item=part(group,'div','gauge')
+item.style.setProperty('--ink',palette[i])
+const paint=ratio==null?'var(--ink)':'conic-gradient(var(--ink) '+ratio*100+'%, #30496c 0)'
+disc(item,paint,String(value).replace(/(ч|h) /,'$1\n'))
+part(item,'div','key',title)
+if(detail)part(item,'span','',detail)
+})
 }
 function show(dir=0,offset=0){
 let old=pos>=split
@@ -765,7 +808,6 @@ $('#gift').hidden=pos!==0&&pos!==split
 
 
 let [label,value,desc,m,asset]=slides[pos],last=pos===summaryIndex
-put('chapter',pos>=summaryIndex||pos===split||asset?.wrap?'':old?'02  /  '+tr('За всё время','All time'):'01  /  '+year)
 $('#page').classList.toggle('wrap',!!asset?.wrap)
 drawBoard(asset);mediaFor(asset);put('label',label);put('value',value);put('desc',desc)
 const meter=$('#steps'),layout=split+':'+slides.length
@@ -780,7 +822,7 @@ el.setAttribute('aria-label',i<pos?(i+1)+' '+slides[i][0]:String(i+1))
 })
 meter.children[0].style.setProperty('--fill',Math.min(1,(pos+1)/split))
 meter.children[1].style.setProperty('--fill',Math.max(0,(pos+1-split)/(slides.length-split)))
-$('#chart').innerHTML=m?m.map((v,i)=>'<b style="height:'+Math.max(1,v/Math.max(...m)*100)+'%" title="'+Math.round(v/60)+' '+tr('мин','m').trim()+' · '+percent(v/m.reduce((a,b)=>a+b,0))+'" ><span>'+(i+1)+'</span></b>').join(''):''
+$('#chart').innerHTML=m?m.map((v,i)=>'<b style="height:'+Math.max(1,v/Math.max(...m)*100)+'%" title="'+Math.round(v/60)+' '+tr('мин','m').trim()+', '+percent(v/m.reduce((a,b)=>a+b,0))+'" ><span>'+(i+1)+'</span></b>').join(''):''
 season.hidden=pos!==summaryIndex+1
 if(dir)surface.scrollTop=0
 $('nav').hidden=!last;put('next',tr('Скачать PNG','Save PNG'));resetCopy()
