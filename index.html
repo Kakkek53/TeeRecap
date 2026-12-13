@@ -391,6 +391,14 @@ let lang,D,P,name='',slides=[],pos=0,run=0
 const tr=(a,b)=>lang==='ru'?a:translations[b]?.[codes.indexOf(lang)]??b, put=(id,v)=>$('#'+id).textContent=v
 const firstYear=2013,season=$('#archive')
 const words={"years":["Выбери год","Choose a year","Jahr wählen","Elige un año","Escolha o ano","选择年份","Choisis une année","Wybierz rok","Yıl seç"],"days":["Дни в игре","Days played","Spieltage","Días de juego","Dias de jogo","游戏天数","Jours de jeu","Dni gry","Oynanan günler"],"streak":["Дней подряд","Days in a row","Tage in Folge","Días seguidos","Dias seguidos","连续天数","Jours de suite","Dni z rzędu","Üst üste gün"],"peak":["Самый активный день","Busiest day","Aktivster Tag","Día más activo","Dia mais ativo","最活跃的一天","Jour le plus actif","Najaktywniejszy dzień","En aktif gün"],"debut":["Первая новая карта года","First new map of the year","Erste neue Map des Jahres","Primer mapa nuevo del año","Primeiro mapa novo do ano","年度首张新地图","Première nouvelle carte de l’année","Pierwsza nowa mapa roku","Yılın ilk yeni haritası"],"best":["Больше всего новых карт за день","Most new maps in a day","Meiste neue Maps an einem Tag","Más mapas nuevos en un día","Mais mapas novos em um dia","单日最多新地图","Record de nouvelles cartes en un jour","Najwięcej nowych map w dzień","Bir günde en çok yeni harita"],"author":["Чьи карты ты открывал чаще всего","Top mapper on new maps","Häufigster Mapper neuer Maps","Autor más frecuente","Autor mais frequente","新地图最多的作者","Auteur le plus fréquent","Najczęstszy autor map","En sık görülen haritacı"],"graph":["История поинтов","Points history","Punkteverlauf","Historial de puntos","Histórico de pontos","积分历史","Historique des points","Historia punktów","Puan geçmişi"],"fin":["Всего финишей","Total finishes","Zieleinläufe","Llegadas a meta","Chegadas","通关次数","Arrivées","Ukończenia","Toplam bitiriş"],"repeat":["Повторные прохождения","Repeat finishes","Wiederholungen","Repeticiones","Repetições","重复通关","Arrivées supplémentaires","Powtórne ukończenia","Tekrar bitirişler"],"fast":["Самый быстрый финиш","Fastest finish","Schnellster Abschluss","Final más rápido","Conclusão mais rápida","最快通关","Meilleur temps","Najszybsze ukończenie","En hızlı bitiriş"],"rank":["Место по поинтам","Points rank","Punkteplatzierung","Puesto por puntos","Posição por pontos","积分排名","Classement par points","Miejsce w rankingu","Puan sırası"],"record":["Лучшее место на карте","Best map rank","Beste Platzierung","Mejor puesto en un mapa","Melhor posição em mapa","最佳地图排名","Meilleur classement sur une carte","Najlepsza pozycja na mapie","En iyi harita sırası"],"team":["Лучшее командное место","Best team rank","Beste Teamplatzierung","Mejor puesto en equipo","Melhor posição em equipe","最佳团队排名","Meilleur rang en équipe","Najlepsza pozycja drużyny","En iyi takım sırası"],"progress":["Прогресс по категориям","Category progress","Fortschritt nach Kategorie","Progreso por categoría","Progresso por categoria","分类进度","Progression par catégorie","Postęp kategorii","Kategori ilerlemesi"],"left":["Осталось карт","Maps remaining","Offene Maps","Mapas pendientes","Mapas restantes","未完成地图","Cartes restantes","Pozostałe mapy","Kalan harita"],"next":["А что пройдёшь дальше?","What will you finish next?","Welche Map kommt als Nächstes?","¿Qué mapa sigue?","Qual é o próximo mapa?","下一张挑战哪张地图？","Quelle carte ensuite ?","Która mapa następna?","Sıradaki harita hangisi?"],"server":["Любимый сервер","Favourite server","Lieblingsserver","Servidor favorito","Servidor favorito","常用服务器","Serveur préféré","Ulubiony serwer","Favori sunucu"],"recent":["Последний финиш","Latest finish","Letzter Zieleinlauf","Última llegada","Última chegada","最近通关","Dernière arrivée","Ostatnie ukończenie","Son bitiriş"],"map":["Время на картах","Time by map","Spielzeit je Map","Tiempo por mapa","Tempo por mapa","地图时长","Temps par carte","Czas na mapach","Harita süreleri"],"cat":["Время по категориям","Time by category","Zeit je Kategorie","Tiempo por categoría","Tempo por categoria","分类时长","Temps par catégorie","Czas według kategorii","Kategori süreleri"],"game":["Время по режимам","Time by game type","Zeit je Spielmodus","Tiempo por modo","Tempo por modo","模式时长","Temps par mode","Czas według trybu","Oyun türü süreleri"],"region":["Время по регионам","Time by region","Zeit je Region","Tiempo por región","Tempo por região","地区时长","Temps par région","Czas według regionu","Bölge süreleri"],"top":["Попадания в топ-10","Top 10 finishes","Top-10-Plätze","Puestos en el top 10","Top 10","前十名","Classements dans le top 10","Miejsca w top 10","İlk 10"],"live":["Сейчас","Now","Jetzt","Ahora","Agora","现在","Maintenant","Teraz","Şimdi"],"recentDays":["Последние 365 дней","Last 365 days","Letzte 365 Tage","Últimos 365 días","Últimos 365 dias","过去365天","365 derniers jours","Ostatnie 365 dni","Son 365 gün"]}
+Object.assign(words,{
+modes:['Новые карты по режимам','New maps by mode','Neue Maps je Modus','Mapas nuevos por modo','Novos mapas por modo','各模式新通关地图','Nouvelles cartes par mode','Nowe mapy według trybu','Moda göre yeni haritalar'],
+weekday:['День недели с максимумом новых карт','Top weekday for new maps','Bester Wochentag für neue Maps','Mejor día para mapas nuevos','Melhor dia para novos mapas','新通关地图最多的星期几','Meilleur jour pour les nouvelles cartes','Najlepszy dzień na nowe mapy','En çok yeni harita bitirdiğin gün'],
+rare:['Самая редкая из новых карт','Rarest new map','Seltenste neue Map','Mapa nuevo más raro','Mapa novo mais raro','最少人通关的新地图','Nouvelle carte la plus rare','Najrzadsza nowa mapa','En nadir yeni harita'],
+globalFin:['Финишей у всех игроков за всё время','All-time finishes by all players','Zieleinläufe aller Spieler insgesamt','Finalizaciones históricas de todos los jugadores','Conclusões de todos os jogadores até hoje','所有玩家历史通关总数','Total des arrivées de tous les joueurs','Ukończenia wszystkich graczy ogółem','Tüm oyuncuların toplam bitirişleri'],
+stars:['Пройденные карты по звёздам','Maps finished by star rating','Geschaffte Maps nach Sternen','Mapas completados por estrellas','Mapas concluídos por estrelas','按星级统计已通关地图','Cartes terminées par étoiles','Ukończone mapy według gwiazdek','Yıldızlara göre bitirilen haritalar'],
+share:['Доля всего игрового времени на одной карте','Share of all playtime on one map','Anteil der Gesamtspielzeit auf einer Map','Porcentaje del tiempo total en un mapa','Parcela do tempo total em um mapa','单张地图占总游戏时间的比例','Part du temps total sur une carte','Udział jednej mapy w całym czasie gry','Tek haritada geçen toplam süre oranı']
+})
 const L=k=>words[k][['ru','en',...codes].indexOf(lang)]??words[k][1]
 
 const currentYear=()=>new Date().getFullYear()
@@ -465,7 +473,17 @@ if(D){
 add(tr('Новые карты','New maps'),maps.length,tr('Столько карт ты впервые прошёл в этом году.','Maps you finished for the first time this year.'))
 add(tr('Поинты за год','Points this year'),'+'+pts,tr('Поинты за новые карты по их текущей стоимости.','Points from new maps at their current values.'))
 if(top){
-add(tr('Любимый режим','Favourite mode'),mode,tr('Больше всего новых карт в этом режиме: ','Most new maps in this mode: ')+counts[mode])
+const modes=Object.entries(counts).sort((a,b)=>b[1]-a[1])
+const shown=modes.slice(0,6)
+const caption=shown.length<modes.length?'Top 6 · '+shown.reduce((sum,[,n])=>sum+n,0)+' / '+maps.length:''
+add('',L('modes'),caption,null,shown.length>=3?{radar:shown}:{table:shown.map(([k,n])=>[k,n,n/counts[mode]])})
+const weekdays=Array(7).fill(0)
+for(const m of maps)weekdays[new Date(m.first_finish*1000).getDay()]++
+const high=Math.max(...weekdays)
+if(high>1){
+const leaders=weekdays.flatMap((n,i)=>n===high?[new Date(2023,0,1+i).toLocaleDateString(lang,{weekday:'long'})]:[])
+add(L('weekday'),leaders.join(' · '),tr('Новые карты','New maps')+' × '+high)
+}
 add(tr('За эту карту ты получил больше всего поинтов за год','Your highest scoring map this year'),top.map,'',null,{map:top.map})}}
 if(peak)add(tr('Пик активности','Peak activity'),new Date(year,months.indexOf(peak),1).toLocaleString(tr('ru','en'),{month:'long'}),hours(peak),months)
 if(mode)add(yearly('Твой стиль {year}','Your style {year}'),counts[mode]*2>maps.length?tr('Специалист ','Specialist ')+mode:tr('Исследователь','Explorer'),tr('Режимов с новыми картами: ','Modes with new maps: ')+Object.keys(counts).length)
@@ -489,6 +507,8 @@ if(author)authors.set(author,(authors.get(author)||0)+1)
 }
 const earliest=maps.slice().sort((a,b)=>a.first_finish-b.first_finish)[0]
 if(earliest)add(L('debut'),earliest.map,finishAt(earliest.first_finish*1000),null,{map:earliest.map})
+const rare=maps.filter(m=>m.total_finishes>0).sort((a,b)=>a.total_finishes-b.total_finishes)[0]
+if(rare&&maps.length>1)add(L('rare'),rare.map,L('globalFin')+' · '+rare.total_finishes.toLocaleString(lang),null,{map:rare.map})
 const bestDay=[...byDay].sort((a,b)=>b[1]-a[1])[0]
 if(bestDay?.[1]>1)add(L('best'),bestDay[1],date(bestDay[0]))
 const author=[...authors].sort((a,b)=>b[1]-a[1])[0]
@@ -568,6 +588,17 @@ for(const [field,key] of [['maps','map'],['gametypes','game'],['categories','cat
 const rows=(P?.['most_played_'+field]||[]).filter(r=>r.seconds_played>0).sort((a,b)=>b.seconds_played-a.seconds_played).slice(0,4)
 if(rows.length)add('',L(key),'',null,{table:rows.map(r=>[r.map_name||r.key,hours(r.seconds_played),r.seconds_played/rows[0].seconds_played])})
 }
+const totalTime=P?.general_activity?.total_seconds_played
+const mainMap=P?.most_played_maps?.slice().sort((a,b)=>b.seconds_played-a.seconds_played)[0]
+if(mainMap?.map_name&&mainMap.seconds_played>0&&mainMap.seconds_played<=totalTime){
+const percent=new Intl.NumberFormat(lang,{style:'percent',maximumSignificantDigits:3})
+add(L('share'),percent.format(mainMap.seconds_played/totalTime),mainMap.map_name+' · '+hours(mainMap.seconds_played),null,{map:mainMap.map_name})
+}
+const stars=Array(5).fill(0)
+for(const {map} of P?.finishes||[]){
+if(Number.isInteger(map?.stars)&&map.stars>=1&&map.stars<=5)stars[map.stars-1]++
+}
+if(Math.max(...stars))add('',L('stars'),'',null,{table:stars.map((n,i)=>['★'.repeat(i+1),n,n/Math.max(...stars)])})
 const progress=(P?.completion_progress||[]).filter(r=>r.maps_total&&r.maps_finished).sort((a,b)=>b.maps_finished/b.maps_total-a.maps_finished/a.maps_total)
 if(progress.length)add('',L('progress'),'',null,{table:progress.slice(0,4).map(r=>[r.category,r.maps_finished+' / '+r.maps_total,r.maps_finished/r.maps_total])})
 if(P?.all_top_10s?.length)add(L('top'),P.all_top_10s.length,'')
@@ -600,12 +631,48 @@ add('',name,'')
 if(season.children.length>1)add('',L('years'),'')
 pos=Math.min(pos,slides.length-1)
 show()}
+function drawRadar(box,rows){
+const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+svg.setAttribute('viewBox','-220 -180 440 360')
+svg.setAttribute('role','img')
+svg.setAttribute('aria-label',rows.map(row=>row.join(' ')).join(', '))
+svg.style.width='min(100%, 68svh, 580px)'
+const node=(tag,attrs)=>{
+const el=document.createElementNS(svg.namespaceURI,tag)
+for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v)
+svg.append(el)
+return el
+}
+const at=(i,r)=>{
+const angle=i*2*Math.PI/rows.length
+return [Math.sin(angle)*r,-Math.cos(angle)*r]
+}
+const ring=radius=>rows.map(([,n],i)=>at(i,radius(n)).join(',')).join(' ')
+for(const r of [28,56,84,112])node('polygon',{points:ring(()=>r),fill:'#68ceff0d',stroke:'#b1ebff66'})
+rows.forEach((_,i)=>{
+const [x2,y2]=at(i,112)
+node('line',{x2,y2,stroke:'#b1ebff66'})
+})
+const radius=n=>112*n/rows[0][1]
+node('polygon',{points:ring(radius),fill:'#49d8ff55',stroke:'#82ebff','stroke-width':3})
+rows.forEach(([mode,n],i)=>{
+const [cx,cy]=at(i,radius(n))
+node('circle',{cx,cy,r:5,fill:'#ffcf77',stroke:'#163757','stroke-width':2})
+const [x,y]=at(i,148)
+const label=node('text',{x,y:y-3,fill:'white','text-anchor':'middle','font-size':18,'font-weight':800})
+label.textContent=mode
+if(mode.length>7){label.setAttribute('textLength',102);label.setAttribute('lengthAdjust','spacingAndGlyphs')}
+node('text',{x,y:y+21,fill:'#ffcf77','text-anchor':'middle','font-size':23,'font-weight':900}).textContent=n
+})
+box.append(svg)
+}
 function drawBoard(asset){
 const box=$('#board')
 box.replaceChildren()
-box.hidden=!(asset?.table||asset?.pair)
-$('#page').classList.toggle('ranked',!!asset?.table)
+box.hidden=!(asset?.table||asset?.pair||asset?.radar)
+$('#page').classList.toggle('ranked',!!(asset?.table||asset?.radar))
 if(box.hidden)return
+if(asset.radar)return drawRadar(box,asset.radar)
 if(asset.pair){
 box.innerHTML='<div class="compare"><strong></strong><svg viewBox="0 0 52 38" aria-hidden="true"><path d="M5 19h41M33 6l13 13-13 13" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><strong></strong><span></span><span></span></div>'
 asset.pair.forEach(([value,date],i)=>{
