@@ -63,6 +63,18 @@ body.mapped #story h1{text-shadow:0 4px 16px #041125}
 #media img{display:block;max-width:90%;width:min(360px,49vh);border-radius:16px;box-shadow:0 8px 32px #0006;pointer-events:none}
 #media figure{margin:0;width:min(43%,27vh,240px);overflow-wrap:anywhere}#media figcaption{font-size:15px;color:#c5eaff}body.play #media canvas{position:static;width:100%;height:auto;opacity:1;filter:drop-shadow(0 10px 10px #0005)}
 #desc{white-space:pre-line}
+#chapter:not(:empty){font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#9ceaff;font-size:14px;margin-bottom:18px}
+.archive #chapter:not(:empty){color:#ffcf77}
+#story #page.wrap h1{font-size:clamp(64px,12vh,116px);color:#ffcf77;margin:0}
+#board .pct{display:inline-block;margin-left:12px;min-width:4em;color:white;font-size:.86em}
+.donut{position:relative;width:min(30svh,240px);margin:auto;display:grid;place-items:center}
+.donut svg{width:100%;fill:none;stroke-width:11}
+.donut strong{position:absolute;font-size:clamp(24px,5svh,42px);color:#ffcf77}
+.rest{margin-top:12px;font-weight:800}
+@media(max-width:540px){
+#board .pct{display:block}
+#board :is(th,td){padding-block:10px}
+}
 @media(max-width:800px){#brand img{width:62px}#home h1{font-size:clamp(52px,16vw,100px)}}
 
 #story h1:empty{display:none}
@@ -211,7 +223,7 @@ body.play .track{height:9px}
 <form novalidate><input required aria-describedby="nickError" aria-label="DDNet nickname" maxlength="32" autocomplete="off" placeholder="Ник в DDNet"><button class="primary" id="go"></button></form>
 <output id="nickError" role="status"></output></section>
 <section id="loading" hidden role="status"><svg viewBox="-50 -50 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path transform="rotate(0)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(60)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(120)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(180)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(240)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/><path transform="rotate(300)" d="M0 0V-45M-11-34L0-24 11-34M0-15L13-7.5"/></svg><span id="loadingText"></span></section>
-<section hidden id="story" aria-live="polite"><div id="page"><img id="gift" src="logo.webp" alt="" hidden><small id="label"></small><h1 id="value"></h1><p id="desc"></p><div id="board" hidden></div><div id="media"></div><div id="chart"></div><div id="archive" hidden></div><div id="results" hidden></div></div><nav hidden><button id="next" class="primary"></button><button id="share"></button></nav></section></main>
+<section hidden id="story" aria-live="polite"><div id="page"><div id="chapter"></div><img id="gift" src="logo.webp" alt="" hidden><small id="label"></small><h1 id="value"></h1><p id="desc"></p><div id="board" hidden></div><div id="media"></div><div id="chart"></div><div id="archive" hidden></div><div id="results" hidden></div></div><nav hidden><button id="next" class="primary"></button><button id="share"></button></nav></section></main>
 </article>
 <script src="qrcode.js"></script>
 <script>
@@ -392,6 +404,14 @@ const tr=(a,b)=>lang==='ru'?a:translations[b]?.[codes.indexOf(lang)]??b, put=(id
 const firstYear=2013,season=$('#archive')
 const words={"years":["Выбери год","Choose a year","Jahr wählen","Elige un año","Escolha o ano","选择年份","Choisis une année","Wybierz rok","Yıl seç"],"days":["Дни в игре","Days played","Spieltage","Días de juego","Dias de jogo","游戏天数","Jours de jeu","Dni gry","Oynanan günler"],"streak":["Дней подряд","Days in a row","Tage in Folge","Días seguidos","Dias seguidos","连续天数","Jours de suite","Dni z rzędu","Üst üste gün"],"peak":["Самый активный день","Busiest day","Aktivster Tag","Día más activo","Dia mais ativo","最活跃的一天","Jour le plus actif","Najaktywniejszy dzień","En aktif gün"],"debut":["Первая новая карта года","First new map of the year","Erste neue Map des Jahres","Primer mapa nuevo del año","Primeiro mapa novo do ano","年度首张新地图","Première nouvelle carte de l’année","Pierwsza nowa mapa roku","Yılın ilk yeni haritası"],"best":["Больше всего новых карт за день","Most new maps in a day","Meiste neue Maps an einem Tag","Más mapas nuevos en un día","Mais mapas novos em um dia","单日最多新地图","Record de nouvelles cartes en un jour","Najwięcej nowych map w dzień","Bir günde en çok yeni harita"],"author":["Чьи карты ты открывал чаще всего","Top mapper on new maps","Häufigster Mapper neuer Maps","Autor más frecuente","Autor mais frequente","新地图最多的作者","Auteur le plus fréquent","Najczęstszy autor map","En sık görülen haritacı"],"graph":["История поинтов","Points history","Punkteverlauf","Historial de puntos","Histórico de pontos","积分历史","Historique des points","Historia punktów","Puan geçmişi"],"fin":["Всего финишей","Total finishes","Zieleinläufe","Llegadas a meta","Chegadas","通关次数","Arrivées","Ukończenia","Toplam bitiriş"],"repeat":["Повторные прохождения","Repeat finishes","Wiederholungen","Repeticiones","Repetições","重复通关","Arrivées supplémentaires","Powtórne ukończenia","Tekrar bitirişler"],"fast":["Самый быстрый финиш","Fastest finish","Schnellster Abschluss","Final más rápido","Conclusão mais rápida","最快通关","Meilleur temps","Najszybsze ukończenie","En hızlı bitiriş"],"rank":["Место по поинтам","Points rank","Punkteplatzierung","Puesto por puntos","Posição por pontos","积分排名","Classement par points","Miejsce w rankingu","Puan sırası"],"record":["Лучшее место на карте","Best map rank","Beste Platzierung","Mejor puesto en un mapa","Melhor posição em mapa","最佳地图排名","Meilleur classement sur une carte","Najlepsza pozycja na mapie","En iyi harita sırası"],"team":["Лучшее командное место","Best team rank","Beste Teamplatzierung","Mejor puesto en equipo","Melhor posição em equipe","最佳团队排名","Meilleur rang en équipe","Najlepsza pozycja drużyny","En iyi takım sırası"],"progress":["Прогресс по категориям","Category progress","Fortschritt nach Kategorie","Progreso por categoría","Progresso por categoria","分类进度","Progression par catégorie","Postęp kategorii","Kategori ilerlemesi"],"left":["Осталось карт","Maps remaining","Offene Maps","Mapas pendientes","Mapas restantes","未完成地图","Cartes restantes","Pozostałe mapy","Kalan harita"],"next":["А что пройдёшь дальше?","What will you finish next?","Welche Map kommt als Nächstes?","¿Qué mapa sigue?","Qual é o próximo mapa?","下一张挑战哪张地图？","Quelle carte ensuite ?","Która mapa następna?","Sıradaki harita hangisi?"],"server":["Любимый сервер","Favourite server","Lieblingsserver","Servidor favorito","Servidor favorito","常用服务器","Serveur préféré","Ulubiony serwer","Favori sunucu"],"recent":["Последний финиш","Latest finish","Letzter Zieleinlauf","Última llegada","Última chegada","最近通关","Dernière arrivée","Ostatnie ukończenie","Son bitiriş"],"map":["Время на картах","Time by map","Spielzeit je Map","Tiempo por mapa","Tempo por mapa","地图时长","Temps par carte","Czas na mapach","Harita süreleri"],"cat":["Время по категориям","Time by category","Zeit je Kategorie","Tiempo por categoría","Tempo por categoria","分类时长","Temps par catégorie","Czas według kategorii","Kategori süreleri"],"game":["Время по режимам","Time by game type","Zeit je Spielmodus","Tiempo por modo","Tempo por modo","模式时长","Temps par mode","Czas według trybu","Oyun türü süreleri"],"region":["Время по регионам","Time by region","Zeit je Region","Tiempo por región","Tempo por região","地区时长","Temps par région","Czas według regionu","Bölge süreleri"],"top":["Попадания в топ-10","Top 10 finishes","Top-10-Plätze","Puestos en el top 10","Top 10","前十名","Classements dans le top 10","Miejsca w top 10","İlk 10"],"live":["Сейчас","Now","Jetzt","Ahora","Agora","现在","Maintenant","Teraz","Şimdi"],"recentDays":["Последние 365 дней","Last 365 days","Letzte 365 Tage","Últimos 365 días","Últimos 365 dias","过去365天","365 derniers jours","Ostatnie 365 dni","Son 365 gün"]}
 Object.assign(words,{
+chapter:['Твои достижения за всё время','Your all-time achievements','Deine bisherigen Erfolge','Todos tus logros','Todas as tuas conquistas','你的历年成就','Toutes tes réussites','Wszystkie twoje osiągnięcia','Tüm başarıların'],
+others:['Остальные карты','All other maps','Alle anderen Maps','Demás mapas','Outros mapas','其他地图','Autres cartes','Pozostałe mapy','Diğer haritalar'],
+homeMap:['Твой второй дом','Your home away from home','Dein zweites Zuhause','Tu segundo hogar','Tua segunda casa','你的第二个家','Ta deuxième maison','Twój drugi dom','İkinci evin'],
+wrap:['Вот каким был твой','That was your','Das war dein Jahr','Así fue tu','Assim foi o teu','回顾你的','Voici ton année','To był twój rok','İşte senin yılın'],
+careerMaps:['твоей коллекции карт','of all distinct maps you’ve finished','aller von dir geschafften Maps','de todos los mapas que completaste','dos mapas que já concluíste','占历年通关地图的比例','des cartes que tu as terminées','wszystkich ukończonych przez ciebie map','bitirdiğin tüm haritaların oranı'],
+yearTime:['от времени в игре за год','of this year’s playtime','der Spielzeit des Jahres','del tiempo jugado ese año','do tempo de jogo do ano','占全年游戏时间','du temps de jeu annuel','czasu gry w tym roku','yıllık oyun süresinin payı'],
+allTimeShare:['от всего времени в игре','of all your playtime','deiner gesamten Spielzeit','del tiempo total de juego','do tempo total de jogo','占总游戏时间','du temps de jeu total','całego czasu gry','toplam oyun sürenin payı'],
+
 modes:['Новые карты по режимам','New maps by mode','Neue Maps je Modus','Mapas nuevos por modo','Novos mapas por modo','各模式新通关地图','Nouvelles cartes par mode','Nowe mapy według trybu','Moda göre yeni haritalar'],
 weekday:['День недели с максимумом новых карт','Top weekday for new maps','Bester Wochentag für neue Maps','Mejor día para mapas nuevos','Melhor dia para novos mapas','新通关地图最多的星期几','Meilleur jour pour les nouvelles cartes','Najlepszy dzień na nowe mapy','En çok yeni harita bitirdiğin gün'],
 rare:['Самая редкая из новых карт','Rarest new map','Seltenste neue Map','Mapa nuevo más raro','Mapa novo mais raro','最少人通关的新地图','Nouvelle carte la plus rare','Najrzadsza nowa mapa','En nadir yeni harita'],
@@ -454,7 +474,20 @@ const plural=new Intl.PluralRules(lang).select(n)
 return n+' '+({ru:forms[plural],de:n===1?'Punkt':'Punkte',es:n===1?'punto':'puntos',pt:n===1?'ponto':'pontos',zh:'积分',fr:n>1?'points':'point',pl:({one:'punkt',few:'punkty'})[plural]||'punktów',tr:'puan',en:n===1?'point':'points'})[lang]
 }
 let groups=[],copyTimer,summaryIndex
+function percent(ratio){
+const rounded=Math.round(ratio*1000)
+if(ratio>0&&rounded===0)return '<'+percentFormat.format(.001)
+if(ratio<1&&rounded===1000)return '>'+percentFormat.format(.999)
+return percentFormat.format(ratio)
+}
+let percentFormat
 function build(){
+percentFormat=new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:1})
+const totalTime=P?.general_activity?.total_seconds_played
+const career=Object.values(D?.types||{}).flatMap(t=>Object.entries(t.maps)).filter(([,v])=>v.finishes>0)
+const careerFinishes=career.reduce((sum,[,v])=>sum+v.finishes,0)
+const share=(n,total,label)=>n>0&&n<=total?'\n'+percent(n/total)+' '+label:''
+
 slides=[];let add=(...args)=>slides.push(args)
 const from=new Date(year,0,1).getTime()/1000,until=new Date(year+1,0,1).getTime()/1000
 let maps=[],counts={},months=Array(12).fill(0)
@@ -467,25 +500,28 @@ const partial=recordsByMonth.length<(year===currentYear()?new Date().getMonth()+
 for(let m of recordsByMonth)months[+m.year_month.slice(5)-1]+=m.seconds_played
 let hours=s=>Math.floor(s/3600)+tr(' ч ','h ')+Math.floor(s%3600/60)+tr(' мин','m'),time=hours(months.reduce((a,b)=>a+b)),peak=Math.max(...months)
 
+const yearTime=months.reduce((a,b)=>a+b)
 add('',name,tr('Твой год в DDNet','Your year in DDNet')+' '+year+(partial||!D?tr('\nЧасть данных недоступна','\nPartial results'):''))
-if(recordsByMonth.length)add(tr('Время в игре','Playtime'),time,tr('Столько времени ты провёл в игре на всех серверах.','Your playtime across all servers.'))
+if(recordsByMonth.length)add(tr('Время в игре','Playtime'),time,share(yearTime,totalTime,L('allTimeShare')).trim()||tr('Столько времени ты провёл в игре на всех серверах.','Your playtime across all servers.'))
 if(D){
-add(tr('Новые карты','New maps'),maps.length,tr('Столько карт ты впервые прошёл в этом году.','Maps you finished for the first time this year.'))
-add(tr('Поинты за год','Points this year'),'+'+pts,tr('Поинты за новые карты по их текущей стоимости.','Points from new maps at their current values.'))
+add(tr('Новые карты','New maps'),maps.length,tr('Столько карт ты впервые прошёл в этом году.','Maps you finished for the first time this year.')+share(maps.length,career.length,L('careerMaps')))
+add(tr('Поинты за год','Points this year'),'+'+pts,lang==='ru'&&pts>0&&pts<=D.points?.points?
+'Новые карты этого года принесли тебе '+percent(pts/D.points.points)+' всех твоих поинтов.':
+tr('Поинты за новые карты по их текущей стоимости.','Points from new maps at their current values.')+share(pts,D.points?.points,tr('Всего поинтов','Total points')))
 if(top){
 const modes=Object.entries(counts).sort((a,b)=>b[1]-a[1])
-const shown=modes.slice(0,6)
+const shown=modes.slice(0,6).map(([k,n])=>[k,n,percent(n/maps.length)])
 const caption=shown.length<modes.length?'Top 6 · '+shown.reduce((sum,[,n])=>sum+n,0)+' / '+maps.length:''
-add('',L('modes'),caption,null,shown.length>=3?{radar:shown}:{table:shown.map(([k,n])=>[k,n,n/counts[mode]])})
+add('',L('modes'),caption,null,shown.length>=3?{radar:shown}:{table:shown.map(([k,n])=>[k,n,n/maps.length])})
 const weekdays=Array(7).fill(0)
 for(const m of maps)weekdays[new Date(m.first_finish*1000).getDay()]++
 const high=Math.max(...weekdays)
 if(high>1){
 const leaders=weekdays.flatMap((n,i)=>n===high?[new Date(2023,0,1+i).toLocaleDateString(lang,{weekday:'long'})]:[])
-add(L('weekday'),leaders.join(' · '),tr('Новые карты','New maps')+' × '+high)
+add(L('weekday'),leaders.join(' · '),tr('Новые карты','New maps')+' × '+high+' · '+percent(high/maps.length))
 }
-add(tr('За эту карту ты получил больше всего поинтов за год','Your highest scoring map this year'),top.map,'',null,{map:top.map})}}
-if(peak)add(tr('Пик активности','Peak activity'),new Date(year,months.indexOf(peak),1).toLocaleString(tr('ru','en'),{month:'long'}),hours(peak),months)
+add(tr('За эту карту ты получил больше всего поинтов за год','Your highest scoring map this year'),top.map,pointsText(top.points)+share(top.points,pts,tr('поинтов за год','Points this year')),null,{map:top.map})}}
+if(peak)add(tr('Пик активности','Peak activity'),new Date(year,months.indexOf(peak),1).toLocaleString(tr('ru','en'),{month:'long'}),hours(peak)+share(peak,yearTime,L('yearTime')),months)
 if(mode)add(yearly('Твой стиль {year}','Your style {year}'),counts[mode]*2>maps.length?tr('Специалист ','Specialist ')+mode:tr('Исследователь','Explorer'),tr('Режимов с новыми картами: ','Modes with new maps: ')+Object.keys(counts).length)
 
 // Calendar buckets from the APIs already represent dates, not instants.
@@ -510,7 +546,7 @@ if(earliest)add(L('debut'),earliest.map,finishAt(earliest.first_finish*1000),nul
 const rare=maps.filter(m=>m.total_finishes>0).sort((a,b)=>a.total_finishes-b.total_finishes)[0]
 if(rare&&maps.length>1)add(L('rare'),rare.map,L('globalFin')+' · '+rare.total_finishes.toLocaleString(lang),null,{map:rare.map})
 const bestDay=[...byDay].sort((a,b)=>b[1]-a[1])[0]
-if(bestDay?.[1]>1)add(L('best'),bestDay[1],date(bestDay[0]))
+if(bestDay?.[1]>1)add(L('best'),bestDay[1],date(bestDay[0])+share(bestDay[1],maps.length,tr('новых карт за год','New maps')))
 const author=[...authors].sort((a,b)=>b[1]-a[1])[0]
 if(author?.[1]>1)add(L('author'),author[0],tr('Новые карты','New maps')+' '+author[1])
 const days=(D?.activity||[]).filter(d=>d.date.startsWith(year+'-')).sort((a,b)=>a.date.localeCompare(b.date))
@@ -532,9 +568,17 @@ if(busiest?.hours_played)add(L('peak'),date(busiest.date),hours(busiest.hours_pl
 const graph=(P?.points_graph||[]).filter(r=>r.date.startsWith(year+'-')).sort((a,b)=>a.date.localeCompare(b.date))
 if(graph.length>1)add(L('graph'),'','',null,{pair:[graph[0],graph.at(-1)].map(r=>[r.points,date(r.date)])})
 
+const highlights=[
+yearTime&&[tr('Время в игре','Playtime'),time],
+maps.length&&[tr('Новые карты','New maps'),maps.length],
+pts&&[tr('Поинты','Points'),'+'+pts],
+longest>1&&[L('streak'),longest]
+].filter(Boolean)
+if(highlights.length>=2)add(L('wrap'),year,lang==='ru'?name+', дальше — вся твоя история в DDNet':name,null,{table:highlights,wrap:true})
 split=slides.length
-add('',tr('А помнишь…','Remember…'),tr('С какой карты всё началось?','Which map started it all?'))
 const first=D?.first_finish
+const debut=first?.timestamp?new Date(first.timestamp*1000).getFullYear():null
+add(debut&&debut!==currentYear()?debut+' — '+currentYear():'',L('chapter'),first?.map?tr('С какой карты всё началось?','Which map started it all?'):name)
 let totalMaps,replayed
 if(first?.timestamp&&first.map)add(tr('Твой первый финиш','Your first finish'),first.map,finishAt(first.timestamp*1000)+(first.time?'\n'+({ru:'Время прохождения',en:'Run time',de:'Laufzeit',es:'Duración',pt:'Duração',fr:'Durée',pl:'Czas przejścia',zh:'通关用时',tr:'Bitirme süresi'})[lang]+' '+Math.floor(first.time/60)+':'+String(Math.floor(first.time%60)).padStart(2,'0'):''),null,{map:first.map})
 const records=(P?.recent_player_info||[]).filter(r=>r.last_seen).sort((a,b)=>a.last_seen.localeCompare(b.last_seen))
@@ -550,17 +594,17 @@ else add(tr('Недавние кланы','Recent clans'),firstRow[key],date(fir
 }
 if(P?.general_activity?.total_seconds_played)add(tr('Всё время в игре','Total playtime'),hours(P.general_activity.total_seconds_played),'')
 if(D?.types){
-const all=Object.values(D.types).flatMap(t=>Object.entries(t.maps)).filter(([,v])=>v.finishes>0)
+const all=career
 const favorite=all.sort((a,b)=>b[1].finishes-a[1].finishes)[0]
 totalMaps=all.length;replayed=favorite?.[0]
-if(favorite)add(tr('Сюда ты возвращался чаще всего','Your most replayed map'),favorite[0],tr('Финишей: ','Finishes: ')+favorite[1].finishes,null,{map:favorite[0]})
+if(favorite)add(tr('Сюда ты возвращался чаще всего','Your most replayed map'),favorite[0],tr('Финишей: ','Finishes: ')+favorite[1].finishes+share(favorite[1].finishes,careerFinishes,lang==='ru'?'всех твоих финишей':L('fin')),null,{map:favorite[0]})
 add(tr('За всё время','All time'),all.length,tr('Пройдено разных карт','Distinct maps finished')+'\n'+pointsText(D.points?.points||0))}
 let team=D?.favorite_partners?.length?D.favorite_partners:P?.favourite_teammates
 if(team?.length){add(tr('Напарник за всё время','Teammate all time'),team[0].name,tr('Совместных финишей: ','Shared finishes: ')+(team[0].finishes??team[0].ranks_together))
 if(team.length>1)add(tr('Твоя команда за всё время','Your team all time'),team.slice(0,3).map(v=>v.name).join(', '),tr('Топ по совместным финишам','Most shared finishes'))}
-const completed=D?Object.values(D.types).flatMap(t=>Object.entries(t.maps)).filter(([,v])=>v.finishes>0):(P?.finishes||[]).map(r=>[r.map?.map,r])
+const completed=D?career:(P?.finishes||[]).map(r=>[r.map?.map,r])
 const finishes=completed.reduce((sum,[,v])=>sum+(v.finishes||0),0)
-if(finishes)add(L('fin'),finishes,L('repeat')+' '+(finishes-completed.length))
+if(finishes)add(L('fin'),finishes,L('repeat')+' '+(finishes-completed.length)+' · '+percent((finishes-completed.length)/finishes))
 for(const [field,key] of [['time','fast'],['rank','record'],['team_rank','team']]){
 const best=completed.filter(([,v])=>v[field]>0).sort((a,b)=>a[1][field]-b[1][field])[0]
 if(!best)continue
@@ -586,19 +630,20 @@ if(rolling.some(r=>r?.points>0))add('',tr('Поинты','Points'),'',null,{tabl
 if(D?.hours_played_past_365_days)add(L('recentDays'),hours(D.hours_played_past_365_days*3600),tr('Время в игре','Playtime'))
 for(const [field,key] of [['maps','map'],['gametypes','game'],['categories','cat'],['locations','region']]){
 const rows=(P?.['most_played_'+field]||[]).filter(r=>r.seconds_played>0).sort((a,b)=>b.seconds_played-a.seconds_played).slice(0,4)
-if(rows.length)add('',L(key),'',null,{table:rows.map(r=>[r.map_name||r.key,hours(r.seconds_played),r.seconds_played/rows[0].seconds_played])})
+if(!rows.length)continue
+const leader=rows[0]
+const valid=rows.reduce((sum,r)=>sum+r.seconds_played,0)<=totalTime
+if(field==='maps'&&valid&&leader.map_name){
+add(L('homeMap'),leader.map_name,hours(leader.seconds_played)+(lang==='ru'?' на одной карте':''),null,{map:leader.map_name,ring:leader.seconds_played/totalTime})
 }
-const totalTime=P?.general_activity?.total_seconds_played
-const mainMap=P?.most_played_maps?.slice().sort((a,b)=>b.seconds_played-a.seconds_played)[0]
-if(mainMap?.map_name&&mainMap.seconds_played>0&&mainMap.seconds_played<=totalTime){
-const percent=new Intl.NumberFormat(lang,{style:'percent',maximumSignificantDigits:3})
-add(L('share'),percent.format(mainMap.seconds_played/totalTime),mainMap.map_name+' · '+hours(mainMap.seconds_played),null,{map:mainMap.map_name})
+add('',L(key),valid?L('allTimeShare'):'',null,{table:rows.map(r=>[r.map_name||r.key,hours(r.seconds_played),valid?r.seconds_played/totalTime:null])})
 }
 const stars=Array(5).fill(0)
 for(const {map} of P?.finishes||[]){
 if(Number.isInteger(map?.stars)&&map.stars>=1&&map.stars<=5)stars[map.stars-1]++
 }
-if(Math.max(...stars))add('',L('stars'),'',null,{table:stars.map((n,i)=>['★'.repeat(i+1),n,n/Math.max(...stars)])})
+const rated=stars.reduce((a,b)=>a+b,0)
+if(rated)add('',L('stars'),'',null,{table:stars.map((n,i)=>['★'.repeat(i+1),n,n/rated])})
 const progress=(P?.completion_progress||[]).filter(r=>r.maps_total&&r.maps_finished).sort((a,b)=>b.maps_finished/b.maps_total-a.maps_finished/a.maps_total)
 if(progress.length)add('',L('progress'),'',null,{table:progress.slice(0,4).map(r=>[r.category,r.maps_finished+' / '+r.maps_total,r.maps_finished/r.maps_total])})
 if(P?.all_top_10s?.length)add(L('top'),P.all_top_10s.length,'')
@@ -655,23 +700,34 @@ node('line',{x2,y2,stroke:'#b1ebff66'})
 })
 const radius=n=>112*n/rows[0][1]
 node('polygon',{points:ring(radius),fill:'#49d8ff55',stroke:'#82ebff','stroke-width':3})
-rows.forEach(([mode,n],i)=>{
+box.append(svg)
+rows.forEach(([mode,n,pct],i)=>{
 const [cx,cy]=at(i,radius(n))
 node('circle',{cx,cy,r:5,fill:'#ffcf77',stroke:'#163757','stroke-width':2})
 const [x,y]=at(i,148)
-const label=node('text',{x,y:y-3,fill:'white','text-anchor':'middle','font-size':18,'font-weight':800})
+const tx=x*1.08
+const label=node('text',{x:tx,y:y-3,fill:'white','text-anchor':'middle','font-size':18,'font-weight':800})
 label.textContent=mode
 if(mode.length>7){label.setAttribute('textLength',102);label.setAttribute('lengthAdjust','spacingAndGlyphs')}
-node('text',{x,y:y+21,fill:'#ffcf77','text-anchor':'middle','font-size':23,'font-weight':900}).textContent=n
+const stat=node('text',{x:tx,y:y+21,fill:'#ffcf77','text-anchor':'middle','font-size':17,'font-weight':900})
+stat.textContent=n+' · '+pct
+if(stat.getComputedTextLength()>108){stat.setAttribute('textLength',108);stat.setAttribute('lengthAdjust','spacingAndGlyphs')}
 })
-box.append(svg)
 }
 function drawBoard(asset){
 const box=$('#board')
 box.replaceChildren()
-box.hidden=!(asset?.table||asset?.pair||asset?.radar)
+box.hidden=!(asset?.table||asset?.pair||asset?.radar||asset?.ring)
 $('#page').classList.toggle('ranked',!!(asset?.table||asset?.radar))
 if(box.hidden)return
+if(asset.ring){
+box.innerHTML='<div class="donut"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" stroke="#7186a4"/><circle cx="60" cy="60" r="52" stroke="#ffcf77" pathLength="100" transform="rotate(-90 60 60)"/></svg><strong></strong></div><div class="rest"></div>'
+const arc=box.querySelector('circle:last-child')
+arc.setAttribute('stroke-dasharray',asset.ring*100+' 100')
+box.querySelector('strong').textContent=percent(asset.ring)
+box.querySelector('.rest').textContent=L('others')+' · '+percent(1-asset.ring)
+return
+}
 if(asset.radar)return drawRadar(box,asset.radar)
 if(asset.pair){
 box.innerHTML='<div class="compare"><strong></strong><svg viewBox="0 0 52 38" aria-hidden="true"><path d="M5 19h41M33 6l13 13-13 13" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><strong></strong><span></span><span></span></div>'
@@ -686,8 +742,13 @@ table.setAttribute('aria-labelledby','value')
 for(const [title,score,ratio] of asset.table){
 const row=table.insertRow(),key=document.createElement('th')
 key.scope='row';key.textContent=title;row.append(key)
-row.insertCell().textContent=score
+const cell=row.insertCell()
+cell.textContent=score
 if(ratio!=null){
+const pct=document.createElement('span')
+pct.className='pct'
+pct.textContent=percent(ratio)
+cell.append(pct)
 row.style.setProperty('--amount',Math.min(100,100*ratio)+'%')
 row.classList.toggle('complete',ratio>=1)
 }
@@ -704,6 +765,8 @@ $('#gift').hidden=pos!==0&&pos!==split
 
 
 let [label,value,desc,m,asset]=slides[pos],last=pos===summaryIndex
+put('chapter',pos>=summaryIndex||pos===split||asset?.wrap?'':old?'02  /  '+tr('За всё время','All time'):'01  /  '+year)
+$('#page').classList.toggle('wrap',!!asset?.wrap)
 drawBoard(asset);mediaFor(asset);put('label',label);put('value',value);put('desc',desc)
 const meter=$('#steps'),layout=split+':'+slides.length
 if(meter.dataset.layout!==layout){
@@ -717,7 +780,7 @@ el.setAttribute('aria-label',i<pos?(i+1)+' '+slides[i][0]:String(i+1))
 })
 meter.children[0].style.setProperty('--fill',Math.min(1,(pos+1)/split))
 meter.children[1].style.setProperty('--fill',Math.max(0,(pos+1-split)/(slides.length-split)))
-$('#chart').innerHTML=m?m.map((v,i)=>'<b style="height:'+Math.max(1,v/Math.max(...m)*100)+'%" title="'+Math.round(v/60)+' '+tr('мин','m').trim()+'" ><span>'+(i+1)+'</span></b>').join(''):''
+$('#chart').innerHTML=m?m.map((v,i)=>'<b style="height:'+Math.max(1,v/Math.max(...m)*100)+'%" title="'+Math.round(v/60)+' '+tr('мин','m').trim()+' · '+percent(v/m.reduce((a,b)=>a+b,0))+'" ><span>'+(i+1)+'</span></b>').join(''):''
 season.hidden=pos!==summaryIndex+1
 if(dir)surface.scrollTop=0
 $('nav').hidden=!last;put('next',tr('Скачать PNG','Save PNG'));resetCopy()
@@ -732,6 +795,8 @@ v.classList.toggle('long',String(value).length>18)
 page.style.transform=''
 for(const anim of page.getAnimations({subtree:true}))anim.cancel()
 if(!still){
+const arc=$('.donut circle:last-child')
+if(arc)arc.animate([{strokeDasharray:'0 100'},{strokeDasharray:asset.ring*100+' 100'}],{duration:900,easing:'ease-out'})
 if(dir)page.animate([{transform:'translateX('+(dir*innerWidth+offset)+'px)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.18,.75,.22,1)'})
 v.animate([{opacity:0,transform:'scale(.64)',filter:'blur(14px)'},{opacity:1,transform:'scale(1.06)',filter:'blur(0)'},{transform:'scale(1)'}],{duration:500,delay:180,fill:'backwards'})
 $('#desc').animate([{opacity:0,transform:'translateY(15px)'},{opacity:1,transform:'none'}],{duration:300,delay:480,fill:'backwards'})
